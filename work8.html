@@ -1,0 +1,820 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>個人介紹網站製作</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41c0c1e9-8d99-807d-b94b-e76f3dac3d38" class="page sans"><header><h1 class="page-title" dir="auto">個人介紹網站製作</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-11-18T14:31">2026年11月18日 下午2:31</time></td></tr></tbody></table></header><div class="page-body"><figure id="41c0c1e9-8d99-8057-9299-f6944611a615" class="image" data-notion-image="yan_yu_business_card.png" dir="ltr"><a href="yan_yu_business_card.png"><img style="width:703.984375px" src="yan_yu_business_card.png"/></a></figure><h1 id="41c0c1e9-8d99-80c7-8cd1-d05e5046524a" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">AI討論內容總結</h1><h1 id="41c0c1e9-8d99-80da-91bd-ce85f657fa83" class="" dir="auto">UI／UX 學習筆記與個人介紹網站設計整理</h1><h2 id="41c0c1e9-8d99-8045-ac28-c0fecf5ea87a" class="" dir="auto">目錄</h2><ol type="1" id="41c0c1e9-8d99-8024-afc4-f836c333207d" class="numbered-list" start="1" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">UI／UX 基礎概念</a></li></ol><ol type="1" id="41c0c1e9-8d99-804f-a724-eed61a22fee3" class="numbered-list" start="2" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">UI／UX 設計的重要原則</a></li></ol><ol type="1" id="41c0c1e9-8d99-80de-861e-f2429a206a1e" class="numbered-list" start="3" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">介面設計的核心知識</a></li></ol><ol type="1" id="41c0c1e9-8d99-8009-a420-d94a052f8850" class="numbered-list" start="4" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">網站設計的規劃流程</a></li></ol><ol type="1" id="41c0c1e9-8d99-8003-b2e1-f9c0f28c12c8" class="numbered-list" start="5" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">個人介紹網站的資訊架構</a></li></ol><ol type="1" id="41c0c1e9-8d99-809a-8aea-fa8eb04e28f8" class="numbered-list" start="6" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">個人網站的內容與定位</a></li></ol><ol type="1" id="41c0c1e9-8d99-8089-ac63-c227440841f2" class="numbered-list" start="7" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">個人網站的視覺設計方向</a></li></ol><ol type="1" id="41c0c1e9-8d99-808a-9ae2-c9075b5982bd" class="numbered-list" start="8" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">網站互動與響應式設計</a></li></ol><ol type="1" id="41c0c1e9-8d99-80a9-b75b-cda56bd07ef1" class="numbered-list" start="9" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">設計工具與實作技術</a></li></ol><ol type="1" id="41c0c1e9-8d99-803e-bc05-f0cf50da1668" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li><a href="https://app.notion.com/p/41c0c1e98d99807db94be76f3dac3d38?pvs=21">個人介紹網站的實際規劃成果</a></li></ol><hr id="41c0c1e9-8d99-80ef-8474-ffa54821880c" dir="auto"/><h1 id="41c0c1e9-8d99-8024-9bff-d345693e8323" class="" dir="auto">一、UI／UX 基礎概念</h1><h2 id="41c0c1e9-8d99-8038-b10f-d204a0c69c69" class="" dir="auto">1. UI（User Interface，使用者介面）</h2><p id="41c0c1e9-8d99-8069-9aa8-d6a68c9b4e2e" class="" dir="auto">UI 指的是使用者在操作產品或服務時，直接看見、接觸與使用的介面。</p><p id="41c0c1e9-8d99-8070-bd09-ec363a4d8016" class="" dir="auto">主要關注的是「介面如何呈現」以及「使用者如何操作」。</p><p id="41c0c1e9-8d99-807b-9e29-c7de3c04f0b4" class="" dir="auto">常見的 UI 設計元素：</p><ul id="41c0c1e9-8d99-8057-9307-db68fcbaa95f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與字體</li></ul><ul id="41c0c1e9-8d99-8056-b0fc-d736ab7b7bc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩與背景</li></ul><ul id="41c0c1e9-8d99-8064-bfa4-edb3872175d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕與圖示</li></ul><ul id="41c0c1e9-8d99-80c8-acb5-c8a1df075703" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片與插圖</li></ul><ul id="41c0c1e9-8d99-807f-af80-c672cb727b32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版面配置</li></ul><ul id="41c0c1e9-8d99-80ad-af8c-ef23f5b03a7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽列</li></ul><ul id="41c0c1e9-8d99-803f-bcc5-e20825adb78f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">表單與輸入欄位</li></ul><ul id="41c0c1e9-8d99-80e1-a62a-d2dd155c41c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">互動狀態</li></ul><p id="41c0c1e9-8d99-8080-9b68-f0ad0922ade3" class="" dir="auto">例如：個人網站中的導覽列、作品卡片、聯絡按鈕、文字排版與配色，都屬於 UI 設計的範疇。</p><h2 id="41c0c1e9-8d99-802d-92d7-ca4f14a97135" class="" dir="auto">2. UX（User Experience，使用者體驗）</h2><p id="41c0c1e9-8d99-808a-8267-e0aef6e77628" class="" dir="auto">UX 指的是使用者在接觸、理解、操作產品或服務時，所產生的整體體驗。</p><p id="41c0c1e9-8d99-80b3-a40d-cbab0af5cb6b" class="" dir="auto">主要關注的是「使用者能否順利完成目標」，以及整個過程是否直覺、有效率且容易理解。</p><p id="41c0c1e9-8d99-80d5-9f12-f1dbaebef47b" class="" dir="auto">UX 涵蓋的內容：</p><ul id="41c0c1e9-8d99-80a4-adca-d7e25ac8374e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者需求</li></ul><ul id="41c0c1e9-8d99-802e-983f-fb62c200dc73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">操作流程</li></ul><ul id="41c0c1e9-8d99-80c0-8e3d-ee7b2c5e4467" class="bulleted-list" dir="auto"><li style="list-style-type:disc">資訊架構</li></ul><ul id="41c0c1e9-8d99-80ed-8092-fe9bd8302e7a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽方式</li></ul><ul id="41c0c1e9-8d99-80eb-a2f9-fb2a6829cbb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">操作難易度</li></ul><ul id="41c0c1e9-8d99-8093-ba95-c541948b3230" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者回饋</li></ul><ul id="41c0c1e9-8d99-80dd-8f2e-fcfd0d427eab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用過程中的感受</li></ul><ul id="41c0c1e9-8d99-80d3-b58c-dd046d3f46b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">任務完成效率</li></ul><p id="41c0c1e9-8d99-80de-854b-d2561f5c8ff7" class="" dir="auto">例如：訪客進入個人網站後，能不能快速找到自我介紹、作品集與聯絡方式，就是 UX 設計需要考量的問題。</p><h2 id="41c0c1e9-8d99-807e-b130-fa04208d2bc0" class="" dir="auto">3. UI 與 UX 的差異與關係</h2><table id="41c0c1e9-8d99-809f-bd6b-cccd94a572fd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-8081-ac60-e53152df9d4e" dir="ltr"><th id="x]wD" class="simple-table-header-color simple-table-header">比較項目</th><th id="HGys" class="simple-table-header-color simple-table-header">UI</th><th id="`vMl" class="simple-table-header-color simple-table-header">UX</th></tr></thead><tbody><tr id="41c0c1e9-8d99-80a5-9330-f201359fb2f4" dir="ltr"><td id="x]wD" class="">核心關注</td><td id="HGys" class="">介面呈現</td><td id="`vMl" class="">整體使用體驗</td></tr><tr id="41c0c1e9-8d99-8037-ac64-d7a918430a22" dir="ltr"><td id="x]wD" class="">主要問題</td><td id="HGys" class="">看起來如何？如何操作？</td><td id="`vMl" class="">是否容易理解與使用？</td></tr><tr id="41c0c1e9-8d99-802e-ab7e-e4766d774966" dir="ltr"><td id="x]wD" class="">設計內容</td><td id="HGys" class="">色彩、字體、按鈕、排版</td><td id="`vMl" class="">流程、架構、操作邏輯</td></tr><tr id="41c0c1e9-8d99-8077-ab8b-d1ee114f728c" dir="ltr"><td id="x]wD" class="">設計目標</td><td id="HGys" class="">清楚、美觀、一致</td><td id="`vMl" class="">直覺、有效率、易使用</td></tr></tbody></table><p id="41c0c1e9-8d99-8068-b19d-c97eba8bc4cb" class="" dir="auto">UI 與 UX 並不是完全分開的兩件事，而是相互影響。</p><p id="41c0c1e9-8d99-80d1-a4c8-f5dfe16aaf06" class="" dir="auto">一個網站即使視覺設計很漂亮，如果使用者找不到作品或不知道如何操作，UX 仍然不理想。</p><p id="41c0c1e9-8d99-80cb-b85b-fad80f5a74a9" class="" dir="auto">反過來說，即使網站功能完整，如果文字層級混亂、按鈕不明顯，也會影響使用者的體驗。</p><p id="41c0c1e9-8d99-803c-ac26-e2942845f690" class="" dir="auto"><strong>核心觀念：UI 解決介面如何呈現，UX 解決使用者如何順利完成目標。</strong></p><hr id="41c0c1e9-8d99-80a7-ac6b-c2fd6f782c23" dir="auto"/><h1 id="41c0c1e9-8d99-806a-a5fe-da535e66ca28" class="" dir="auto">二、UI／UX 設計的重要原則</h1><h2 id="41c0c1e9-8d99-80f1-a9cf-d65a7c691ffc" class="" dir="auto">1. 一致性（Consistency）</h2><p id="41c0c1e9-8d99-80be-94e2-dd6df9f905e8" class="" dir="auto">網站中的設計元素應維持一致的使用方式與視覺規則。</p><p id="41c0c1e9-8d99-80b1-9583-cbb6c1bcc166" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-808e-bda5-c652d7b87072" class="bulleted-list" dir="auto"><li style="list-style-type:disc">相同層級的標題使用相同字體與尺寸。</li></ul><ul id="41c0c1e9-8d99-80b2-a853-d3bb42289cfe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">相同功能的按鈕維持一致的樣式。</li></ul><ul id="41c0c1e9-8d99-8049-9891-ee91ff6aa7b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站各區塊使用統一的色彩系統。</li></ul><ul id="41c0c1e9-8d99-804f-bd3d-c66baccecc67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽列在不同頁面維持相同的位置與操作方式。</li></ul><p id="41c0c1e9-8d99-80d1-9703-f1fd0997b91f" class="" dir="auto">一致性可以降低使用者重新理解介面的成本，也能建立整體視覺識別。</p><h2 id="41c0c1e9-8d99-80ae-83e1-deca5acf01d0" class="" dir="auto">2. 回饋（Feedback）</h2><p id="41c0c1e9-8d99-8059-ab41-eb9435d1058c" class="" dir="auto">使用者進行操作後，介面應該提供明確的反應，讓使用者知道操作是否成功或目前處於什麼狀態。</p><p id="41c0c1e9-8d99-80f1-87a8-c0540af169c0" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-806c-af45-e50cc8066c33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">點擊按鈕後出現變化。</li></ul><ul id="41c0c1e9-8d99-808e-b7c9-c08887f36de6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">滑鼠移到連結上時，文字顏色改變。</li></ul><ul id="41c0c1e9-8d99-80e5-9149-f24736455d36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">表單送出後顯示成功訊息。</li></ul><ul id="41c0c1e9-8d99-802b-a8a3-d76de5291e4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網頁載入時顯示載入狀態。</li></ul><p id="41c0c1e9-8d99-8042-8fb6-d19a8c70483a" class="" dir="auto">如果使用者操作後沒有任何反應，就容易產生不確定感。</p><h2 id="41c0c1e9-8d99-8028-8de7-d5b0bc96db26" class="" dir="auto">3. 示能性（Affordance）</h2><p id="41c0c1e9-8d99-800a-a108-c470e9158168" class="" dir="auto">示能性指的是介面元素本身所呈現的特徵，是否能讓使用者理解它可以如何被操作。</p><p id="41c0c1e9-8d99-80fb-9f10-fdb3beb13743" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-8056-8399-c6f1ae6c3572" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕具有明顯的形狀與視覺區隔，讓人知道可以點擊。</li></ul><ul id="41c0c1e9-8d99-8063-8df2-ecaca01feba3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字加上底線，讓人聯想到超連結。</li></ul><ul id="41c0c1e9-8d99-80c3-9a66-d3b734eb960d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輸入框的外觀暗示可以輸入文字。</li></ul><p id="41c0c1e9-8d99-8074-b1eb-e033c0cb77ae" class="" dir="auto">設計時應避免讓可操作元素看起來像一般文字或裝飾。</p><h2 id="41c0c1e9-8d99-8048-acf7-cb78c87c0322" class="" dir="auto">4. 可見性（Visibility）</h2><p id="41c0c1e9-8d99-80d0-b281-fac556dc7b7b" class="" dir="auto">重要資訊與操作功能應該容易被使用者發現。</p><p id="41c0c1e9-8d99-802f-b2b5-c65e5e8064f4" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-801c-b981-d10d9b9348b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主要導覽項目應該清楚呈現。</li></ul><ul id="41c0c1e9-8d99-80d9-9b1d-ed31e3e34923" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重要的聯絡方式不應藏在難以找到的位置。</li></ul><ul id="41c0c1e9-8d99-80ba-8944-f4ab3f22ef94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品集入口應具有足夠的視覺辨識度。</li></ul><p id="41c0c1e9-8d99-802c-be1f-f1c141255143" class="" dir="auto">可見性並不代表所有資訊都要放在第一個畫面，而是要讓使用者知道資訊在哪裡，以及如何找到它。</p><h2 id="41c0c1e9-8d99-8044-b926-c9d68e824b20" class="" dir="auto">5. 簡潔性（Simplicity）</h2><p id="41c0c1e9-8d99-80a4-b699-f436719c4a75" class="" dir="auto">介面應避免不必要的資訊與裝飾，讓使用者能專注在主要內容上。</p><p id="41c0c1e9-8d99-80b3-9848-d9e58b4ba48f" class="" dir="auto">簡潔不代表內容越少越好，而是讓資訊的呈現具有目的性。</p><p id="41c0c1e9-8d99-806b-bb44-c7f2af10e264" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-8013-ae6a-d5e7e3237b13" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免過多裝飾元素互相競爭。</li></ul><ul id="41c0c1e9-8d99-801f-a405-f9f2349802a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將相關資訊整合在同一區塊。</li></ul><ul id="41c0c1e9-8d99-80f4-86d1-d012e5f1c1c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過留白區隔不同內容。</li></ul><ul id="41c0c1e9-8d99-809a-ae4e-ea36e38abbf9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓主要操作與次要資訊具有清楚的層級。</li></ul><hr id="41c0c1e9-8d99-80a7-a847-dd5bd461a116" dir="auto"/><h1 id="41c0c1e9-8d99-80e2-b350-e7cb5c45381c" class="" dir="auto">三、介面設計的核心知識</h1><h2 id="41c0c1e9-8d99-805f-abb3-ebcd01d85110" class="" dir="auto">1. 視覺層級（Visual Hierarchy）</h2><p id="41c0c1e9-8d99-80b5-b4cd-e4e78a5dcd52" class="" dir="auto">視覺層級是透過不同的視覺特徵，安排資訊的重要程度，引導使用者按照設計者預期的順序閱讀。</p><p id="41c0c1e9-8d99-808c-8054-d9ca60c09358" class="" dir="auto">常見的視覺層級手法：</p><table id="41c0c1e9-8d99-8064-834e-f8b02eceffba" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-8065-95fa-f19643753ab9" dir="ltr"><th id="oSe&gt;" class="simple-table-header-color simple-table-header">手法</th><th id="QKlq" class="simple-table-header-color simple-table-header">說明</th></tr></thead><tbody><tr id="41c0c1e9-8d99-80fe-8bd4-e6c04c75e6c6" dir="ltr"><td id="oSe&gt;" class="">字體大小</td><td id="QKlq" class="">重要標題較大，補充資訊較小</td></tr><tr id="41c0c1e9-8d99-809a-be10-c5dc6683f941" dir="ltr"><td id="oSe&gt;" class="">字重</td><td id="QKlq" class="">使用粗細差異區分資訊</td></tr><tr id="41c0c1e9-8d99-8048-a7bc-ceb34c44fe68" dir="ltr"><td id="oSe&gt;" class="">色彩</td><td id="QKlq" class="">利用顏色凸顯重要內容</td></tr><tr id="41c0c1e9-8d99-8070-8d78-d5653adc62d5" dir="ltr"><td id="oSe&gt;" class="">對比</td><td id="QKlq" class="">讓主要資訊與背景形成差異</td></tr><tr id="41c0c1e9-8d99-80e9-a7ff-d14765445846" dir="ltr"><td id="oSe&gt;" class="">留白</td><td id="QKlq" class="">透過空間強調資訊</td></tr><tr id="41c0c1e9-8d99-802d-8cb3-d4207e5a62e9" dir="ltr"><td id="oSe&gt;" class="">位置</td><td id="QKlq" class="">將重要內容放在較容易注意的位置</td></tr><tr id="41c0c1e9-8d99-80f7-9957-f34b414cbfba" dir="ltr"><td id="oSe&gt;" class="">形狀</td><td id="QKlq" class="">使用色塊、框線或圖形區隔內容</td></tr></tbody></table><p id="41c0c1e9-8d99-8039-862a-feb08689fc19" class="" dir="auto">例如個人網站首頁：</p><ol type="1" id="41c0c1e9-8d99-80f3-b704-c7421b0f7e3d" class="numbered-list" start="1" dir="auto"><li>中文姓名：最主要的視覺資訊。</li></ol><ol type="1" id="41c0c1e9-8d99-801b-aebd-dfb985497207" class="numbered-list" start="2" dir="auto"><li>個人照片或主視覺：吸引注意。</li></ol><ol type="1" id="41c0c1e9-8d99-8059-af50-e12fb7659f9f" class="numbered-list" start="3" dir="auto"><li>英文姓名：輔助識別。</li></ol><ol type="1" id="41c0c1e9-8d99-80de-9e0c-d200ab82b01d" class="numbered-list" start="4" dir="auto"><li>個人簡介：補充背景。</li></ol><ol type="1" id="41c0c1e9-8d99-8092-ad36-e05a7480e732" class="numbered-list" start="5" dir="auto"><li>導覽與其他資訊：提供後續閱讀方向。</li></ol><h3 id="41c0c1e9-8d99-8058-8e44-db8723807501" class="" dir="auto">視覺層級的核心目的</h3><p id="41c0c1e9-8d99-80b2-91f3-ca6eb384a0d4" class="" dir="auto">不是讓所有資訊都很醒目，而是讓使用者知道：</p><ul id="41c0c1e9-8d99-8049-b805-cbd6bc9264f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">第一眼應該看哪裡。</li></ul><ul id="41c0c1e9-8d99-80a7-bbcb-fd4db3198125" class="bulleted-list" dir="auto"><li style="list-style-type:disc">接下來應該閱讀什麼。</li></ul><ul id="41c0c1e9-8d99-80ad-8729-e74b8645a5d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">哪些資訊是補充內容。</li></ul><ul id="41c0c1e9-8d99-8072-8860-fe8551ee8339" class="bulleted-list" dir="auto"><li style="list-style-type:disc">哪些元素可以進一步操作。</li></ul><h2 id="41c0c1e9-8d99-8004-bd59-f481ebc71f27" class="" dir="auto">2. 網格系統（Grid System）</h2><p id="41c0c1e9-8d99-80ff-9ce3-d2676e8406d1" class="" dir="auto">網格系統是將版面劃分成具有規律的欄位與間距，讓不同內容能夠對齊並建立一致的排版秩序。</p><p id="41c0c1e9-8d99-80af-b10c-f56022bc9b71" class="" dir="auto">常見組成：</p><table id="41c0c1e9-8d99-8057-80af-d95875608eb4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-8029-8ad6-d8e14d339545" dir="ltr"><th id="|Mho" class="simple-table-header-color simple-table-header">名稱</th><th id="^&lt;wS" class="simple-table-header-color simple-table-header">意義</th></tr></thead><tbody><tr id="41c0c1e9-8d99-80f2-9e21-c2dc2b49eb17" dir="ltr"><td id="|Mho" class="">Columns</td><td id="^&lt;wS" class="">欄位，將版面切分成數個垂直區域</td></tr><tr id="41c0c1e9-8d99-8080-a5ef-e53f86aa5936" dir="ltr"><td id="|Mho" class="">Gutter</td><td id="^&lt;wS" class="">欄間距，不同欄位之間的空間</td></tr><tr id="41c0c1e9-8d99-80ee-baf4-ccce580bad39" dir="ltr"><td id="|Mho" class="">Margin</td><td id="^&lt;wS" class="">邊界，內容與畫面外框之間的距離</td></tr><tr id="41c0c1e9-8d99-801d-b538-f07dea5908fa" dir="ltr"><td id="|Mho" class="">Container</td><td id="^&lt;wS" class="">容器，限制內容整體寬度的區域</td></tr></tbody></table><h3 id="41c0c1e9-8d99-803e-909b-dfe123cb0972" class="" dir="auto">網格系統的作用</h3><ul id="41c0c1e9-8d99-8096-85b2-ef2ffca7b4fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓文字、圖片與區塊有一致的對齊基準。</li></ul><ul id="41c0c1e9-8d99-8044-8372-dc0c305adf16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立穩定的版面結構。</li></ul><ul id="41c0c1e9-8d99-801f-9ac6-fb38af0ed573" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓不同區塊之間具有規律。</li></ul><ul id="41c0c1e9-8d99-80bf-ad03-ded26f3c1556" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提升整體閱讀性。</li></ul><ul id="41c0c1e9-8d99-80b0-b6ac-f46ff3f48f02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">協助設計不同尺寸的畫面。</li></ul><h3 id="41c0c1e9-8d99-8014-901a-c4840d7e6ff5" class="" dir="auto">套用在個人網站</h3><p id="41c0c1e9-8d99-80ad-9b93-ccb6d812cc77" class="" dir="auto">可以使用固定最大寬度的內容容器，讓桌面版網站不會因為螢幕太寬而讓文字與圖片分散。</p><p id="41c0c1e9-8d99-8065-a2bf-fd8fc59be966" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-8075-bc6f-d9b5e8277c36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站內容最大寬度：約 1120–1200px。</li></ul><ul id="41c0c1e9-8d99-807f-bb75-d2b917e98b6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左右保留適當 Margin。</li></ul><ul id="41c0c1e9-8d99-809d-97ae-c99da21724fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主要內容使用兩欄或多欄排列。</li></ul><ul id="41c0c1e9-8d99-8005-8705-d06772652d65" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機版則將欄位重新排列。</li></ul><h2 id="41c0c1e9-8d99-801c-a943-d540997f3745" class="" dir="auto">3. Typography（字體與文字排版）</h2><p id="41c0c1e9-8d99-8072-a5ba-da0f7f19ed9b" class="" dir="auto">Typography 不只是選擇字體，也包含文字在版面中的尺寸、字重、行距、字距與排列方式。</p><p id="41c0c1e9-8d99-80a6-9e7c-f932de4b290e" class="" dir="auto">重要項目：</p><h3 id="41c0c1e9-8d99-8094-93cb-ec2f0b6195cd" class="" dir="auto">字體種類（Font Family）</h3><p id="41c0c1e9-8d99-8037-a542-d4409a296341" class="" dir="auto">不同字體具有不同的視覺個性。</p><p id="41c0c1e9-8d99-80a8-a1d1-ec8cdc0b0a8a" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80c1-8831-f8727970a206" class="bulleted-list" dir="auto"><li style="list-style-type:disc">無襯線字體：現代、簡潔、容易閱讀。</li></ul><ul id="41c0c1e9-8d99-80f0-a21a-c12c2b82dc50" class="bulleted-list" dir="auto"><li style="list-style-type:disc">襯線字體：較具編輯感、正式或古典氣質。</li></ul><ul id="41c0c1e9-8d99-8013-a0a8-c34f89392ff7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">等寬字體（Monospace）：每個字元具有固定寬度，常用於程式碼、編號與技術標籤。</li></ul><h3 id="41c0c1e9-8d99-80b7-90b1-d7a469c4b336" class="" dir="auto">字體大小（Font Size）</h3><p id="41c0c1e9-8d99-80b2-b082-f5dd21e24cad" class="" dir="auto">不同層級應有明確差異。</p><p id="41c0c1e9-8d99-8027-a13f-ef38bc4fe5ad" class="" dir="auto">例如網站的初步尺寸規劃：</p><table id="41c0c1e9-8d99-8022-8fe3-f24bbe922aec" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-8078-961a-fd0b49381360" dir="ltr"><th id="SU:t" class="simple-table-header-color simple-table-header">文字層級</th><th id="&lt;hP|" class="simple-table-header-color simple-table-header">建議尺寸</th></tr></thead><tbody><tr id="41c0c1e9-8d99-809c-8131-e4ea7b1d34a4" dir="ltr"><td id="SU:t" class="">首頁主標題</td><td id="&lt;hP|" class="">48–64px</td></tr><tr id="41c0c1e9-8d99-8089-9cb7-d8b6f280050d" dir="ltr"><td id="SU:t" class="">區塊標題</td><td id="&lt;hP|" class="">28–36px</td></tr><tr id="41c0c1e9-8d99-80c6-a662-dc80a1e88748" dir="ltr"><td id="SU:t" class="">內文</td><td id="&lt;hP|" class="">16–18px</td></tr><tr id="41c0c1e9-8d99-80bf-832a-c0913acc0fad" dir="ltr"><td id="SU:t" class="">小型標籤</td><td id="&lt;hP|" class="">11–13px</td></tr></tbody></table><h3 id="41c0c1e9-8d99-80f5-82ea-ddb5a5322ea5" class="" dir="auto">字重（Font Weight）</h3><p id="41c0c1e9-8d99-808c-8b76-ea8460de55f9" class="" dir="auto">字重是字體筆畫的粗細程度。</p><p id="41c0c1e9-8d99-8075-8c24-dcf75ddd292f" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80ae-8ad5-f5a18ba378b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Regular：一般內文。</li></ul><ul id="41c0c1e9-8d99-80f1-a3f1-c84a888721bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Medium：次要標題或強調資訊。</li></ul><ul id="41c0c1e9-8d99-806f-90b6-c014e7edeb5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bold：主要標題與重要文字。</li></ul><h3 id="41c0c1e9-8d99-8017-8612-ccd661b9cabd" class="" dir="auto">行距（Line Height）</h3><p id="41c0c1e9-8d99-8092-901e-fa0878b98043" class="" dir="auto">行距是文字行與行之間的垂直距離。</p><p id="41c0c1e9-8d99-80f7-af1d-fdeb9de922ae" class="" dir="auto">行距太小會讓文字擁擠，太大則可能讓段落失去連貫性。</p><h3 id="41c0c1e9-8d99-80a0-9a18-e36c59cde7a3" class="" dir="auto">字距（Letter Spacing）</h3><p id="41c0c1e9-8d99-8040-89aa-ed009603a4ee" class="" dir="auto">字距是字元之間的距離。</p><p id="41c0c1e9-8d99-801d-8fd4-ec500ee1e1b8" class="" dir="auto">英文大寫標籤可以適度增加字距，營造檔案標籤或編輯排版的感覺。</p><h2 id="41c0c1e9-8d99-8073-9a91-cba7719ff2e4" class="" dir="auto">4. 色彩與對比（Color &amp; Contrast）</h2><p id="41c0c1e9-8d99-8092-9b09-ea68e707051a" class="" dir="auto">色彩除了建立視覺風格，也能協助使用者理解資訊層級。</p><p id="41c0c1e9-8d99-80b2-b0e2-fa72d58c0dd8" class="" dir="auto">設計時需要考慮：</p><ul id="41c0c1e9-8d99-80ee-8399-f75daa9a076d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主色：建立整體視覺識別。</li></ul><ul id="41c0c1e9-8d99-805b-a901-d467a505257c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輔助色：支援主色與區塊區隔。</li></ul><ul id="41c0c1e9-8d99-800f-aa2e-cb8cbb11d9dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強調色：凸顯重要資訊或操作。</li></ul><ul id="41c0c1e9-8d99-801f-86ea-eba21d8f477e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景色：提供穩定的閱讀環境。</li></ul><ul id="41c0c1e9-8d99-8014-9237-f67e6473bb40" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字色：確保文字清晰可讀。</li></ul><h3 id="41c0c1e9-8d99-80dc-82c5-cbb7188ed4f6" class="" dir="auto">對比（Contrast）</h3><p id="41c0c1e9-8d99-80c0-be8e-ce0d39c32c41" class="" dir="auto">對比可以透過色彩明度、色相、尺寸與字重產生。</p><p id="41c0c1e9-8d99-8082-8925-cc6bf154c51b" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-802d-b263-dc51ca995abf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深色文字搭配淺色背景。</li></ul><ul id="41c0c1e9-8d99-80db-85e9-ceee636bd63e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主要按鈕使用強調色。</li></ul><ul id="41c0c1e9-8d99-8083-9e75-fab967407ffc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題與內文使用不同尺寸。</li></ul><ul id="41c0c1e9-8d99-8081-8920-f9c0e778dee8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重要資訊使用較高的視覺對比。</li></ul><h3 id="41c0c1e9-8d99-80f9-b0c7-eb04ec778496" class="" dir="auto">無障礙與可讀性</h3><p id="41c0c1e9-8d99-8056-bcfc-e18b466bda78" class="" dir="auto">色彩對比不只是美觀問題，也會影響使用者能否順利辨識內容。</p><p id="41c0c1e9-8d99-8082-b25a-e805a6c7e625" class="" dir="auto">應避免：</p><ul id="41c0c1e9-8d99-80f1-baf0-e1dd4cb55500" class="bulleted-list" dir="auto"><li style="list-style-type:disc">淺色文字放在淺色背景上。</li></ul><ul id="41c0c1e9-8d99-8065-9df5-d1be271a7515" class="bulleted-list" dir="auto"><li style="list-style-type:disc">只依靠顏色區分重要資訊。</li></ul><ul id="41c0c1e9-8d99-8022-9205-e6660dc43b17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用過多低對比度的小字。</li></ul><ul id="41c0c1e9-8d99-8020-b1c0-dc78b0e8713c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重要資訊與背景混在一起。</li></ul><h2 id="41c0c1e9-8d99-80e1-bfdd-d8a17aa34aea" class="" dir="auto">5. 資訊架構（Information Architecture，IA）</h2><p id="41c0c1e9-8d99-8024-a4ef-c6a5af34d15d" class="" dir="auto">資訊架構是將網站內容進行分類、組織與安排，讓使用者能夠理解網站包含哪些資訊，以及如何找到想要的內容。</p><p id="41c0c1e9-8d99-80e5-b0f3-f52d5dad6813" class="" dir="auto">主要工作：</p><ol type="1" id="41c0c1e9-8d99-8064-b7bf-caf995c2b88d" class="numbered-list" start="1" dir="auto"><li>整理網站需要呈現的內容。</li></ol><ol type="1" id="41c0c1e9-8d99-8031-9ffe-e36e113fa510" class="numbered-list" start="2" dir="auto"><li>將相關資訊分類。</li></ol><ol type="1" id="41c0c1e9-8d99-8052-baa7-e09c8b10d46a" class="numbered-list" start="3" dir="auto"><li>決定資訊之間的關係。</li></ol><ol type="1" id="41c0c1e9-8d99-80ac-a1c7-fb9e5876ae97" class="numbered-list" start="4" dir="auto"><li>安排網站區塊與導覽順序。</li></ol><ol type="1" id="41c0c1e9-8d99-8002-bf9f-e3282695fc8e" class="numbered-list" start="5" dir="auto"><li>建立清楚的層級。</li></ol><p id="41c0c1e9-8d99-808b-bf37-f0120a54c394" class="" dir="auto">例如個人網站可以將內容分類為：</p><ul id="41c0c1e9-8d99-802b-afe9-e37684695bf5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">關於我</li></ul><ul id="41c0c1e9-8d99-806c-b17d-f900fee7dc98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品集</li></ul><ul id="41c0c1e9-8d99-807a-872e-dfd74abc9adc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">興趣與專長</li></ul><ul id="41c0c1e9-8d99-8008-af14-ccce35616c88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">經歷</li></ul><ul id="41c0c1e9-8d99-8082-947a-dc1e20f99669" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聯絡方式</li></ul><p id="41c0c1e9-8d99-8046-90e5-d7f34e5233f0" class="" dir="auto">資訊架構需要先於視覺設計思考，因為如果內容本身沒有清楚的組織，即使介面設計得很漂亮，也可能難以使用。</p><h2 id="41c0c1e9-8d99-8097-946b-d7ea25b9d132" class="" dir="auto">6. User Flow（使用者流程）</h2><p id="41c0c1e9-8d99-80a6-89b9-d7946d99ba32" class="" dir="auto">User Flow 是使用者為了完成某個目標，在網站中經歷的操作步驟。</p><p id="41c0c1e9-8d99-805b-8d01-ff512897531a" class="" dir="auto">例如訪客想查看作品集：</p><p id="41c0c1e9-8d99-8043-8529-c3748033c3b6" class="" dir="auto">進入首頁 → 認識網站主人 → 點選 Works → 瀏覽作品 → 查看作品細節 → 返回其他區塊。</p><p id="41c0c1e9-8d99-8040-a676-e4e471626b7f" class="" dir="auto">設計 User Flow 時，需要思考：</p><ul id="41c0c1e9-8d99-80cd-b120-d3db1cb940c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者的目標是什麼？</li></ul><ul id="41c0c1e9-8d99-8066-9aac-f18923dd8c41" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者從哪裡開始？</li></ul><ul id="41c0c1e9-8d99-80a9-b122-df2d3a813f55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每個步驟需要什麼操作？</li></ul><ul id="41c0c1e9-8d99-8056-8435-cdcb2edc80cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者是否能順利到達目標？</li></ul><ul id="41c0c1e9-8d99-80c3-b7af-fed1c65c39cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否存在不必要的操作或中斷？</li></ul><h3 id="41c0c1e9-8d99-80c5-954e-c8627937038a" class="" dir="auto">IA 與 User Flow 的差異</h3><table id="41c0c1e9-8d99-804d-82ef-f38f2c7fc290" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-8081-b45b-d444b41bc39c" dir="ltr"><th id=";[a]" class="simple-table-header-color simple-table-header">項目</th><th id="QAuN" class="simple-table-header-color simple-table-header">IA</th><th id="B[NI" class="simple-table-header-color simple-table-header">User Flow</th></tr></thead><tbody><tr id="41c0c1e9-8d99-8073-b26e-f9b9469b8785" dir="ltr"><td id=";[a]" class="">核心問題</td><td id="QAuN" class="">資訊如何分類與組織？</td><td id="B[NI" class="">使用者如何完成目標？</td></tr><tr id="41c0c1e9-8d99-8062-9f69-e460e435db97" dir="ltr"><td id=";[a]" class="">關注內容</td><td id="QAuN" class="">網站結構</td><td id="B[NI" class="">操作步驟</td></tr><tr id="41c0c1e9-8d99-807a-8912-e480a7d2faad" dir="ltr"><td id=";[a]" class="">主要成果</td><td id="QAuN" class="">網站架構圖</td><td id="B[NI" class="">流程圖</td></tr></tbody></table><p id="41c0c1e9-8d99-8069-b5a2-c538bde063c7" class="" dir="auto">兩者互相配合：IA 建立資訊結構，User Flow 則規劃使用者如何在結構中移動。</p><h2 id="41c0c1e9-8d99-80c0-abe5-c4303f365b58" class="" dir="auto">7. Wireframe（線框圖）</h2><p id="41c0c1e9-8d99-80c3-8c6c-eaf749a4916e" class="" dir="auto">Wireframe 是網站正式進入視覺設計前，用來規劃版面配置的低擬真草圖。</p><p id="41c0c1e9-8d99-8043-9646-f8b9cea8b433" class="" dir="auto">主要呈現：</p><ul id="41c0c1e9-8d99-80a4-9a1f-d3576340d73a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與圖片的位置。</li></ul><ul id="41c0c1e9-8d99-802d-8ccc-e880d3eaa3ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">區塊的排列順序。</li></ul><ul id="41c0c1e9-8d99-8036-ae8b-c6a077671caa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽列的位置。</li></ul><ul id="41c0c1e9-8d99-803b-b055-edf20a9eaaa5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕與功能區域。</li></ul><ul id="41c0c1e9-8d99-80f4-b0d7-cde5558814a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內容之間的空間關係。</li></ul><p id="41c0c1e9-8d99-80af-b190-e50848594344" class="" dir="auto">Wireframe 不需要一開始就決定完整配色、字體或裝飾。</p><p id="41c0c1e9-8d99-80cd-bd5e-d96dfa616a53" class="" dir="auto">它的主要目的是先確認：</p><ul id="41c0c1e9-8d99-80d3-823e-f208f1db8fb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版面是否合理。</li></ul><ul id="41c0c1e9-8d99-80d4-8ae1-d39344b0b066" class="bulleted-list" dir="auto"><li style="list-style-type:disc">資訊是否完整。</li></ul><ul id="41c0c1e9-8d99-80b2-8dc8-cac78d99b036" class="bulleted-list" dir="auto"><li style="list-style-type:disc">閱讀順序是否清楚。</li></ul><ul id="41c0c1e9-8d99-8080-8788-e6814308fe5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者能否找到重要內容。</li></ul><h2 id="41c0c1e9-8d99-80a0-a3f3-c1c848c17c4d" class="" dir="auto">8. Prototype（原型）</h2><p id="41c0c1e9-8d99-8004-81df-df107d1f72bb" class="" dir="auto">Prototype 是將設計稿轉換成可以模擬操作的原型。</p><p id="41c0c1e9-8d99-8041-a4e1-dfc3d1dd0d17" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80a0-aac1-f824cbba16c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">點擊導覽列可以跳轉到指定區塊。</li></ul><ul id="41c0c1e9-8d99-80be-88fb-e0ee62790cae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">點擊作品卡片可以進入作品介紹。</li></ul><ul id="41c0c1e9-8d99-80c2-b513-dfcd2cb5bc16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕具有互動反應。</li></ul><ul id="41c0c1e9-8d99-808d-a8d8-e79b07907cbb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">模擬頁面之間的操作流程。</li></ul><p id="41c0c1e9-8d99-80f9-893f-c321fcbd61bf" class="" dir="auto">Prototype 能讓設計者在正式開發前，先測試操作邏輯是否合理。</p><h2 id="41c0c1e9-8d99-803c-9235-db517a5d6af2" class="" dir="auto">9. Usability Testing（可用性測試）</h2><p id="41c0c1e9-8d99-8009-b7d4-ea65b13c4a17" class="" dir="auto">可用性測試是讓使用者實際操作設計，觀察他們是否能理解介面並完成指定任務。</p><p id="41c0c1e9-8d99-80cd-aa28-c48189bd24af" class="" dir="auto">可以觀察：</p><ul id="41c0c1e9-8d99-8049-b5f9-dbed47aaf5a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者是否知道按鈕可以點擊。</li></ul><ul id="41c0c1e9-8d99-80c4-9a1d-fe1a1681f62d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否能快速找到作品。</li></ul><ul id="41c0c1e9-8d99-80f8-a278-d94dbb252793" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否理解導覽列的分類。</li></ul><ul id="41c0c1e9-8d99-8019-b33c-fa41fab64a4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否在操作過程中遇到困難。</li></ul><ul id="41c0c1e9-8d99-807a-a237-eddd29c2b243" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否能順利完成目標。</li></ul><p id="41c0c1e9-8d99-8010-844e-ce913f6193ca" class="" dir="auto">測試的目的不是證明設計者的想法正確，而是找出使用者實際使用時可能遇到的問題。</p><hr id="41c0c1e9-8d99-80ec-b074-dec43a43b45a" dir="auto"/><h1 id="41c0c1e9-8d99-8009-bd93-c3f98b634ffb" class="" dir="auto">四、網站設計的規劃流程</h1><p id="41c0c1e9-8d99-8073-91b2-e33b5436cd0b" class="" dir="auto">UI／UX 設計通常不是直接從配色與排版開始，而是先理解需求，再逐步建立結構與介面。</p><h2 id="41c0c1e9-8d99-801f-93b6-eb0f66d402f3" class="" dir="auto">完整流程</h2><h3 id="41c0c1e9-8d99-802e-957f-f4ca1eaa3e2e" class="" dir="auto">01. Research（研究與需求分析）</h3><p id="41c0c1e9-8d99-8083-943f-e9ea77c03f0a" class="" dir="auto">了解網站的目的、使用者與需要呈現的資訊。</p><p id="41c0c1e9-8d99-801a-b34f-d793c1ffc5a9" class="" dir="auto">需要思考：</p><ul id="41c0c1e9-8d99-8000-8270-fc92cd473c08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼要建立這個網站？</li></ul><ul id="41c0c1e9-8d99-8020-be98-fc71b81340a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站主要提供什麼資訊？</li></ul><ul id="41c0c1e9-8d99-8055-9f6d-e115976e2b44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者是誰？</li></ul><ul id="41c0c1e9-8d99-80d7-81a8-fc22e5a16f35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者進入網站後希望得到什麼？</li></ul><h3 id="41c0c1e9-8d99-8074-b093-ca35dcdb29ab" class="" dir="auto">02. IA（資訊架構）</h3><p id="41c0c1e9-8d99-8068-aa33-cc61d29c0caf" class="" dir="auto">整理內容並建立網站結構。</p><p id="41c0c1e9-8d99-8057-883d-e3501f05a480" class="" dir="auto">例如：</p><p id="41c0c1e9-8d99-8024-a553-e4d961f7533d" class="" dir="auto">首頁、關於我、作品、興趣、聯絡方式。</p><h3 id="41c0c1e9-8d99-804d-a4b9-e029a6dce216" class="" dir="auto">03. User Flow（使用者流程）</h3><p id="41c0c1e9-8d99-800d-8046-c2dfc4043643" class="" dir="auto">規劃使用者如何在網站中移動，以及如何完成目標。</p><h3 id="41c0c1e9-8d99-8079-b909-fa26d7dfc3d1" class="" dir="auto">04. Wireframe（線框圖）</h3><p id="41c0c1e9-8d99-80e8-bbdd-d7a779b55036" class="" dir="auto">先確認版面與資訊位置，不急著加入完整視覺風格。</p><h3 id="41c0c1e9-8d99-8015-bb28-fd2429367ced" class="" dir="auto">05. UI Design（介面設計）</h3><p id="41c0c1e9-8d99-8051-9407-fb2f16751740" class="" dir="auto">開始建立：</p><ul id="41c0c1e9-8d99-800e-ac8f-e96c2bb2653c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩系統</li></ul><ul id="41c0c1e9-8d99-8063-bc2f-f4041547a849" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體系統</li></ul><ul id="41c0c1e9-8d99-80d5-9ad9-c7b6057f5845" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片風格</li></ul><ul id="41c0c1e9-8d99-8079-87fe-fb40264cb409" class="bulleted-list" dir="auto"><li style="list-style-type:disc">版面配置</li></ul><ul id="41c0c1e9-8d99-80c4-a035-e2e3e7da9c28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕與互動元素</li></ul><h3 id="41c0c1e9-8d99-8084-bc0c-da54a9d8d3f3" class="" dir="auto">06. Prototype（原型製作）</h3><p id="41c0c1e9-8d99-8046-996b-d963764101d3" class="" dir="auto">將設計稿轉換成可以操作的原型，檢查互動是否合理。</p><h3 id="41c0c1e9-8d99-80c3-8808-e313afcd65b3" class="" dir="auto">07. Usability Testing（可用性測試）</h3><p id="41c0c1e9-8d99-80db-88fb-e57435e2a9f9" class="" dir="auto">讓使用者實際操作，觀察問題並進行修正。</p><h3 id="41c0c1e9-8d99-8035-8dc1-e71a6b80e7cf" class="" dir="auto">流程總整理</h3><p id="41c0c1e9-8d99-80b1-96ee-c19bfdfc0a6a" class="" dir="auto">Research → IA → User Flow → Wireframe → UI → Prototype → Usability Testing</p><p id="41c0c1e9-8d99-8079-adf4-c57ee522d355" class="" dir="auto">這些步驟並非完全只能單向進行。測試後如果發現資訊架構或操作流程有問題，就需要回到前面的階段調整。</p><hr id="41c0c1e9-8d99-8046-9291-e9d5e2d3881f" dir="auto"/><h1 id="41c0c1e9-8d99-807d-8379-ddfabaf72e5d" class="" dir="auto">五、個人介紹網站的資訊架構</h1><p id="41c0c1e9-8d99-8049-a924-eef2f764a25e" class="" dir="auto">個人介紹網站的主要目的，是讓訪客快速認識網站主人、了解能力與作品，並找到聯絡方式。</p><p id="41c0c1e9-8d99-80f0-a149-d595c48658c1" class="" dir="auto">因此，網站不應只是把個人資料全部放上去，而是要安排資訊的閱讀順序。</p><h2 id="41c0c1e9-8d99-8051-aded-f67fa5d561da" class="" dir="auto">1. 一頁式網站（One-page Website）</h2><p id="41c0c1e9-8d99-8000-ae49-cbcb2c845c27" class="" dir="auto">一頁式網站是將主要內容放在同一個頁面，使用者可以透過導覽列或滑動瀏覽不同區塊。</p><p id="41c0c1e9-8d99-80eb-bb18-e6c557df71b5" class="" dir="auto">優點：</p><ul id="41c0c1e9-8d99-8058-aed4-ff0b607bf94c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內容集中。</li></ul><ul id="41c0c1e9-8d99-809d-8984-c0954ff1de50" class="bulleted-list" dir="auto"><li style="list-style-type:disc">閱讀動線明確。</li></ul><ul id="41c0c1e9-8d99-8080-b930-c501da306701" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合個人介紹與作品展示。</li></ul><ul id="41c0c1e9-8d99-809c-87e0-c318661190f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要在多個頁面之間頻繁切換。</li></ul><ul id="41c0c1e9-8d99-80c8-952e-ce279eebaf7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">方便建立完整的個人形象。</li></ul><p id="41c0c1e9-8d99-8090-85a1-f0b03da234cc" class="" dir="auto">個人介紹網站可以規劃成 5–6 個主要區塊。</p><h2 id="41c0c1e9-8d99-800f-b142-cbc11d15804a" class="" dir="auto">2. 個人網站的基本區塊</h2><h3 id="41c0c1e9-8d99-80dd-ae18-e6648929ea83" class="" dir="auto">Hero（首頁主視覺）</h3><p id="41c0c1e9-8d99-806f-9d9f-e9c8d281d2c4" class="" dir="auto">網站最開始的主要畫面。</p><p id="41c0c1e9-8d99-8004-acf1-daf8ef6bd632" class="" dir="auto">通常包含：</p><ul id="41c0c1e9-8d99-8028-a71a-f9cec2a374c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">姓名。</li></ul><ul id="41c0c1e9-8d99-8064-98fa-e0bc0194be5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人標語。</li></ul><ul id="41c0c1e9-8d99-80d2-b32e-cb75678711b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡短介紹。</li></ul><ul id="41c0c1e9-8d99-8096-9a8b-fc081797131f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主要視覺或個人照片。</li></ul><ul id="41c0c1e9-8d99-8084-9f96-d0dd7b482131" class="bulleted-list" dir="auto"><li style="list-style-type:disc">進入作品集的引導。</li></ul><p id="41c0c1e9-8d99-8052-9856-f5c8c7bd2be7" class="" dir="auto">Hero 的目的是讓訪客在短時間內知道網站主人是誰，以及網站主要呈現什麼內容。</p><h3 id="41c0c1e9-8d99-8025-8f1d-dcde58ff81c5" class="" dir="auto">About（關於我）</h3><p id="41c0c1e9-8d99-80c2-821a-cac8acf39456" class="" dir="auto">介紹個人背景、學習經歷、個性與設計理念。</p><p id="41c0c1e9-8d99-8021-810a-cf33b8ca75fa" class="" dir="auto">可以包含：</p><ul id="41c0c1e9-8d99-80e6-b2a0-d15675d60b74" class="bulleted-list" dir="auto"><li style="list-style-type:disc">姓名。</li></ul><ul id="41c0c1e9-8d99-8060-bde4-e0dfaa70fb99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">學校與科系。</li></ul><ul id="41c0c1e9-8d99-808f-a9b9-d95580e02ce2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人簡介。</li></ul><ul id="41c0c1e9-8d99-8008-bdd2-fc5dcea877eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">學習方向。</li></ul><ul id="41c0c1e9-8d99-809e-b2a4-f5b28d3385de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對設計的想法。</li></ul><h3 id="41c0c1e9-8d99-8067-b57c-ea8b6e96907c" class="" dir="auto">Skills（技能與專長）</h3><p id="41c0c1e9-8d99-809c-9e03-cc038374cfbf" class="" dir="auto">整理自己具備的能力。</p><p id="41c0c1e9-8d99-80fb-9319-fc9e5edebc07" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-804f-8dc6-c5ef557573d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平面設計。</li></ul><ul id="41c0c1e9-8d99-8099-81c0-da9baa1855d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫。</li></ul><ul id="41c0c1e9-8d99-80a4-8165-c470a8a53052" class="bulleted-list" dir="auto"><li style="list-style-type:disc">影像剪輯。</li></ul><ul id="41c0c1e9-8d99-80da-ba7d-c9f4235ebda2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺企劃。</li></ul><ul id="41c0c1e9-8d99-809c-9b00-e7bd7f33a173" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網頁設計。</li></ul><ul id="41c0c1e9-8d99-8099-b21d-cf46ac99a8dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲相關觀察與分析。</li></ul><p id="41c0c1e9-8d99-8091-8f8e-d8bb3a15157f" class="" dir="auto">呈現技能時，可以搭配作品或具體經驗，避免只列出抽象的能力名稱。</p><h3 id="41c0c1e9-8d99-806a-b476-fde44498c1a0" class="" dir="auto">Works / Projects（作品與專案）</h3><p id="41c0c1e9-8d99-8061-902b-f5893d69be11" class="" dir="auto">展示實際完成的作品。</p><p id="41c0c1e9-8d99-8086-8d99-e2af07426f8c" class="" dir="auto">可以包含：</p><ul id="41c0c1e9-8d99-8087-9564-f31ec0031e71" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平面設計。</li></ul><ul id="41c0c1e9-8d99-80f9-80fa-f1de1648058d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廣告企劃。</li></ul><ul id="41c0c1e9-8d99-8082-bf8b-e18a76b21bf3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺識別。</li></ul><ul id="41c0c1e9-8d99-80ac-a855-c1defa1a694d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫。</li></ul><ul id="41c0c1e9-8d99-8002-b09a-fe170cba481b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他設計專案。</li></ul><p id="41c0c1e9-8d99-80ff-bcbd-c8ae8599d4ab" class="" dir="auto">每個作品可以搭配：</p><ul id="41c0c1e9-8d99-8042-a94d-c7751de50ea4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品名稱。</li></ul><ul id="41c0c1e9-8d99-80be-95a1-d2879c5945c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">專案背景。</li></ul><ul id="41c0c1e9-8d99-8029-b3f4-e512d0b8846b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計概念。</li></ul><ul id="41c0c1e9-8d99-8012-a964-d0f96c4e5404" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用的設計方法。</li></ul><ul id="41c0c1e9-8d99-80bf-b37c-d155302f4228" class="bulleted-list" dir="auto"><li style="list-style-type:disc">最終成果。</li></ul><h3 id="41c0c1e9-8d99-8062-afde-c87cfeb64742" class="" dir="auto">Experience（經歷）</h3><p id="41c0c1e9-8d99-803f-8f69-e3654ebb4e8d" class="" dir="auto">整理個人參與過的活動、專案、課程或其他經驗。</p><p id="41c0c1e9-8d99-809a-9242-e80a752d4b13" class="" dir="auto">可以呈現：</p><ul id="41c0c1e9-8d99-8024-933f-e3d27d25f866" class="bulleted-list" dir="auto"><li style="list-style-type:disc">學習經歷。</li></ul><ul id="41c0c1e9-8d99-80fb-9052-dcdff38ca5ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">團隊專案。</li></ul><ul id="41c0c1e9-8d99-8092-90ff-fb6d520c2ccf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">比賽參與。</li></ul><ul id="41c0c1e9-8d99-804f-9c0b-e61d95e8490e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">校內活動。</li></ul><ul id="41c0c1e9-8d99-8026-a264-c4caab151ca8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他重要經歷。</li></ul><h3 id="41c0c1e9-8d99-805b-8c43-dd46c62ae05e" class="" dir="auto">Contact（聯絡方式）</h3><p id="41c0c1e9-8d99-80f7-8f9f-d036bce6e2d5" class="" dir="auto">提供訪客可以聯絡你的管道。</p><p id="41c0c1e9-8d99-804e-9c5f-f22230640f72" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-803a-ac79-cf1e25a785de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Email。</li></ul><ul id="41c0c1e9-8d99-8059-bb50-f170be0099f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群平台。</li></ul><ul id="41c0c1e9-8d99-80d3-ae9d-c4b1ea4556fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品集平台。</li></ul><ul id="41c0c1e9-8d99-8001-af09-de0a4a4882f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他聯絡資訊。</li></ul><h2 id="41c0c1e9-8d99-8032-8d14-cc769c1fe406" class="" dir="auto">3. 網站閱讀動線</h2><p id="41c0c1e9-8d99-8064-b2a9-fabab5ba7c5e" class="" dir="auto">個人介紹網站可以依照以下順序安排：</p><p id="41c0c1e9-8d99-80ad-a660-eaf673739282" class="" dir="auto">認識你 → 了解你 → 知道你會什麼 → 看見成果 → 了解經歷 → 聯絡你</p><p id="41c0c1e9-8d99-8028-9fb8-d302ba874687" class="" dir="auto">這個順序是從基本認識逐漸延伸到具體能力與行動。</p><hr id="41c0c1e9-8d99-8052-afc8-e8cc0e066b74" dir="auto"/><h1 id="41c0c1e9-8d99-8046-9c08-f2e7038d1d96" class="" dir="auto">六、個人網站的內容與定位</h1><h2 id="41c0c1e9-8d99-80e1-b580-efc8f7cf16a2" class="" dir="auto">1. 從興趣轉化為設計能力</h2><p id="41c0c1e9-8d99-8011-9503-fc84dd252f8e" class="" dir="auto">網站不應只是單純列出興趣，例如「喜歡畫畫、喜歡玩遊戲、喜歡看實況」。</p><p id="41c0c1e9-8d99-80c9-b40e-f8900aaf4fb8" class="" dir="auto">如果希望網站能呈現設計能力，可以進一步說明這些興趣如何轉化成觀察、分析與創作。</p><p id="41c0c1e9-8d99-8022-8b5d-e3654a2a7544" class="" dir="auto">例如：</p><table id="41c0c1e9-8d99-80e6-a120-d6f4c59aaad2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-804d-af21-e4bbd44b5321" dir="ltr"><th id="cN;H" class="simple-table-header-color simple-table-header">興趣</th><th id="_@^&gt;" class="simple-table-header-color simple-table-header">可以延伸的設計能力</th></tr></thead><tbody><tr id="41c0c1e9-8d99-800a-be30-c4f1fb411173" dir="ltr"><td id="cN;H" class="">繪畫</td><td id="_@^&gt;" class="">插畫、角色設計、視覺表現</td></tr><tr id="41c0c1e9-8d99-8098-ae52-c8e1655da24a" dir="ltr"><td id="cN;H" class="">玩遊戲</td><td id="_@^&gt;" class="">互動體驗、操作流程、遊戲機制觀察</td></tr><tr id="41c0c1e9-8d99-8085-b81f-ea43a5900a79" dir="ltr"><td id="cN;H" class="">看遊戲實況</td><td id="_@^&gt;" class="">敘事觀察、玩家反應、遊戲體驗分析</td></tr><tr id="41c0c1e9-8d99-8066-aec5-ebd88bc0e2bc" dir="ltr"><td id="cN;H" class="">獨立遊戲</td><td id="_@^&gt;" class="">美術風格、遊戲敘事、創意設計</td></tr><tr id="41c0c1e9-8d99-807e-8c26-c76b35d1c8f1" dir="ltr"><td id="cN;H" class="">恐怖與解謎遊戲</td><td id="_@^&gt;" class="">氛圍營造、視覺線索、資訊呈現</td></tr></tbody></table><p id="41c0c1e9-8d99-8088-957d-dd51108ff2cd" class="" dir="auto">重點是讓興趣與設計之間建立連結，而不是單純描述日常娛樂。</p><h2 id="41c0c1e9-8d99-803d-89c2-e8ae9d242dde" class="" dir="auto">2. Game &amp; Visual Lab（遊戲與視覺實驗室）</h2><p id="41c0c1e9-8d99-805c-9979-f37b2a900dc5" class="" dir="auto">因為對遊戲設計有興趣，可以在正式作品集之外，設立一個專門展示遊戲相關觀察與創作的區塊。</p><p id="41c0c1e9-8d99-801a-88f7-cbb4f047be68" class="" dir="auto">這個區塊可以呈現：</p><h3 id="41c0c1e9-8d99-80f1-bff2-fd259a6e0ff7" class="" dir="auto">Game Observation（遊戲觀察）</h3><p id="41c0c1e9-8d99-80f7-b2cf-f4028236e7ee" class="" dir="auto">觀察遊戲的：</p><ul id="41c0c1e9-8d99-80d4-801f-f9708fa474a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">美術風格。</li></ul><ul id="41c0c1e9-8d99-807b-bc57-f92cd2f4420f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲氛圍。</li></ul><ul id="41c0c1e9-8d99-8081-aa99-d89df13f017d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">敘事方式。</li></ul><ul id="41c0c1e9-8d99-80d7-b451-e50db46e660f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">解謎機制。</li></ul><ul id="41c0c1e9-8d99-8008-910a-ec7bb1c2c2bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">玩家互動。</li></ul><ul id="41c0c1e9-8d99-809c-8d98-e12ff8356fc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">介面設計。</li></ul><p id="41c0c1e9-8d99-80d3-888f-ceeeb9487eeb" class="" dir="auto">例如分析恐怖遊戲如何透過有限的視野、局部光線與未知感，建立緊張的遊戲氛圍。</p><h3 id="41c0c1e9-8d99-8029-87d8-e6f26bdfad39" class="" dir="auto">Illustration Study（插畫研究）</h3><p id="41c0c1e9-8d99-8044-b4c4-d2ec6979e9fe" class="" dir="auto">展示：</p><ul id="41c0c1e9-8d99-804f-a222-c12f5cde44a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">原創角色設計。</li></ul><ul id="41c0c1e9-8d99-80cb-b4cb-ecbf382e84ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">場景概念草圖。</li></ul><ul id="41c0c1e9-8d99-8009-abab-dbf85c1a0f2a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">道具設計。</li></ul><ul id="41c0c1e9-8d99-802b-b2ec-d1e058935307" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩與情緒研究。</li></ul><ul id="41c0c1e9-8d99-80c2-be7e-dc6c3cf36e99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同視覺風格的嘗試。</li></ul><h3 id="41c0c1e9-8d99-80c5-b615-e56a8014f102" class="" dir="auto">Interface Design（介面設計）</h3><p id="41c0c1e9-8d99-80e6-b262-dbae8e87d18b" class="" dir="auto">嘗試將遊戲觀察轉化成具體的介面設計。</p><p id="41c0c1e9-8d99-8001-9128-c0e688ce2630" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80c9-bcb1-e3ae9baa8d09" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲主選單重新設計。</li></ul><ul id="41c0c1e9-8d99-8001-9b1e-c6f4bbb30441" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲 HUD 介面。</li></ul><ul id="41c0c1e9-8d99-80a8-9541-e1ba2d414fd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲道具欄。</li></ul><ul id="41c0c1e9-8d99-80be-adfd-ed7786f55b74" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲操作介面。</li></ul><ul id="41c0c1e9-8d99-806e-b858-e2e44f224f4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">虛構遊戲的視覺識別。</li></ul><h3 id="41c0c1e9-8d99-8015-81e7-dd8aba7f5806" class="" dir="auto">Puzzle &amp; Mechanics（解謎與遊戲機制）</h3><p id="41c0c1e9-8d99-804a-a70d-c3230dc74f52" class="" dir="auto">觀察遊戲如何安排玩家的操作與思考。</p><p id="41c0c1e9-8d99-8058-8144-e0147f270331" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80f8-925f-d69a65585a06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">線索如何被呈現。</li></ul><ul id="41c0c1e9-8d99-80ad-a6a0-e2c8a992a425" class="bulleted-list" dir="auto"><li style="list-style-type:disc">玩家如何理解規則。</li></ul><ul id="41c0c1e9-8d99-802d-bbaa-d10cf8e403b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">解謎步驟如何安排。</li></ul><ul id="41c0c1e9-8d99-80e4-8d38-c7319b9057ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲如何引導玩家發現資訊。</li></ul><h2 id="41c0c1e9-8d99-804d-814b-edc194a6f988" class="" dir="auto">3. 從遊戲評論轉化為設計研究</h2><p id="41c0c1e9-8d99-8031-bc4b-c6c432bf94cf" class="" dir="auto">單純寫「我喜歡這款遊戲」或「這款遊戲很好玩」，比較難呈現設計能力。</p><p id="41c0c1e9-8d99-80d5-8413-de012dce1e63" class="" dir="auto">可以改成：</p><ol type="1" id="41c0c1e9-8d99-80da-96d0-c6e2a56d9440" class="numbered-list" start="1" dir="auto"><li>選擇一個遊戲設計元素。</li></ol><ol type="1" id="41c0c1e9-8d99-80d6-9be2-d5baaace6260" class="numbered-list" start="2" dir="auto"><li>觀察它如何運作。</li></ol><ol type="1" id="41c0c1e9-8d99-80fa-a674-dda8acd623d9" class="numbered-list" start="3" dir="auto"><li>分析它帶給玩家什麼體驗。</li></ol><ol type="1" id="41c0c1e9-8d99-8059-8f80-cd5e09fbebe9" class="numbered-list" start="4" dir="auto"><li>思考設計背後的視覺或互動原理。</li></ol><ol type="1" id="41c0c1e9-8d99-805b-b9d7-cab29f79fd75" class="numbered-list" start="5" dir="auto"><li>將觀察轉化為自己的設計實驗。</li></ol><p id="41c0c1e9-8d99-80cc-b829-d833df66a0bd" class="" dir="auto">例如：</p><p id="41c0c1e9-8d99-80f3-9fcf-e4dd023ff4fd" class="" dir="auto">主題：恐怖遊戲中的視線限制。</p><p id="41c0c1e9-8d99-80b2-9fbd-d1824c7ea091" class="" dir="auto">觀察：遊戲透過有限的可視範圍，使玩家無法掌握完整環境。</p><p id="41c0c1e9-8d99-80e5-b2cc-e9e1e61567b4" class="" dir="auto">分析：玩家需要依靠局部光線與環境線索判斷周遭狀況。</p><p id="41c0c1e9-8d99-809c-8039-d4172669e6d5" class="" dir="auto">延伸創作：製作一張場景概念圖，嘗試透過光影與構圖建立未知感。</p><p id="41c0c1e9-8d99-80f7-904a-f7cf590010e0" class="" dir="auto">這樣能讓網站呈現出從興趣、觀察到設計實踐的完整過程。</p><hr id="41c0c1e9-8d99-8005-9a26-c0908eb40281" dir="auto"/><h1 id="41c0c1e9-8d99-803d-aef3-d006cd7e472a" class="" dir="auto">七、個人網站的視覺設計方向</h1><h2 id="41c0c1e9-8d99-80e2-9811-e20733fcc50f" class="" dir="auto">1. 網站定位</h2><p id="41c0c1e9-8d99-80cf-be83-fcf2febcafed" class="" dir="auto">經過網站內容與興趣方向的討論，整體定位為：</p><p id="41c0c1e9-8d99-80b3-90bc-c888e6e44412" class="" dir="auto"><strong>以視覺設計為核心，延伸到遊戲敘事與互動體驗的個人作品網站。</strong></p><p id="41c0c1e9-8d99-80b1-842c-f9b79beec270" class="" dir="auto">個人定位文字：</p><p id="41c0c1e9-8d99-806c-946b-efb4eedd8960" class="" dir="auto">Visual Designer in Progress.</p><p id="41c0c1e9-8d99-8017-955f-dcd353b820f2" class="" dir="auto">主要關鍵字：</p><p id="41c0c1e9-8d99-807e-99bc-df2be22b09fc" class="" dir="auto">Visual Design × Game Exploration × Illustration</p><h2 id="41c0c1e9-8d99-8004-8e08-cf240f8feb52" class="" dir="auto">2. 視覺風格方向</h2><p id="41c0c1e9-8d99-8097-8297-eae44f98e361" class="" dir="auto">選擇以「Personal Archive（個人設計檔案室）」作為整體視覺概念。</p><p id="41c0c1e9-8d99-80d1-afc0-ed32539d91d9" class="" dir="auto">主要氛圍：</p><ul id="41c0c1e9-8d99-80fa-8169-cdeec0fbd3ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">神秘感。</li></ul><ul id="41c0c1e9-8d99-80bd-b014-e56f7c8d31f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檔案室。</li></ul><ul id="41c0c1e9-8d99-807c-8011-f51f121894b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">線索探索。</li></ul><ul id="41c0c1e9-8d99-8096-92c6-f9e2cca4b254" class="bulleted-list" dir="auto"><li style="list-style-type:disc">編輯設計感。</li></ul><ul id="41c0c1e9-8d99-8010-be11-d708ceb5e73d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡約與理性。</li></ul><p id="41c0c1e9-8d99-804f-8939-f917c00c4439" class="" dir="auto">整體以淺色系為基礎，遊戲元素則維持中等程度，不讓網站變成過度遊戲化的介面。</p><h2 id="41c0c1e9-8d99-801f-9fa7-e48c51a9988c" class="" dir="auto">3. 色彩規劃</h2><table id="41c0c1e9-8d99-8030-a561-ce512abe33ba" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-809e-9d9f-f8f7b290abe0" dir="ltr"><th id="i[Ug" class="simple-table-header-color simple-table-header">色彩</th><th id="bUPo" class="simple-table-header-color simple-table-header">色碼</th><th id="yg\G" class="simple-table-header-color simple-table-header">使用方式</th></tr></thead><tbody><tr id="41c0c1e9-8d99-80da-b610-d88f9eddc517" dir="ltr"><td id="i[Ug" class="">紙張白</td><td id="bUPo" class=""><code>#F3F0E8</code></td><td id="yg\G" class="">主要背景</td></tr><tr id="41c0c1e9-8d99-80e2-97ca-cc9ceb59cce8" dir="ltr"><td id="i[Ug" class="">霧面米灰</td><td id="bUPo" class=""><code>#DCD9CE</code></td><td id="yg\G" class="">次要背景、區塊</td></tr><tr id="41c0c1e9-8d99-8001-b6d3-fad0775de2ac" dir="ltr"><td id="i[Ug" class="">墨綠灰</td><td id="bUPo" class=""><code>#303630</code></td><td id="yg\G" class="">主要文字</td></tr><tr id="41c0c1e9-8d99-8010-82a5-c95dd30dc5a7" dir="ltr"><td id="i[Ug" class="">低飽和磚紅</td><td id="bUPo" class=""><code>#A65D4C</code></td><td id="yg\G" class="">強調色、檔案標籤、索引</td></tr></tbody></table><h3 id="41c0c1e9-8d99-807e-b071-fb3707ac5383" class="" dir="auto">色彩使用邏輯</h3><ul id="41c0c1e9-8d99-80d4-8548-c3418a0b7b06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白色建立紙張與檔案的質感。</li></ul><ul id="41c0c1e9-8d99-8047-8eb0-e25a07d8c676" class="bulleted-list" dir="auto"><li style="list-style-type:disc">墨綠灰提供主要文字的閱讀對比。</li></ul><ul id="41c0c1e9-8d99-809f-aa9d-ccfeb8cbef6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">霧面米灰用於區塊區隔。</li></ul><ul id="41c0c1e9-8d99-8072-a88c-ca6bf08eaef3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">磚紅色用於強調資訊，避免整體過於平淡。</li></ul><p id="41c0c1e9-8d99-8032-8ef6-c27935f9cea7" class="" dir="auto">強調色不需要大量使用，而是集中在重要標籤、編號、連結或 CTA。</p><h2 id="41c0c1e9-8d99-80b1-bfef-e833efb01d81" class="" dir="auto">4. 字體規劃</h2><p id="41c0c1e9-8d99-80b3-8621-e37bda2ba646" class="" dir="auto">中文：</p><ul id="41c0c1e9-8d99-80bd-9ff5-c9e56eee9fc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Noto Sans TC</li></ul><ul id="41c0c1e9-8d99-8003-9591-e301a814176f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Source Han Sans（思源黑體）</li></ul><p id="41c0c1e9-8d99-8071-adaa-f2d8cdebafd0" class="" dir="auto">英文與數字：</p><ul id="41c0c1e9-8d99-8018-aa70-d1fb7cd35574" class="bulleted-list" dir="auto"><li style="list-style-type:disc">DM Mono</li></ul><ul id="41c0c1e9-8d99-80cb-94be-d5ab7f274d87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Space Mono</li></ul><h3 id="41c0c1e9-8d99-806c-bbc7-ee0c319e99e5" class="" dir="auto">字體搭配概念</h3><p id="41c0c1e9-8d99-8064-9a2b-dff7c3fe5e55" class="" dir="auto">中文使用清楚易讀的無襯線字體，英文與數字則使用等寬字體，營造檔案編號與資料標籤的感覺。</p><p id="41c0c1e9-8d99-80d8-9dc2-eea565aa08ac" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-809a-a2b1-d9f123709f09" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文姓名與主要標題：中文無襯線字體。</li></ul><ul id="41c0c1e9-8d99-80c5-9ac4-ccb3abddc123" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文標籤：等寬字體。</li></ul><ul id="41c0c1e9-8d99-8000-b65f-ce2a21e44f4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品編號：等寬字體。</li></ul><ul id="41c0c1e9-8d99-80f9-8b49-db0acb816b00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內文：易閱讀的中文無襯線字體。</li></ul><h2 id="41c0c1e9-8d99-8043-b738-c9bd60409342" class="" dir="auto">5. 排版與版面配置</h2><p id="41c0c1e9-8d99-8006-9044-e90698da777c" class="" dir="auto">主要使用編輯式排版（Editorial Layout）。</p><p id="41c0c1e9-8d99-80bb-badd-f06f5fa93299" class="" dir="auto">設計特徵：</p><ul id="41c0c1e9-8d99-80ab-ba27-eebb632787a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清楚的標題層級。</li></ul><ul id="41c0c1e9-8d99-8059-8b79-f48d4e81081c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量留白。</li></ul><ul id="41c0c1e9-8d99-809d-a0bf-cb11ac9509df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">細線分隔。</li></ul><ul id="41c0c1e9-8d99-8075-98cb-e5cb96c0df3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檔案編號。</li></ul><ul id="41c0c1e9-8d99-8094-bf90-de38bb0fa4ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">小型英文標籤。</li></ul><ul id="41c0c1e9-8d99-8022-9d71-e1b2c1303eb6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">卡片式作品區塊。</li></ul><ul id="41c0c1e9-8d99-800a-9cb1-fe7a0c006ea0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左右分欄的主視覺。</li></ul><h3 id="41c0c1e9-8d99-801d-9ed2-d25ac514a22c" class="" dir="auto">Hero 區塊</h3><p id="41c0c1e9-8d99-80c8-9eea-ee99360f6779" class="" dir="auto">採用左右分欄：</p><ul id="41c0c1e9-8d99-8079-9420-cbc9f6bef348" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左側：中文姓名、英文姓名、個人介紹。</li></ul><ul id="41c0c1e9-8d99-806a-a4ad-c08b860d7adc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">右側：幾何主視覺或個人視覺圖像。</li></ul><h3 id="41c0c1e9-8d99-80e9-a9e8-c6babc5e8593" class="" dir="auto">作品區塊</h3><p id="41c0c1e9-8d99-80da-8f39-d8082f40f689" class="" dir="auto">透過卡片排列展示不同作品，並利用標籤、編號與細線建立檔案分類的視覺感。</p><h3 id="41c0c1e9-8d99-80ac-959e-ce7e6be9d2d1" class="" dir="auto">遊戲實驗區塊</h3><p id="41c0c1e9-8d99-80c6-86ac-f45e579b62cd" class="" dir="auto">以 FILE 001、FILE 002 等形式分類，讓不同創作方向具有檔案索引的感覺。</p><h2 id="41c0c1e9-8d99-80ed-9179-d688ee9be0df" class="" dir="auto">6. 遊戲元素的使用原則</h2><p id="41c0c1e9-8d99-80da-ad46-d631438a1b85" class="" dir="auto">雖然網站包含遊戲探索的概念，但不希望過度使用常見的遊戲視覺符號。</p><p id="41c0c1e9-8d99-80da-9cea-e8a9165fb9c4" class="" dir="auto">避免：</p><ul id="41c0c1e9-8d99-8034-bd27-e73dd870946a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量像素字體。</li></ul><ul id="41c0c1e9-8d99-80a5-9ac1-cd7337a2fc2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">過多血跡或血腥裝飾。</li></ul><ul id="41c0c1e9-8d99-80e3-9168-c0671a45a0b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">過度使用故障特效（Glitch）。</li></ul><ul id="41c0c1e9-8d99-80e6-88a9-d2c6b73dee75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">全站使用深色背景。</li></ul><ul id="41c0c1e9-8d99-8010-8e66-e8cfa166ad3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">把所有區塊都設計成遊戲操作介面。</li></ul><p id="41c0c1e9-8d99-80c1-bf16-cf322a15423b" class="" dir="auto">保留：</p><ul id="41c0c1e9-8d99-80e3-b92f-fc2d1383b933" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檔案標籤。</li></ul><ul id="41c0c1e9-8d99-805d-8d1d-d665ed8c496c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">索引編號。</li></ul><ul id="41c0c1e9-8d99-80e7-a7a3-d08b1be3f9d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">線索式分類。</li></ul><ul id="41c0c1e9-8d99-80d3-a746-e199dd1e9878" class="bulleted-list" dir="auto"><li style="list-style-type:disc">局部的神秘感。</li></ul><ul id="41c0c1e9-8d99-80be-a22f-e996b9db33cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">細緻的互動效果。</li></ul><p id="41c0c1e9-8d99-80a7-a23a-eec51cc421d1" class="" dir="auto">核心原則：讓遊戲元素成為網站個人特色，而不是干擾作品閱讀的裝飾。</p><hr id="41c0c1e9-8d99-8038-bf0e-dd2cde49acc2" dir="auto"/><h1 id="41c0c1e9-8d99-8040-ae17-fa2f78912b06" class="" dir="auto">八、網站互動與響應式設計</h1><h2 id="41c0c1e9-8d99-8070-8cf9-d6f947d7535b" class="" dir="auto">1. Hover（滑鼠懸停）</h2><p id="41c0c1e9-8d99-80e2-941c-fa00ea6939b7" class="" dir="auto">當滑鼠移動到某個元素上時，介面產生變化。</p><p id="41c0c1e9-8d99-8027-917d-c90ae6099062" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80e5-9eff-ebb7bcc01fe6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">連結出現底線。</li></ul><ul id="41c0c1e9-8d99-808a-b0dc-e72119069a57" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品卡片輕微放大。</li></ul><ul id="41c0c1e9-8d99-8037-9047-dce8977aff1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">索引編號改變顏色。</li></ul><ul id="41c0c1e9-8d99-80ea-b279-d94e1f863882" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕出現背景變化。</li></ul><p id="41c0c1e9-8d99-8048-ac91-ffed74862c28" class="" dir="auto">Hover 的作用是提供操作提示與互動回饋。</p><h2 id="41c0c1e9-8d99-806b-82f5-fc4e2f9a2036" class="" dir="auto">2. Active（啟用狀態）</h2><p id="41c0c1e9-8d99-8083-8415-c9cb3b0d3314" class="" dir="auto">表示元素目前正在被操作或處於啟用狀態。</p><p id="41c0c1e9-8d99-802c-91bc-f140baaea039" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80d1-ad5b-e939485a1c1e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽列目前所在的區塊。</li></ul><ul id="41c0c1e9-8d99-805d-8bc7-c38d13cc5142" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正在被點擊的按鈕。</li></ul><ul id="41c0c1e9-8d99-80a9-87cc-c02cd9a98d5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">已選取的分類標籤。</li></ul><h2 id="41c0c1e9-8d99-8004-9535-e6b523ce89d9" class="" dir="auto">3. Focus（焦點狀態）</h2><p id="41c0c1e9-8d99-808d-a4b0-d235ae9cd414" class="" dir="auto">表示目前透過鍵盤或其他方式選取到的介面元素。</p><p id="41c0c1e9-8d99-8040-8a95-ffcd756d29f6" class="" dir="auto">例如使用 Tab 鍵移動到網站中的連結或按鈕時，應該有明確的焦點提示。</p><p id="41c0c1e9-8d99-806a-bd5f-d8a27df347b1" class="" dir="auto">Focus 對鍵盤操作與無障礙使用尤其重要。</p><h2 id="41c0c1e9-8d99-80d9-a3de-d8592df0eefd" class="" dir="auto">4. Disabled（停用狀態）</h2><p id="41c0c1e9-8d99-806f-9945-eeddf6b7dd38" class="" dir="auto">表示某個功能目前無法操作。</p><p id="41c0c1e9-8d99-8019-9cf3-dab2f5b91a8d" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-8001-9800-e3481ef40d2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">尚未填寫必要資料前，表單送出按鈕無法使用。</li></ul><ul id="41c0c1e9-8d99-80bd-8b29-c45dd052d9ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">某項功能尚未開放。</li></ul><ul id="41c0c1e9-8d99-8039-b9cf-ed368d98a7b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">某個選項目前不可選取。</li></ul><h2 id="41c0c1e9-8d99-807a-9854-f6ba83850018" class="" dir="auto">5. Error（錯誤狀態）</h2><p id="41c0c1e9-8d99-80b7-aa3e-c41b64c5aaca" class="" dir="auto">表示使用者操作或輸入內容發生錯誤。</p><p id="41c0c1e9-8d99-801c-9e73-fb4315bbd4c2" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80e6-a072-d2715b6eb28b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">表單欄位格式不正確。</li></ul><ul id="41c0c1e9-8d99-8000-b3f6-dc694e688673" class="bulleted-list" dir="auto"><li style="list-style-type:disc">必填欄位未填寫。</li></ul><ul id="41c0c1e9-8d99-8056-9f94-d577fe822cee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站發生載入問題。</li></ul><h2 id="41c0c1e9-8d99-80ec-b9c7-ea8fd8456748" class="" dir="auto">6. Success（成功狀態）</h2><p id="41c0c1e9-8d99-8029-af53-fae312cd7d93" class="" dir="auto">表示使用者已成功完成操作。</p><p id="41c0c1e9-8d99-801d-b90d-f14502a9ded8" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80d7-9f64-cb8a7050fdf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">表單成功送出。</li></ul><ul id="41c0c1e9-8d99-80eb-bf11-c677d15152ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聯絡資訊成功複製。</li></ul><ul id="41c0c1e9-8d99-8049-a173-f6ff1720f1c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">操作完成後出現確認訊息。</li></ul><h2 id="41c0c1e9-8d99-803f-9011-d167d704570a" class="" dir="auto">7. Default（預設狀態）</h2><p id="41c0c1e9-8d99-805e-8b07-c0ece30ffb06" class="" dir="auto">介面在尚未進行任何操作時的初始樣貌。</p><p id="41c0c1e9-8d99-806e-997e-e956418a5b84" class="" dir="auto">例如一般按鈕、連結與作品卡片在滑鼠未移入時的呈現方式。</p><h3 id="41c0c1e9-8d99-80a8-941d-d9028b24eaf9" class="" dir="auto">互動狀態總整理</h3><table id="41c0c1e9-8d99-80ac-a0ab-eb5894d759b8" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-80c4-8445-e2bc2a016af8" dir="ltr"><th id="CmW`" class="simple-table-header-color simple-table-header">狀態</th><th id="mMT[" class="simple-table-header-color simple-table-header">意義</th></tr></thead><tbody><tr id="41c0c1e9-8d99-8068-99fd-e5bdecb7cdfb" dir="ltr"><td id="CmW`" class="">Default</td><td id="mMT[" class="">預設狀態</td></tr><tr id="41c0c1e9-8d99-8045-816f-e313983a8761" dir="ltr"><td id="CmW`" class="">Hover</td><td id="mMT[" class="">滑鼠懸停</td></tr><tr id="41c0c1e9-8d99-807a-aa00-caccb4f315d7" dir="ltr"><td id="CmW`" class="">Active</td><td id="mMT[" class="">啟用或操作中</td></tr><tr id="41c0c1e9-8d99-8005-a9cf-d4a0e35f0a48" dir="ltr"><td id="CmW`" class="">Focus</td><td id="mMT[" class="">鍵盤焦點</td></tr><tr id="41c0c1e9-8d99-80ea-9924-e58541ffdabf" dir="ltr"><td id="CmW`" class="">Disabled</td><td id="mMT[" class="">停用</td></tr><tr id="41c0c1e9-8d99-80d9-8745-e5c534996041" dir="ltr"><td id="CmW`" class="">Error</td><td id="mMT[" class="">錯誤</td></tr><tr id="41c0c1e9-8d99-808c-9961-c6183a4fad9c" dir="ltr"><td id="CmW`" class="">Success</td><td id="mMT[" class="">成功</td></tr></tbody></table><p id="41c0c1e9-8d99-8066-8a2c-dae5df56ca15" class="" dir="auto">設計介面時，不應只考慮靜態畫面，也要思考使用者操作後的不同狀態。</p><h2 id="41c0c1e9-8d99-8042-9c45-f5aff9943429" class="" dir="auto">8. Responsive Design（響應式設計）</h2><p id="41c0c1e9-8d99-806b-a4b6-ef56996b105f" class="" dir="auto">響應式設計是讓網站能夠依照不同裝置與螢幕尺寸，自動調整版面與內容配置。</p><p id="41c0c1e9-8d99-80b1-b111-d63e4787d3e7" class="" dir="auto">常見裝置：</p><ul id="41c0c1e9-8d99-80fe-9a28-f9ef4ab2766d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桌上型電腦。</li></ul><ul id="41c0c1e9-8d99-8002-bc5e-ea35cdefae8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆記型電腦。</li></ul><ul id="41c0c1e9-8d99-80ad-b5d1-d4f819b42e90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平板。</li></ul><ul id="41c0c1e9-8d99-80d1-b79e-f4a3a1c7acc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機。</li></ul><h3 id="41c0c1e9-8d99-80e5-893c-dc8793cc6eb5" class="" dir="auto">桌面版與手機版的差異</h3><p id="41c0c1e9-8d99-8080-863e-f7565799cd1c" class="" dir="auto">桌面版：</p><ul id="41c0c1e9-8d99-80fb-9871-d227a1ff1d2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以使用左右分欄。</li></ul><ul id="41c0c1e9-8d99-80c9-9646-f2527adf4d82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品卡片可以多欄排列。</li></ul><ul id="41c0c1e9-8d99-804a-92e0-faea9c122df1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽列可以完整顯示。</li></ul><ul id="41c0c1e9-8d99-8026-867e-ea87b68f8982" class="bulleted-list" dir="auto"><li style="list-style-type:disc">有較大的版面空間。</li></ul><p id="41c0c1e9-8d99-80a2-9de9-d289342369e8" class="" dir="auto">手機版：</p><ul id="41c0c1e9-8d99-8011-b7f6-d7cd5d846e14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內容通常改為單欄排列。</li></ul><ul id="41c0c1e9-8d99-80bf-8d72-ffd561506ed3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽列可以改成選單按鈕。</li></ul><ul id="41c0c1e9-8d99-8088-8233-fa8afa21fc5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片與文字需要重新安排。</li></ul><ul id="41c0c1e9-8d99-8075-819e-fa7511f706e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字尺寸與間距需要調整。</li></ul><ul id="41c0c1e9-8d99-806f-a63e-e84a36f639da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕應保留足夠的操作空間。</li></ul><h3 id="41c0c1e9-8d99-801f-96a5-eb6ef4857a41" class="" dir="auto">響應式設計的核心</h3><p id="41c0c1e9-8d99-80b9-bae1-f937a5b06b59" class="" dir="auto">不是單純把桌面版縮小，而是依照不同裝置的使用情境，重新安排資訊與操作方式。</p><hr id="41c0c1e9-8d99-809e-a6f8-d89fe79eacbc" dir="auto"/><h1 id="41c0c1e9-8d99-80d5-b671-c516680c38bd" class="" dir="auto">九、設計工具與實作技術</h1><h2 id="41c0c1e9-8d99-8013-8abc-c7b7c4d7b8a7" class="" dir="auto">1. Figma</h2><p id="41c0c1e9-8d99-8011-bf16-fed2e7ae721e" class="" dir="auto">主要用於 UI／UX 設計與原型製作。</p><p id="41c0c1e9-8d99-80f7-a9be-cd14fe7e7b1f" class="" dir="auto">可以用來：</p><ul id="41c0c1e9-8d99-80f3-911e-f9e8a7b23867" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作 Wireframe。</li></ul><ul id="41c0c1e9-8d99-80ca-bc1c-db63f7d416ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計網站介面。</li></ul><ul id="41c0c1e9-8d99-808f-a52c-cd129b09800f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立元件。</li></ul><ul id="41c0c1e9-8d99-801b-979e-cb570c273dc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">規劃色彩與字體系統。</li></ul><ul id="41c0c1e9-8d99-804a-be84-d93c005bf900" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作 Prototype。</li></ul><ul id="41c0c1e9-8d99-801b-ae9e-de527a8bd21d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">模擬互動流程。</li></ul><h2 id="41c0c1e9-8d99-80f8-840b-d7bb325fa468" class="" dir="auto">2. Illustrator</h2><p id="41c0c1e9-8d99-8060-947c-f6b8bb24f5c7" class="" dir="auto">主要用於向量圖形與視覺設計。</p><p id="41c0c1e9-8d99-807b-9467-fda91d429deb" class="" dir="auto">可以用來：</p><ul id="41c0c1e9-8d99-809f-926a-dcde4a9b23f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作圖示。</li></ul><ul id="41c0c1e9-8d99-802b-ba56-f679d92b06fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計標誌。</li></ul><ul id="41c0c1e9-8d99-80b7-844e-da2d92dda459" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作幾何圖形。</li></ul><ul id="41c0c1e9-8d99-803a-97b8-c2b8a0609771" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立插畫。</li></ul><ul id="41c0c1e9-8d99-8031-b079-f2e34701dae8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作向量視覺元素。</li></ul><h2 id="41c0c1e9-8d99-8087-bff9-d68e2870c253" class="" dir="auto">3. Photoshop</h2><p id="41c0c1e9-8d99-8029-a177-c082eece6644" class="" dir="auto">主要用於影像處理與合成。</p><p id="41c0c1e9-8d99-8062-b426-f4b0ff43bdb3" class="" dir="auto">可以用來：</p><ul id="41c0c1e9-8d99-809f-8d66-ddad8ede8126" class="bulleted-list" dir="auto"><li style="list-style-type:disc">修整照片。</li></ul><ul id="41c0c1e9-8d99-80e9-8726-f87dd3e6831e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整圖片色彩。</li></ul><ul id="41c0c1e9-8d99-80c8-83d3-d273a571c923" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作影像合成。</li></ul><ul id="41c0c1e9-8d99-80d5-b589-fb196937e9dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">處理網站主視覺素材。</li></ul><h2 id="41c0c1e9-8d99-80a9-87c4-f827aabf5a4f" class="" dir="auto">4. VS Code</h2><p id="41c0c1e9-8d99-8097-a663-ee3cd8720865" class="" dir="auto">主要用於編輯網站程式碼。</p><p id="41c0c1e9-8d99-8020-b7ce-c4fd56e92b18" class="" dir="auto">在網站製作中，可以用來編輯 HTML、CSS 與 JavaScript。</p><h2 id="41c0c1e9-8d99-80cd-849a-d337217eca13" class="" dir="auto">5. HTML、CSS、JavaScript</h2><h3 id="41c0c1e9-8d99-80a0-b2e5-f4673b069ee3" class="" dir="auto">HTML</h3><p id="41c0c1e9-8d99-80c2-9c78-c35fe0a9bcf5" class="" dir="auto">負責網站的內容與結構。</p><p id="41c0c1e9-8d99-80c4-90ab-f54f6a60bc1e" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-8066-ae8b-d4a9c531f427" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題。</li></ul><ul id="41c0c1e9-8d99-80e1-ad09-db3a1c80549a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">段落。</li></ul><ul id="41c0c1e9-8d99-80b3-a95b-ea9e215513f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片。</li></ul><ul id="41c0c1e9-8d99-80e5-b9b2-dd599888c313" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽列。</li></ul><ul id="41c0c1e9-8d99-80a8-8abe-fc89722f5349" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品區塊。</li></ul><ul id="41c0c1e9-8d99-80f1-b233-ff209e63825c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聯絡資訊。</li></ul><h3 id="41c0c1e9-8d99-8059-9344-c90ea2f8ecfd" class="" dir="auto">CSS</h3><p id="41c0c1e9-8d99-8028-bf36-fb83e8f271f2" class="" dir="auto">負責網站的視覺呈現。</p><p id="41c0c1e9-8d99-80eb-82a2-ec4506eac436" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-8036-b80e-d8a3a1cd2c43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩。</li></ul><ul id="41c0c1e9-8d99-80c0-ae5d-d782a41b83ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體。</li></ul><ul id="41c0c1e9-8d99-804d-82ee-f8f2429f65dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">排版。</li></ul><ul id="41c0c1e9-8d99-8030-a195-f6e36f073205" class="bulleted-list" dir="auto"><li style="list-style-type:disc">間距。</li></ul><ul id="41c0c1e9-8d99-80d2-9416-c72094ea075f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片尺寸。</li></ul><ul id="41c0c1e9-8d99-805a-9b89-c49692aa48a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">響應式版面。</li></ul><ul id="41c0c1e9-8d99-8030-86ce-efbdada0d2cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hover 效果。</li></ul><h3 id="41c0c1e9-8d99-80a9-9f8a-ebd6cc8ea651" class="" dir="auto">JavaScript</h3><p id="41c0c1e9-8d99-80f4-9497-c2ba145bf0df" class="" dir="auto">負責網站的互動與動態功能。</p><p id="41c0c1e9-8d99-808d-a2ed-fde42fabbbff" class="" dir="auto">例如：</p><ul id="41c0c1e9-8d99-80dd-a9d0-c3fc426551fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機版導覽選單。</li></ul><ul id="41c0c1e9-8d99-80fa-aed9-de4a45489cdd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">按鈕互動。</li></ul><ul id="41c0c1e9-8d99-80ff-b63f-d1657eb3551b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動態效果。</li></ul><ul id="41c0c1e9-8d99-80f8-bba4-c5f0589d85fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用者操作後的畫面變化。</li></ul><p id="41c0c1e9-8d99-80fa-a504-da7c3c273c38" class="" dir="auto">三者的分工可以理解為：</p><p id="41c0c1e9-8d99-807c-b1da-e216f0a9f1ec" class="" dir="auto">HTML = 結構</p><p id="41c0c1e9-8d99-8019-9e3d-c0c3bd69fa27" class="" dir="auto">CSS = 外觀</p><p id="41c0c1e9-8d99-8053-a7b8-ceda40341b39" class="" dir="auto">JavaScript = 互動</p><hr id="41c0c1e9-8d99-80b0-b264-c71c2af22087" dir="auto"/><h1 id="41c0c1e9-8d99-80a3-8cf7-f27ad33aa559" class="" dir="auto">十、個人介紹網站的實際規劃成果</h1><h2 id="41c0c1e9-8d99-8002-b2db-f30e020a4e08" class="" dir="auto">1. 網站核心定位</h2><p id="41c0c1e9-8d99-80da-a510-ff5d58b9cc49" class="" dir="auto">網站名稱概念：</p><p id="41c0c1e9-8d99-8013-9e15-dc1be1c63a05" class="" dir="auto">Personal Archive</p><p id="41c0c1e9-8d99-80e1-9533-ed4f6a88a516" class="" dir="auto">網站定位：</p><p id="41c0c1e9-8d99-80d4-8258-c0e496752193" class="" dir="auto">以視覺設計為核心，延伸到遊戲敘事與互動體驗的個人作品網站。</p><p id="41c0c1e9-8d99-80e3-9933-f7908bf1666f" class="" dir="auto">個人識別：</p><ul id="41c0c1e9-8d99-80dd-873f-da647e175cd4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文姓名：陳妍瑀</li></ul><ul id="41c0c1e9-8d99-8083-9a89-c98a4dde9702" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文姓名：YAN YU</li></ul><ul id="41c0c1e9-8d99-8079-ac58-dbdd3975a8ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人定位：Visual Designer in Progress.</li></ul><ul id="41c0c1e9-8d99-8073-b500-e5e724840c0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主要領域：Visual Design × Game Exploration × Illustration</li></ul><h2 id="41c0c1e9-8d99-80b6-9eaa-c4b6b27fa715" class="" dir="auto">2. 網站內容架構</h2><p id="41c0c1e9-8d99-803a-965a-dec61347eee5" class="" dir="auto">最終規劃的主要區塊：</p><table id="41c0c1e9-8d99-8095-84c2-e9d7c7e03b4c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-80d5-bf27-c3d5ece44557" dir="ltr"><th id="Y}gp" class="simple-table-header-color simple-table-header">區塊</th><th id="WNNY" class="simple-table-header-color simple-table-header">內容</th><th id="X@nJ" class="simple-table-header-color simple-table-header">目的</th></tr></thead><tbody><tr id="41c0c1e9-8d99-802e-a6bc-d90d493802a8" dir="ltr"><td id="Y}gp" class="">Hero</td><td id="WNNY" class="">姓名、標語、個人簡介</td><td id="X@nJ" class="">建立第一印象</td></tr><tr id="41c0c1e9-8d99-8099-97c9-e391df22fa10" dir="ltr"><td id="Y}gp" class="">About</td><td id="WNNY" class="">個人背景與設計理念</td><td id="X@nJ" class="">介紹自己</td></tr><tr id="41c0c1e9-8d99-80d4-94b1-f5119a2293f4" dir="ltr"><td id="Y}gp" class="">Selected Works</td><td id="WNNY" class="">平面設計、廣告、插畫</td><td id="X@nJ" class="">展示正式作品</td></tr><tr id="41c0c1e9-8d99-801c-a011-fdab2c679ed6" dir="ltr"><td id="Y}gp" class="">Game &amp; Visual Lab</td><td id="WNNY" class="">遊戲觀察與視覺實驗</td><td id="X@nJ" class="">呈現個人特色與探索方向</td></tr><tr id="41c0c1e9-8d99-8006-a8f4-ff8ecd455c66" dir="ltr"><td id="Y}gp" class="">Contact</td><td id="WNNY" class="">聯絡方式</td><td id="X@nJ" class="">提供聯絡管道</td></tr></tbody></table><h2 id="41c0c1e9-8d99-80c9-84cc-d15e1405c8e2" class="" dir="auto">3. Game &amp; Visual Lab 分類</h2><table id="41c0c1e9-8d99-80dc-827b-fd5bf3f08848" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-8012-8ae8-f8ab5372fe1a" dir="ltr"><th id="addu" class="simple-table-header-color simple-table-header">編號</th><th id="GZ&gt;S" class="simple-table-header-color simple-table-header">分類</th><th id="]`zg" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="41c0c1e9-8d99-803c-881e-f16ca9951b5d" dir="ltr"><td id="addu" class="">FILE 001</td><td id="GZ&gt;S" class="">Game Observation</td><td id="]`zg" class="">遊戲觀察與分析</td></tr><tr id="41c0c1e9-8d99-8059-b227-e09cd32e2e06" dir="ltr"><td id="addu" class="">FILE 002</td><td id="GZ&gt;S" class="">Illustration Study</td><td id="]`zg" class="">插畫與視覺研究</td></tr><tr id="41c0c1e9-8d99-8005-8f60-cacc231b1c0a" dir="ltr"><td id="addu" class="">FILE 003</td><td id="GZ&gt;S" class="">Interface Design</td><td id="]`zg" class="">遊戲介面設計</td></tr><tr id="41c0c1e9-8d99-8082-868b-e098016bafc5" dir="ltr"><td id="addu" class="">FILE 004</td><td id="GZ&gt;S" class="">Puzzle &amp; Mechanics</td><td id="]`zg" class="">解謎與遊戲機制</td></tr></tbody></table><h2 id="41c0c1e9-8d99-80ff-bfac-f309a6e65892" class="" dir="auto">4. 正式作品與興趣探索的比例</h2><p id="41c0c1e9-8d99-8082-b4f1-e9dd1fede422" class="" dir="auto">網站內容建議比例：</p><ul id="41c0c1e9-8d99-809e-b24b-e18e90723549" class="bulleted-list" dir="auto"><li style="list-style-type:disc">60%：正式設計作品。</li></ul><ul id="41c0c1e9-8d99-80a5-90de-da5e78ffb809" class="bulleted-list" dir="auto"><li style="list-style-type:disc">25%：遊戲相關觀察與創作。</li></ul><ul id="41c0c1e9-8d99-809b-bac0-e83454424d6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">15%：個人介紹與興趣。</li></ul><p id="41c0c1e9-8d99-8011-9e09-efc512713519" class="" dir="auto">這樣可以讓網站保有作品集的專業性，同時呈現對遊戲設計的興趣。</p><h2 id="41c0c1e9-8d99-8014-92cd-d0d7da83ac7a" class="" dir="auto">5. 互動效果規劃</h2><p id="41c0c1e9-8d99-805e-8344-cda4818cb7de" class="" dir="auto">網站可以加入以下互動：</p><ul id="41c0c1e9-8d99-80e5-960e-e9389aecb5f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽列 Hover 底線效果。</li></ul><ul id="41c0c1e9-8d99-80d6-9e21-ea52a07e2935" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品卡片輕微放大。</li></ul><ul id="41c0c1e9-8d99-8035-8349-f70a9b37cb15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檔案編號與標籤的顏色變化。</li></ul><ul id="41c0c1e9-8d99-805c-93ad-c3c661919faa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VIEW FILE ↗ 連結提示。</li></ul><ul id="41c0c1e9-8d99-802f-a0ae-e54bd6b5b4b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品分類篩選。</li></ul><ul id="41c0c1e9-8d99-8096-a331-f394cde73acb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輕微淡入效果。</li></ul><ul id="41c0c1e9-8d99-80a1-8973-f06e92f4e1ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機版導覽選單。</li></ul><p id="41c0c1e9-8d99-803e-8404-df787104e0a5" class="" dir="auto">互動應以輔助操作與提升體驗為目的，不需要讓所有元素都具有動態效果。</p><h2 id="41c0c1e9-8d99-80ea-adea-d48d834c26c9" class="" dir="auto">6. 網站版面與技術設定</h2><p id="41c0c1e9-8d99-805d-b627-d88764912b20" class="" dir="auto">初步規劃：</p><ul id="41c0c1e9-8d99-802f-afaa-cf8a44f3f8cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桌面版內容最大寬度：約 1120–1200px。</li></ul><ul id="41c0c1e9-8d99-80bc-9cc5-fb908a7a739a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">首頁採左右分欄。</li></ul><ul id="41c0c1e9-8d99-80a9-9879-ee68d564552b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品區塊採卡片式排列。</li></ul><ul id="41c0c1e9-8d99-802a-b2ed-e814c7938c09" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲實驗室使用檔案編號分類。</li></ul><ul id="41c0c1e9-8d99-80a8-836c-f486c589b0cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機版重新排列為單欄。</li></ul><ul id="41c0c1e9-8d99-809a-8248-dc01607ac088" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用 HTML、CSS、JavaScript 建立靜態網站。</li></ul><h2 id="41c0c1e9-8d99-80d9-bab5-fe4f88969ce3" class="" dir="auto">7. 網站檔案結構</h2><p id="41c0c1e9-8d99-8011-bfe5-fbb4c7fb9439" class="" dir="auto">網站初稿使用以下檔案：</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="41c0c1e9-8d99-8027-a9cf-ffcd9b24fc0e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">eva_personal_archive/
+│
+├── index.html
+├── styles.css
+├── script.js
+└── README.md</code></pre><p id="41c0c1e9-8d99-8075-9603-debc9e22cfe3" class="" dir="auto">各檔案用途：</p><table id="41c0c1e9-8d99-8087-9ec2-ec301ff82051" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-8040-9313-cc03959ad25f" dir="ltr"><th id="wF@h" class="simple-table-header-color simple-table-header">檔案</th><th id="&gt;|lg" class="simple-table-header-color simple-table-header">功能</th></tr></thead><tbody><tr id="41c0c1e9-8d99-80d2-933f-f03f0be4b88c" dir="ltr"><td id="wF@h" class="">index.html</td><td id="&gt;|lg" class="">網站內容與 HTML 結構</td></tr><tr id="41c0c1e9-8d99-80a0-a2ed-f2612edeb76e" dir="ltr"><td id="wF@h" class="">styles.css</td><td id="&gt;|lg" class="">網站視覺與版面樣式</td></tr><tr id="41c0c1e9-8d99-808b-8b62-ce2cf4f6c4f1" dir="ltr"><td id="wF@h" class="">script.js</td><td id="&gt;|lg" class="">網站互動功能</td></tr><tr id="41c0c1e9-8d99-80c6-b704-c08d1c2f974f" dir="ltr"><td id="wF@h" class="">README.md</td><td id="&gt;|lg" class="">網站說明與使用方式</td></tr></tbody></table><h2 id="41c0c1e9-8d99-8083-9d15-f42f0d39f25a" class="" dir="auto">8. 網站發布方式</h2><p id="41c0c1e9-8d99-806f-af95-d6258b48b0b7" class="" dir="auto">網站為靜態網站，不需要另外架設資料庫或後端系統。</p><p id="41c0c1e9-8d99-803f-a6cd-df61b1420074" class="" dir="auto">可以將完整網站檔案上傳至：</p><ul id="41c0c1e9-8d99-80ce-bb8e-dc3d39851b4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GitHub Pages</li></ul><ul id="41c0c1e9-8d99-8020-8b84-d87cf72214c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Netlify</li></ul><ul id="41c0c1e9-8d99-80fd-b7d0-c38da0a8a850" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一般網站主機</li></ul><p id="41c0c1e9-8d99-80d1-97a5-c3381db600ba" class="" dir="auto">發布時需要一併上傳 HTML、CSS、JavaScript 等相關檔案，不能只上傳首頁 HTML，否則可能會缺少樣式或互動功能。</p><hr id="41c0c1e9-8d99-801f-9b71-c62468ac4398" dir="auto"/><h1 id="41c0c1e9-8d99-80e5-ba55-f26862bc658e" class="" dir="auto">十一、整體學習重點總結</h1><h2 id="41c0c1e9-8d99-80dc-ab8f-c01e32c50baf" class="" dir="auto">UI／UX 的知識架構</h2><table id="41c0c1e9-8d99-80ec-9d6e-c692ee1f9351" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-806d-8c30-cca534912c82" dir="ltr"><th id="a;[X" class="simple-table-header-color simple-table-header">學習領域</th><th id="dqEI" class="simple-table-header-color simple-table-header">核心概念</th></tr></thead><tbody><tr id="41c0c1e9-8d99-802f-beb9-c97fcc0d829e" dir="ltr"><td id="a;[X" class="">UI</td><td id="dqEI" class="">介面、視覺、按鈕、排版</td></tr><tr id="41c0c1e9-8d99-805f-8153-dc4f15ec879b" dir="ltr"><td id="a;[X" class="">UX</td><td id="dqEI" class="">使用者需求、操作流程、體驗</td></tr><tr id="41c0c1e9-8d99-8019-bba3-d38f96c51f35" dir="ltr"><td id="a;[X" class="">Visual Hierarchy</td><td id="dqEI" class="">視覺層級</td></tr><tr id="41c0c1e9-8d99-8018-a25d-cb49f7035164" dir="ltr"><td id="a;[X" class="">Grid System</td><td id="dqEI" class="">Columns、Gutter、Margin、Container</td></tr><tr id="41c0c1e9-8d99-803f-bff3-d443db4325af" dir="ltr"><td id="a;[X" class="">Typography</td><td id="dqEI" class="">字體、字級、字重、行距、字距</td></tr><tr id="41c0c1e9-8d99-8095-906f-c84067172bd9" dir="ltr"><td id="a;[X" class="">Color &amp; Contrast</td><td id="dqEI" class="">色彩系統、對比、可讀性</td></tr><tr id="41c0c1e9-8d99-80ed-b851-d33c193bfd7b" dir="ltr"><td id="a;[X" class="">IA</td><td id="dqEI" class="">資訊架構</td></tr><tr id="41c0c1e9-8d99-80ce-8ee4-db5a4e031191" dir="ltr"><td id="a;[X" class="">User Flow</td><td id="dqEI" class="">使用者流程</td></tr><tr id="41c0c1e9-8d99-80a2-8854-c8e8a43e9a91" dir="ltr"><td id="a;[X" class="">Wireframe</td><td id="dqEI" class="">線框圖</td></tr><tr id="41c0c1e9-8d99-8024-826c-d4298155ef29" dir="ltr"><td id="a;[X" class="">Prototype</td><td id="dqEI" class="">互動原型</td></tr><tr id="41c0c1e9-8d99-808d-b14f-e1550e381bc1" dir="ltr"><td id="a;[X" class="">Usability Testing</td><td id="dqEI" class="">可用性測試</td></tr><tr id="41c0c1e9-8d99-803d-b945-c2a023a725f3" dir="ltr"><td id="a;[X" class="">Interaction States</td><td id="dqEI" class="">Default、Hover、Active、Focus、Disabled、Error、Success</td></tr><tr id="41c0c1e9-8d99-8014-8afe-c6f4e11d851f" dir="ltr"><td id="a;[X" class="">Responsive Design</td><td id="dqEI" class="">響應式設計</td></tr></tbody></table><h2 id="41c0c1e9-8d99-806e-8e9c-d5e09218a722" class="" dir="auto">個人網站設計的核心思考</h2><ol type="1" id="41c0c1e9-8d99-80c6-84e1-d78e376e6f16" class="numbered-list" start="1" dir="auto"><li><strong>先確定目的，再開始設計。</strong><p id="41c0c1e9-8d99-8049-9eff-c0c766bdf1c8" class="" dir="auto">了解網站希望傳達什麼，以及使用者需要什麼資訊。</p></li></ol><ol type="1" id="41c0c1e9-8d99-80cf-bc32-e85c6c142b8e" class="numbered-list" start="2" dir="auto"><li><strong>先整理資訊，再安排版面。</strong><p id="41c0c1e9-8d99-8088-9105-fc4f7e98189f" class="" dir="auto">透過 IA 建立網站架構，避免直接把所有內容放在同一頁。</p></li></ol><ol type="1" id="41c0c1e9-8d99-8089-9f4c-e308fe492fcc" class="numbered-list" start="3" dir="auto"><li><strong>透過 User Flow 建立閱讀動線。</strong><p id="41c0c1e9-8d99-80e3-9a85-f7653b701eed" class="" dir="auto">讓訪客能從認識網站主人，逐步理解能力、作品與經歷。</p></li></ol><ol type="1" id="41c0c1e9-8d99-80a8-9b21-edbb2f5338a2" class="numbered-list" start="4" dir="auto"><li><strong>使用視覺層級引導閱讀。</strong><p id="41c0c1e9-8d99-805c-9ed2-db44a3f180f1" class="" dir="auto">透過尺寸、色彩、字重、留白與位置，區分資訊重要程度。</p></li></ol><ol type="1" id="41c0c1e9-8d99-808a-be18-dd19b0dfcf13" class="numbered-list" start="5" dir="auto"><li><strong>透過網格與一致性建立秩序。</strong><p id="41c0c1e9-8d99-80e1-a507-d9a99955879b" class="" dir="auto">讓不同區塊在視覺上具有統一的規則。</p></li></ol><ol type="1" id="41c0c1e9-8d99-8072-9e03-e8108c53c4a7" class="numbered-list" start="6" dir="auto"><li><strong>不要只考慮靜態畫面。</strong><p id="41c0c1e9-8d99-80fd-97a2-e0ae2a9be9fd" class="" dir="auto">還需要規劃 Hover、Focus、Disabled 等互動狀態。</p></li></ol><ol type="1" id="41c0c1e9-8d99-803b-bb03-d37131c42fce" class="numbered-list" start="7" dir="auto"><li><strong>讓網站適應不同裝置。</strong><p id="41c0c1e9-8d99-8097-b3c4-e1d81de7be5a" class="" dir="auto">桌面版與手機版應依照使用情境調整配置。</p></li></ol><ol type="1" id="41c0c1e9-8d99-803d-ada2-d0d40863e366" class="numbered-list" start="8" dir="auto"><li><strong>讓個人興趣轉化為設計內容。</strong><p id="41c0c1e9-8d99-805a-980c-f4677ea08333" class="" dir="auto">不只是列出興趣，而是透過觀察、分析與創作，呈現興趣與專業能力之間的關係。</p></li></ol><hr id="41c0c1e9-8d99-8087-8a33-de05ddbd8cf3" dir="auto"/><h1 id="41c0c1e9-8d99-805e-8ccf-de1fa6822900" class="" dir="auto">十二、學習概念與實際應用的關係</h1><p id="41c0c1e9-8d99-803a-be4b-dea3eff631db" class="" dir="auto">本次個人網站製作，可以理解成將 UI／UX 理論應用到實際作品的過程：</p><table id="41c0c1e9-8d99-8069-89f5-efb1b201120f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41c0c1e9-8d99-80a3-a395-e498e5fadd44" dir="ltr"><th id="[{Ya" class="simple-table-header-color simple-table-header">理論概念</th><th id="~jUo" class="simple-table-header-color simple-table-header">在個人網站中的實際應用</th></tr></thead><tbody><tr id="41c0c1e9-8d99-807d-822f-fab1b808994f" dir="ltr"><td id="[{Ya" class="">Research</td><td id="~jUo" class="">確認網站定位與想呈現的個人特色</td></tr><tr id="41c0c1e9-8d99-8048-9727-dab592bf0ea0" dir="ltr"><td id="[{Ya" class="">IA</td><td id="~jUo" class="">規劃 About、Works、Game Lab、Contact</td></tr><tr id="41c0c1e9-8d99-80ba-ad3c-c5d4d6af1a31" dir="ltr"><td id="[{Ya" class="">User Flow</td><td id="~jUo" class="">安排訪客瀏覽網站的順序</td></tr><tr id="41c0c1e9-8d99-8082-a4ce-f20c6ea16829" dir="ltr"><td id="[{Ya" class="">Wireframe</td><td id="~jUo" class="">規劃首頁左右分欄與各區塊位置</td></tr><tr id="41c0c1e9-8d99-8043-8ae1-ea07ba4e4d2b" dir="ltr"><td id="[{Ya" class="">Visual Hierarchy</td><td id="~jUo" class="">讓中文姓名成為首頁主要視覺</td></tr><tr id="41c0c1e9-8d99-809a-b5a0-f29db71c6ab0" dir="ltr"><td id="[{Ya" class="">Grid System</td><td id="~jUo" class="">建立一致的內容寬度與欄位</td></tr><tr id="41c0c1e9-8d99-8045-b5fd-c25ed5d59b54" dir="ltr"><td id="[{Ya" class="">Typography</td><td id="~jUo" class="">搭配中文無襯線字體與英文等寬字體</td></tr><tr id="41c0c1e9-8d99-8011-8bf1-decbf67913ce" dir="ltr"><td id="[{Ya" class="">Color &amp; Contrast</td><td id="~jUo" class="">使用米白、墨綠灰與磚紅色建立識別</td></tr><tr id="41c0c1e9-8d99-8086-99bf-ec2c4fa4f90c" dir="ltr"><td id="[{Ya" class="">UI Design</td><td id="~jUo" class="">設計導覽列、作品卡片與標籤</td></tr><tr id="41c0c1e9-8d99-80ff-a423-ffdda3fde041" dir="ltr"><td id="[{Ya" class="">Interaction Design</td><td id="~jUo" class="">加入 Hover、導覽選單與卡片互動</td></tr><tr id="41c0c1e9-8d99-8004-bd66-d51c6c6da234" dir="ltr"><td id="[{Ya" class="">Responsive Design</td><td id="~jUo" class="">調整手機版與桌面版排版</td></tr><tr id="41c0c1e9-8d99-80af-b844-e5fbbca92b25" dir="ltr"><td id="[{Ya" class="">Usability Testing</td><td id="~jUo" class="">檢查訪客能否找到作品與聯絡方式</td></tr></tbody></table><p id="41c0c1e9-8d99-8025-9b64-e407f474a57a" class="" dir="auto"><strong>最重要的觀念：UI／UX 不只是把網站做得漂亮，而是從使用者需求出發，透過資訊架構、操作流程與視覺設計，讓網站能夠有效傳達內容並提供良好的使用體驗。</strong></p><h1 id="41c0c1e9-8d99-80c0-90f3-d54d664d4e04" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">生成圖卡</h1><figure id="41c0c1e9-8d99-8075-b070-e54da2dabc7c" class="image" data-notion-image="UI%EF%BC%8FUX_%E5%80%8B%E4%BA%BA%E8%A8%AD%E8%A8%88%E6%AA%94%E6%A1%88%E5%AE%A4.png" dir="ltr"><a href="UI%EF%BC%8FUX_%E5%80%8B%E4%BA%BA%E8%A8%AD%E8%A8%88%E6%AA%94%E6%A1%88%E5%AE%A4.png"><img style="width:703.984375px" src="UI%EF%BC%8FUX_%E5%80%8B%E4%BA%BA%E8%A8%AD%E8%A8%88%E6%AA%94%E6%A1%88%E5%AE%A4.png"/></a></figure><h1 id="41c0c1e9-8d99-80c3-85e0-ccfafc0378a0" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">原始對話連結</h1><p id="41c0c1e9-8d99-8009-b558-ee5781218c4e" class="" dir="auto"><a href="https://chatgpt.com/share/6afd46ea-7218-83ec-9a29-06a65776dca1">https://chatgpt.com/share/6afd46ea-7218-83ec-9a29-06a65776dca1</a></p><p id="41c0c1e9-8d99-8076-bd89-ce3de487dcc7" class="" dir="auto"><a href="https://chatgpt.com/share/6afd46fa-5fb0-83ee-bf82-9943cb93a63d">https://chatgpt.com/share/6afd46fa-5fb0-83ee-bf82-9943cb93a63d</a></p><h1 id="41c0c1e9-8d99-800a-8ceb-ca1f47106acf" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">心得</h1><p id="41c0c1e9-8d99-803e-81b4-ee43ca4f233d" class="" dir="auto">　　之前沒有自己架設網站的經驗，只有使用過「litlink」這種在單頁放上自己資訊的網頁設計，它就是很簡易地從上到下放入資訊，比較沒有像完整網站的這種需要UI與UX的設計。在設計這個Github網站時，我主要想加入的就是跟自己興趣有關的專業項目，風格上也想保持我比較偏好的簡易文藝風格，透過AI生成做了稍微有點像檔案室的風格，並且將名片也統一為這種風格跟配色，美中不足的是，我想在網站中加入像是資料頁、新聞報紙那樣的設計感，但是我在AI生成時發現它只能加在圖片處，並且用電腦顯示會有問題，於是最後保留了前一版的設計。在網頁設計的學習上，AI提供的知識點也很充分，並且在個人網站中也有使用到他所提到的重點，討論過程中除了從中學基礎知識以外也能直接從它做出的範本，了解實際操作會是什麼樣子。</p><p id="41c0c1e9-8d99-80be-bed7-e1c9dc855d0a" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
