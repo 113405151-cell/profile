@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>配色、字體風格討論</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e80c1e9-8d99-80cb-91ec-e52c2fc0bb56" class="page sans"><header><h1 class="page-title" dir="auto">配色、字體風格討論</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-09-27T21:24">2026年9月27日 下午9:24</time></td></tr></tbody></table></header><div class="page-body"><figure id="3e80c1e9-8d99-80d4-8854-e04f8722dd1a" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8827%E6%97%A5_%E4%B8%8B%E5%8D%8811_31_00.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8827%E6%97%A5_%E4%B8%8B%E5%8D%8811_31_00.png"><img style="width:704px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8827%E6%97%A5_%E4%B8%8B%E5%8D%8811_31_00.png"/></a></figure><h1 id="3e80c1e9-8d99-807a-8ae0-d6e56752956d" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">配色風格討論：莫蘭迪色（AI討論整理）</h1><h2 id="3e80c1e9-8d99-80c2-a1ef-e9b681386c78" class="" dir="auto">一、什麼是莫蘭迪色？</h2><p id="3e80c1e9-8d99-8064-a135-fd5101b7f29f" class="" dir="auto">「莫蘭迪色（Morandi Colors）」名稱來自義大利畫家 <strong>Giorgio Morandi（喬治・莫蘭迪，1890–1964）</strong>。</p><p id="3e80c1e9-8d99-805a-99f1-ed26fabf6b1c" class="" dir="auto">莫蘭迪的作品經常以瓶子、罐子、盒子等日常靜物為主，並大量使用：</p><ul id="3e80c1e9-8d99-805c-b765-d5cf7e5e7060" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低彩度色彩</li></ul><ul id="3e80c1e9-8d99-801f-8d81-f798373217c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰調色彩</li></ul><ul id="3e80c1e9-8d99-80b7-9e27-d26ccb612445" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和的明度變化</li></ul><ul id="3e80c1e9-8d99-807b-9b29-e76d6530272c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">較弱的色彩衝突</li></ul><ul id="3e80c1e9-8d99-8032-aa4a-dd76c716c12c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">克制、協調的色彩關係</li></ul><p id="3e80c1e9-8d99-804f-86d6-c332232c9a23" class="" dir="auto">因此後來設計與流行文化將這種色彩美學概括為「莫蘭迪色」。</p><h3 id="3e80c1e9-8d99-804c-8f82-c75409afe705" class="" dir="auto">重要觀念</h3><blockquote id="3e80c1e9-8d99-8045-8007-e200d345b43e" class="" dir="auto"><strong>莫蘭迪色不是莫蘭迪本人建立的一套官方色票，而是後世根據他的作品歸納出的美學概念。</strong></blockquote><p id="3e80c1e9-8d99-801e-96b5-c0c8c9b3d135" class="" dir="auto">因此不存在官方規定的：</p><ul id="3e80c1e9-8d99-80d9-ab6f-d56a97672ca3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">莫蘭迪藍</li></ul><ul id="3e80c1e9-8d99-809e-8e73-fc08a3da190b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">莫蘭迪綠</li></ul><ul id="3e80c1e9-8d99-806c-acef-f921eb1b93e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">莫蘭迪粉</li></ul><ul id="3e80c1e9-8d99-805c-a880-f4c713629048" class="bulleted-list" dir="auto"><li style="list-style-type:disc">莫蘭迪紫</li></ul><p id="3e80c1e9-8d99-80fb-ac62-fab83b61714e" class="" dir="auto">也沒有唯一正確的 HEX、RGB 或 CMYK 數值。</p><hr id="3e80c1e9-8d99-809d-a836-cb4426a8f8d9" dir="auto"/><h2 id="3e80c1e9-8d99-8004-a097-fdeb7d7ecf55" class="" dir="auto">二、為什麼叫「莫蘭迪色」？</h2><p id="3e80c1e9-8d99-805e-8785-ded9fb611378" class="" dir="auto">低彩度並不是莫蘭迪發明的，也有許多其他畫家使用過低彩度色彩。</p><p id="3e80c1e9-8d99-8053-b766-ead0b0658e19" class="" dir="auto">之所以最後以 Morandi 命名，主要是因為莫蘭迪長期且高度一致地使用這種視覺語言。</p><p id="3e80c1e9-8d99-80a1-ac4b-c56df6459ed5" class="" dir="auto">他的作品經常呈現：</p><blockquote id="3e80c1e9-8d99-800a-ac51-fc73abd7ee90" class="" dir="auto"><strong>日常靜物＋灰調＋低彩度＋低對比＋沉靜</strong></blockquote><p id="3e80c1e9-8d99-808e-aa4f-c4502d83dfe6" class="" dir="auto">久而久之，這些視覺特徵與 Giorgio Morandi 本人產生非常強烈的連結。</p><p id="3e80c1e9-8d99-803b-aff9-e6d64957ba94" class="" dir="auto">因此「Morandi」後來逐漸不只是畫家的名字，也成為描述這種色彩氣質的美學標籤。</p><h3 id="3e80c1e9-8d99-8075-9d69-ddd4e5f4c48d" class="" dir="auto">商業與媒體的影響</h3><p id="3e80c1e9-8d99-806a-beb1-f5aeb23ed75c" class="" dir="auto">「低彩度灰粉」只是色彩描述。</p><p id="3e80c1e9-8d99-8062-8a8d-ff0db365a356" class="" dir="auto">但「莫蘭迪灰粉」會額外帶來：</p><blockquote id="3e80c1e9-8d99-802b-b586-cdbc486fa16e" class="" dir="auto">藝術 → 安靜 → 克制 → 優雅 → 質感</blockquote><p id="3e80c1e9-8d99-8058-85cf-ff6b1e34843d" class="" dir="auto">因此「莫蘭迪色」也是一個非常容易被媒體、設計與商業市場傳播的名稱。</p><hr id="3e80c1e9-8d99-8013-be4b-c39671cbda0b" dir="auto"/><h2 id="3e80c1e9-8d99-805e-88e9-f9d309ea6d4a" class="" dir="auto">三、莫蘭迪色不等於「所有低彩度色」</h2><p id="3e80c1e9-8d99-80cc-b525-fe4af206777e" class="" dir="auto">這是最容易產生誤會的地方。</p><h3 id="3e80c1e9-8d99-8092-b6f6-c0df4a30c4bb" class="" dir="auto">低彩度色</h3><p id="3e80c1e9-8d99-800b-9591-c05677ed241b" class="" dir="auto">「低彩度」描述的是色彩本身的一項屬性。</p><p id="3e80c1e9-8d99-8076-bb36-c942ae5de4e4" class="" dir="auto">也就是：</p><blockquote id="3e80c1e9-8d99-8098-9a05-f3b6b5a346ae" class="" dir="auto"><strong>顏色的純度較低，看起來沒有那麼鮮豔。</strong></blockquote><p id="3e80c1e9-8d99-8025-bd64-c06af0043a22" class="" dir="auto">例如：</p><ul id="3e80c1e9-8d99-8031-8d60-d04cbfd54ddf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">軍綠</li></ul><ul id="3e80c1e9-8d99-809d-bb5a-ce8b14577333" class="bulleted-list" dir="auto"><li style="list-style-type:disc">暗紅</li></ul><ul id="3e80c1e9-8d99-80fa-b026-fcb6b4212e4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰紫</li></ul><ul id="3e80c1e9-8d99-804c-9797-d3cbb6709e2a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰藍</li></ul><ul id="3e80c1e9-8d99-8022-b93f-c60dd8364bf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰粉</li></ul><p id="3e80c1e9-8d99-809a-9610-cd053e5d0907" class="" dir="auto">都可能是低彩度色。</p><p id="3e80c1e9-8d99-8004-b97e-d805147d708d" class="" dir="auto">但它們可以形成完全不同的視覺風格。</p><p id="3e80c1e9-8d99-809e-aae8-f6c6eb606bf5" class="" dir="auto">例如：</p><blockquote id="3e80c1e9-8d99-80db-84b1-cbc12a81d043" class="" dir="auto">軍綠＋黑灰＋暗紅</blockquote><p id="3e80c1e9-8d99-8005-ad7c-d033f985accd" class="" dir="auto">同樣全部都是低彩度，卻可能形成軍事、工業、沉重甚至暗黑的感覺。</p><hr id="3e80c1e9-8d99-8029-ab27-f27180f9f9d5" dir="auto"/><h3 id="3e80c1e9-8d99-8003-9ee1-d704310ec9b0" class="" dir="auto">莫蘭迪色</h3><p id="3e80c1e9-8d99-8020-a954-c03053287636" class="" dir="auto">莫蘭迪式配色除了低彩度之外，通常還包含：</p><ul id="3e80c1e9-8d99-80ff-a224-e7519e0576f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰調</li></ul><ul id="3e80c1e9-8d99-8088-b43a-c624727da411" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和</li></ul><ul id="3e80c1e9-8d99-80df-af44-c7c144d5256b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">克制</li></ul><ul id="3e80c1e9-8d99-8016-9834-d96aed15c23c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">協調</li></ul><ul id="3e80c1e9-8d99-80c7-bd39-f347f937b753" class="bulleted-list" dir="auto"><li style="list-style-type:disc">較低的視覺刺激</li></ul><ul id="3e80c1e9-8d99-80d3-851b-d24d6525fc75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不過度強烈的色彩衝突</li></ul><p id="3e80c1e9-8d99-8001-ad87-ffaf5d453bb3" class="" dir="auto">因此：</p><blockquote id="3e80c1e9-8d99-80c7-a343-de5134b5575f" class="" dir="auto"><strong>低彩度是莫蘭迪式配色的重要特徵，但低彩度 ≠ 莫蘭迪色。</strong></blockquote><hr id="3e80c1e9-8d99-8091-92c2-dd54828e0f86" dir="auto"/><h2 id="3e80c1e9-8d99-80f6-8599-dcc93ce895f9" class="" dir="auto">四、灰調色也不一定是莫蘭迪色</h2><p id="3e80c1e9-8d99-8086-87b6-d1ef21dac360" class="" dir="auto">「所有莫蘭迪色都是灰色」與「所有灰調色都是莫蘭迪色」都過度簡化。</p><p id="3e80c1e9-8d99-80e1-bfa2-d05539c52ffc" class="" dir="auto">例如：</p><blockquote id="3e80c1e9-8d99-80e3-87d9-c4169e858150" class="" dir="auto">暗紅＋軍綠＋暗紫＋黑灰</blockquote><p id="3e80c1e9-8d99-804b-a9b4-cb900e24fa21" class="" dir="auto">全部都可以具有灰調與低彩度。</p><p id="3e80c1e9-8d99-80f3-bb07-cca440fc1424" class="" dir="auto">但如果最後呈現的是：</p><ul id="3e80c1e9-8d99-80a0-8fee-cae5d90a9031" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沉重</li></ul><ul id="3e80c1e9-8d99-80c2-967b-e21d1e2a3ef2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑暗</li></ul><ul id="3e80c1e9-8d99-80a8-94c8-d44bfa6bf92a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">壓迫</li></ul><ul id="3e80c1e9-8d99-808c-a4ea-fd7e9baca61b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強烈</li></ul><p id="3e80c1e9-8d99-805f-b906-fae336dc5dc3" class="" dir="auto">就不一定符合一般所說的「莫蘭迪式美學」。</p><p id="3e80c1e9-8d99-809b-b06d-cc6b35988f3f" class="" dir="auto">因此比起判斷：</p><blockquote id="3e80c1e9-8d99-80b7-ad02-f8e77211b14a" class="" dir="auto">「這一顆顏色是不是莫蘭迪色？」</blockquote><p id="3e80c1e9-8d99-8017-90f1-c6e4ccb6c27a" class="" dir="auto">更適合判斷：</p><blockquote id="3e80c1e9-8d99-805f-8d01-e1525fe2eb0d" class="" dir="auto"><strong>「這組顏色是否形成柔和、克制、灰調且協調的色彩關係？」</strong></blockquote><hr id="3e80c1e9-8d99-8008-a209-cfc06f3a0c01" dir="auto"/><h2 id="3e80c1e9-8d99-8083-8181-f8582885f9b2" class="" dir="auto">五、「莫蘭迪藍／綠／粉」是不是固定顏色？</h2><p id="3e80c1e9-8d99-8054-926f-d4416e562249" class="" dir="auto">不是。</p><p id="3e80c1e9-8d99-80bc-a531-c62ef3e62fbb" class="" dir="auto">例如「莫蘭迪藍」可以包含：</p><h3 id="3e80c1e9-8d99-80aa-ba6d-dcf847861d3d" class="" dir="auto">淺灰藍</h3><p id="3e80c1e9-8d99-804a-a683-e1dba39b92f9" class="" dir="auto">高明度＋低彩度</p><p id="3e80c1e9-8d99-8059-ab5a-ecdb6398b0d1" class="" dir="auto">→ 輕盈、柔和、安靜</p><h3 id="3e80c1e9-8d99-800c-9556-cd1d4fd65ad5" class="" dir="auto">中灰藍</h3><p id="3e80c1e9-8d99-8006-ac8f-fbd2bb5187df" class="" dir="auto">中明度＋低彩度</p><p id="3e80c1e9-8d99-80ca-acdb-c1f29c982620" class="" dir="auto">→ 沉靜、內斂</p><h3 id="3e80c1e9-8d99-80dd-b4ec-f4b285243126" class="" dir="auto">深灰藍</h3><p id="3e80c1e9-8d99-80c1-825f-c9ea685dc3b9" class="" dir="auto">低明度＋低彩度</p><p id="3e80c1e9-8d99-8099-9466-ef4f0a8b20b8" class="" dir="auto">→ 穩重、成熟</p><p id="3e80c1e9-8d99-80e9-9966-de63019b4a10" class="" dir="auto">這三種都有可能被稱為「莫蘭迪藍」。</p><p id="3e80c1e9-8d99-801a-83a0-fbad00081960" class="" dir="auto">所以：</p><blockquote id="3e80c1e9-8d99-8044-be04-fcd2b239cd25" class="" dir="auto"><strong>莫蘭迪色主要不是固定明度，而是整體色彩關係與灰調、低彩度的美學特徵。</strong></blockquote><hr id="3e80c1e9-8d99-80fa-8393-c36ba245b6c8" dir="auto"/><h2 id="3e80c1e9-8d99-80a5-b103-c097ae5dea6b" class="" dir="auto">六、莫蘭迪色可以有不同明度</h2><p id="3e80c1e9-8d99-80c0-8232-f86cb04d73f2" class="" dir="auto">莫蘭迪配色不代表所有顏色都必須：</p><blockquote id="3e80c1e9-8d99-80e0-a3a0-d96dfc0c41fa" class="" dir="auto">一樣灰＋一樣暗＋一樣淡。</blockquote><p id="3e80c1e9-8d99-8007-ab2d-d244ff4fb505" class="" dir="auto">反而在實際設計中，需要建立：</p><blockquote id="3e80c1e9-8d99-80c3-bde0-db351b136aa4" class="" dir="auto"><strong>淺 → 中 → 深</strong></blockquote><p id="3e80c1e9-8d99-8070-86c1-d5ee0bf2c079" class="" dir="auto">的明度層級。</p><p id="3e80c1e9-8d99-8064-b764-ea617ff365c3" class="" dir="auto">例如：</p><ul id="3e80c1e9-8d99-8084-8c7a-d1f350269ed2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">淺米白：背景</li></ul><ul id="3e80c1e9-8d99-800e-a853-c41e3586e0ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中灰綠：主色</li></ul><ul id="3e80c1e9-8d99-8070-95fb-df880c98fd98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中深灰藍：輔助色</li></ul><ul id="3e80c1e9-8d99-808e-9d3c-e0c0ba883226" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深灰棕：文字與視覺重點</li></ul><p id="3e80c1e9-8d99-807c-ad03-cfb55c47671e" class="" dir="auto">這樣即使所有顏色彩度都比較低，畫面仍然有清楚層次。</p><h3 id="3e80c1e9-8d99-80b1-8f2b-c6a62f9e5052" class="" dir="auto">配色口訣</h3><blockquote id="3e80c1e9-8d99-80d1-93c3-d0787e787e9e" class="" dir="auto"><strong>彩度可以一起低，明度不要一起平。</strong></blockquote><hr id="3e80c1e9-8d99-8007-9ffd-ecabec069656" dir="auto"/><h2 id="3e80c1e9-8d99-80ff-98d5-e8e7824ba77f" class="" dir="auto">七、莫蘭迪色與粉彩色的差別</h2><p id="3e80c1e9-8d99-8077-80e6-e00a1fbf492b" class="" dir="auto">「加白」和「加灰」不能完全視為同一件事。</p><p id="3e80c1e9-8d99-802b-9b68-d8f6ff4e393a" class="" dir="auto">例如：</p><h3 id="3e80c1e9-8d99-808b-82cb-eea3cc931990" class="" dir="auto">紅＋白</h3><p id="3e80c1e9-8d99-8014-99e3-c39c075e7b7f" class="" dir="auto">→ 粉紅</p><p id="3e80c1e9-8d99-8084-81dc-cc69d88ffa0f" class="" dir="auto">→ 明度提高</p><p id="3e80c1e9-8d99-807f-8f67-f3593ffe3199" class="" dir="auto">→ 容易形成 Pastel 粉彩色</p><h3 id="3e80c1e9-8d99-8021-9955-e97552363bc8" class="" dir="auto">紅＋灰</h3><p id="3e80c1e9-8d99-802b-91a0-cb44cd36aa20" class="" dir="auto">→ 灰紅／豆沙紅</p><p id="3e80c1e9-8d99-806e-a848-eb4fa4762caf" class="" dir="auto">→ 彩度下降</p><p id="3e80c1e9-8d99-804b-a7bc-d64de1e2bffa" class="" dir="auto">→ 灰調更加明顯</p><p id="3e80c1e9-8d99-803e-a309-c9e149ffc73d" class="" dir="auto">因此：</p><p id="3e80c1e9-8d99-8062-931d-f53668ef20ec" class="" dir="auto"><strong>Pastel</strong></p><p id="3e80c1e9-8d99-80fd-9af4-ec787aac1794" class="" dir="auto">通常偏向：</p><blockquote id="3e80c1e9-8d99-80f9-9988-dd1bbfd9c87f" class="" dir="auto">輕盈、甜美、清新</blockquote><p id="3e80c1e9-8d99-80bb-b98f-def9b4755f2b" class="" dir="auto">而典型的 <strong>Morandi / Muted</strong></p><p id="3e80c1e9-8d99-80bd-811c-edd2a39526a5" class="" dir="auto">通常更偏向：</p><blockquote id="3e80c1e9-8d99-8092-9ecc-f05d00a8498a" class="" dir="auto">沉靜、成熟、內斂、灰調</blockquote><p id="3e80c1e9-8d99-8070-a91f-e989bec4232d" class="" dir="auto">兩者可能重疊，但並不能完全畫上等號。</p><hr id="3e80c1e9-8d99-80e4-8c18-ee3e666df5b5" dir="auto"/><h2 id="3e80c1e9-8d99-8079-aaab-c2e2fe1ac2f1" class="" dir="auto">八、莫蘭迪色有沒有互補色？</h2><p id="3e80c1e9-8d99-8027-b998-ffd5513a50fb" class="" dir="auto">有。</p><p id="3e80c1e9-8d99-80c9-8df6-f50dafb1da42" class="" dir="auto">莫蘭迪色並沒有取消傳統色彩理論。</p><p id="3e80c1e9-8d99-80f7-972c-dd4c470e6ce1" class="" dir="auto">例如：</p><blockquote id="3e80c1e9-8d99-8062-a402-c33bd3303935" class="" dir="auto">藍 ↔ 橘</blockquote><p id="3e80c1e9-8d99-80c8-af02-f4e0350cad42" class="" dir="auto">原本就是互補關係。</p><p id="3e80c1e9-8d99-8052-bc40-fc03d173684c" class="" dir="auto">如果同時降低彩度：</p><blockquote id="3e80c1e9-8d99-8040-a42f-eaeee7d3b0b1" class="" dir="auto">灰藍 ↔ 灰橘／陶土色</blockquote><p id="3e80c1e9-8d99-80e3-9e44-e8a3c09670d9" class="" dir="auto">兩者依然是互補色，只是視覺衝突降低。</p><hr id="3e80c1e9-8d99-80d9-acd9-fa9d9263b7c3" dir="auto"/><h3 id="3e80c1e9-8d99-8017-92ad-e9d235ae0260" class="" dir="auto">莫蘭迪的核心不是「沒有對比」</h3><p id="3e80c1e9-8d99-8019-8687-e3f3135fc4bf" class="" dir="auto">而是：</p><blockquote id="3e80c1e9-8d99-803c-8504-dfba3bf1de4f" class="" dir="auto"><strong>控制對比。</strong></blockquote><h4 id="3e80c1e9-8d99-80de-a6ac-e4f99947b11f" class="" dir="auto">高彩度互補</h4><p id="3e80c1e9-8d99-805c-8282-db8bd8eba362" class="" dir="auto">鮮藍 ↔ 鮮橘</p><p id="3e80c1e9-8d99-8097-8506-cf061737ff5c" class="" dir="auto">→ 色相差大</p><p id="3e80c1e9-8d99-806b-8664-ffaf059f7ca0" class="" dir="auto">→ 彩度高</p><p id="3e80c1e9-8d99-8006-a342-f2dfa2b61d69" class="" dir="auto">→ 強烈、刺激</p><h4 id="3e80c1e9-8d99-80c2-9fe5-ec4a87ba25a1" class="" dir="auto">莫蘭迪式互補</h4><p id="3e80c1e9-8d99-8011-8b50-e8bdf8410b01" class="" dir="auto">灰藍 ↔ 灰橘</p><p id="3e80c1e9-8d99-80da-8ca1-cb85bc8dd6d7" class="" dir="auto">→ 色相差依然存在</p><p id="3e80c1e9-8d99-8079-98f1-c1a16b79e512" class="" dir="auto">→ 彩度下降</p><p id="3e80c1e9-8d99-8014-a2f6-f6cc1adbdded" class="" dir="auto">→ 有變化但比較柔和</p><h4 id="3e80c1e9-8d99-8071-a8c0-f039c9aafe6d" class="" dir="auto">莫蘭迪類似色</h4><p id="3e80c1e9-8d99-8089-985e-f7e4cd6bbaff" class="" dir="auto">灰藍 → 灰青 → 灰綠</p><p id="3e80c1e9-8d99-80a6-bc57-c1f7199e32c8" class="" dir="auto">→ 色相接近</p><p id="3e80c1e9-8d99-80c1-b4df-c770e949fc9b" class="" dir="auto">→ 彩度又低</p><p id="3e80c1e9-8d99-80e8-9d7f-c2a8c409761c" class="" dir="auto">→ 非常和諧、沉靜</p><p id="3e80c1e9-8d99-801d-a3c1-d04344c7c5c2" class="" dir="auto">因此莫蘭迪配色仍然可以使用：</p><ul id="3e80c1e9-8d99-8071-ac7e-c7391a8d4f73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Analogous 類似色</li></ul><ul id="3e80c1e9-8d99-8082-9bc1-d4e21905c5a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Complementary 互補色</li></ul><ul id="3e80c1e9-8d99-8082-9de3-e588e1bfe823" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Split Complementary 分裂互補色</li></ul><ul id="3e80c1e9-8d99-8039-a9d1-d31856e84d47" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Triadic 三角色</li></ul><ul id="3e80c1e9-8d99-807a-a502-fc7f173fe9ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Monochromatic 單色系</li></ul><p id="3e80c1e9-8d99-80a2-b92a-fbc8aeaa85df" class="" dir="auto">只是需要進一步控制彩度、明度與面積。</p><hr id="3e80c1e9-8d99-80e5-a4b3-c119d38d88a7" dir="auto"/><h2 id="3e80c1e9-8d99-800c-85ca-cb1224fb6deb" class="" dir="auto">九、莫蘭迪色為什麼容易「顯髒」？</h2><p id="3e80c1e9-8d99-805c-b671-c43088a6c9ea" class="" dir="auto">因為很多人在使用時會變成：</p><blockquote id="3e80c1e9-8d99-80d2-9ff7-dfeabcaaf7db" class="" dir="auto">灰粉＋灰綠＋灰藍＋灰棕</blockquote><p id="3e80c1e9-8d99-80f2-a6a1-f736bc11cc5d" class="" dir="auto">而且全部都是：</p><blockquote id="3e80c1e9-8d99-80b1-b713-d349f680f2c9" class="" dir="auto">中明度＋低彩度</blockquote><p id="3e80c1e9-8d99-80b9-a118-ce55bb6d2f01" class="" dir="auto">結果每個顏色的視覺重量都差不多。</p><p id="3e80c1e9-8d99-80b3-a116-c5c2bad89a57" class="" dir="auto">最後變成：</p><blockquote id="3e80c1e9-8d99-8082-8a75-fcacb3d88abb" class="" dir="auto"><strong>全部灰成一團。</strong></blockquote><p id="3e80c1e9-8d99-80a2-afde-eea5b3aa0ae7" class="" dir="auto">問題不一定是顏色選錯，而是缺乏：</p><ul id="3e80c1e9-8d99-806f-94a5-cb4f4cbddee9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明度差</li></ul><ul id="3e80c1e9-8d99-8042-b363-d2e628670b1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">面積差</li></ul><ul id="3e80c1e9-8d99-8068-8e64-d434dd5e68b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺焦點</li></ul><ul id="3e80c1e9-8d99-808c-be70-f6a38f03f19c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白</li></ul><ul id="3e80c1e9-8d99-8090-ac66-e91d4159a414" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冷暖控制</li></ul><hr id="3e80c1e9-8d99-80f5-b3ba-dc45d4ba646d" dir="auto"/><h2 id="3e80c1e9-8d99-808d-9135-fa033ebbc3af" class="" dir="auto">十、如何避免莫蘭迪配色顯髒？</h2><h3 id="3e80c1e9-8d99-80ab-8109-f20cb6747fe5" class="" dir="auto">1. 建立明度層級</h3><p id="3e80c1e9-8d99-80d9-9c54-fab9489955d3" class="" dir="auto">不要：</p><blockquote id="3e80c1e9-8d99-802b-a96f-d817cb365558" class="" dir="auto">灰粉 ≈ 灰綠 ≈ 灰藍 ≈ 灰棕</blockquote><p id="3e80c1e9-8d99-801e-a31d-e5f373eac50a" class="" dir="auto">而是建立：</p><blockquote id="3e80c1e9-8d99-8055-9872-fae61434cbe6" class="" dir="auto">淺 → 中 → 深</blockquote><p id="3e80c1e9-8d99-8012-984e-c62edae00928" class="" dir="auto">例如：</p><ul id="3e80c1e9-8d99-806b-87fc-f8328edcf677" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白</li></ul><ul id="3e80c1e9-8d99-8046-86f7-efe3636a6796" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰綠</li></ul><ul id="3e80c1e9-8d99-8034-ab5b-f3b4317c3bfc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰藍</li></ul><ul id="3e80c1e9-8d99-8074-954a-e2316307445f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深墨綠</li></ul><hr id="3e80c1e9-8d99-8030-9e1d-d534867bcb02" dir="auto"/><h3 id="3e80c1e9-8d99-809e-97ce-e2641b119adf" class="" dir="auto">2. 加入乾淨的中性色</h3><p id="3e80c1e9-8d99-8014-a5a1-c1e89cf4c1a7" class="" dir="auto">例如：</p><blockquote id="3e80c1e9-8d99-80ce-a5fe-f885dcfe05e3" class="" dir="auto">灰粉＋灰綠＋米白＋深灰</blockquote><p id="3e80c1e9-8d99-80fb-a1bf-ccf836516e9a" class="" dir="auto">其中：</p><ul id="3e80c1e9-8d99-8018-87ec-dd03b01b6573" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白負責透氣</li></ul><ul id="3e80c1e9-8d99-801a-8adb-d732eb7798ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深灰負責穩定畫面</li></ul><ul id="3e80c1e9-8d99-8098-9c4c-e82a5f107f48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰粉／灰綠負責莫蘭迪氣氛</li></ul><p id="3e80c1e9-8d99-800f-8c0e-e4de6a0d18fd" class="" dir="auto">可以理解成：</p><blockquote id="3e80c1e9-8d99-80c5-a828-e3a006cf3556" class="" dir="auto"><strong>莫蘭迪色負責氣氛，中性色負責整理畫面。</strong></blockquote><hr id="3e80c1e9-8d99-8012-ba03-f7af805d555b" dir="auto"/><h3 id="3e80c1e9-8d99-8095-9dc5-e134a402ddf4" class="" dir="auto">3. 控制冷暖</h3><p id="3e80c1e9-8d99-8087-95de-c5e063103ed8" class="" dir="auto">例如暖色為主：</p><blockquote id="3e80c1e9-8d99-8089-bc47-c8a35c94f791" class="" dir="auto">米白＋灰粉＋灰棕＋少量灰藍</blockquote><p id="3e80c1e9-8d99-8050-9e0e-fb0a1da20f0f" class="" dir="auto">或冷色為主：</p><blockquote id="3e80c1e9-8d99-8027-b720-d902f0f4282d" class="" dir="auto">灰藍＋灰綠＋冷灰＋少量暖米色</blockquote><p id="3e80c1e9-8d99-8049-b5af-f1dc26976fa4" class="" dir="auto">比起把所有冷暖灰色平均使用，更容易形成統一感。</p><hr id="3e80c1e9-8d99-800b-881f-c2cf42b3aa62" dir="auto"/><h3 id="3e80c1e9-8d99-8095-877f-e99d8bfd5dd3" class="" dir="auto">4. 可以加入少量高彩度 Accent Color</h3><p id="3e80c1e9-8d99-8051-a833-f42d4fb4f58a" class="" dir="auto">莫蘭迪配色不代表所有顏色都必須低彩度。</p><p id="3e80c1e9-8d99-807b-aada-f05ca118b63d" class="" dir="auto">例如：</p><ul id="3e80c1e9-8d99-80d7-a427-e9b0389bb1ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">60% 米白</li></ul><ul id="3e80c1e9-8d99-8031-87d8-ffce315cec5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">25% 灰藍</li></ul><ul id="3e80c1e9-8d99-8092-a376-da2bea0878b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">10% 深藍</li></ul><ul id="3e80c1e9-8d99-809f-8c38-eeeb6c8c256c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">5% 鮮橘</li></ul><p id="3e80c1e9-8d99-804e-9246-fe35ae657c34" class="" dir="auto">鮮橘可以作為 <strong>Accent Color（強調色）</strong>。</p><p id="3e80c1e9-8d99-8074-8008-e9c13a2ea897" class="" dir="auto">這樣：</p><blockquote id="3e80c1e9-8d99-801c-9d2b-dbd04147d1c0" class="" dir="auto">大面積安靜＋小面積刺激</blockquote><p id="3e80c1e9-8d99-80ad-a6a9-c58dd5176ef3" class="" dir="auto">既保留莫蘭迪氣質，又有視覺焦點。</p><hr id="3e80c1e9-8d99-8005-9b92-fd996f71d3b3" dir="auto"/><h3 id="3e80c1e9-8d99-8011-a9cc-d50f3f0dcce7" class="" dir="auto">5. 使用灰階測試</h3><p id="3e80c1e9-8d99-80a3-9f7d-f0835ec1eba7" class="" dir="auto">把設計暫時轉成黑白。</p><p id="3e80c1e9-8d99-80dd-a0a6-e0f8306959d6" class="" dir="auto">如果所有顏色全部變成差不多的灰色：</p><blockquote id="3e80c1e9-8d99-80e4-87f3-e2ca7159bf77" class="" dir="auto">明度層級可能不足。</blockquote><p id="3e80c1e9-8d99-807f-961b-e42eba220933" class="" dir="auto">好的低彩度配色，即使拿掉色相，仍然應該能看到：</p><blockquote id="3e80c1e9-8d99-805a-8c85-cb4310d26ceb" class="" dir="auto">淺背景 → 中間主色 → 深色焦點</blockquote><hr id="3e80c1e9-8d99-809f-82e4-e73e0641812c" dir="auto"/><h2 id="3e80c1e9-8d99-80f5-97e8-fb99d19ea9df" class="" dir="auto">十一、面積比例的重要性</h2><p id="3e80c1e9-8d99-8070-83aa-e93866ebe44a" class="" dir="auto">同樣四個顏色：</p><blockquote id="3e80c1e9-8d99-8029-8664-e011b2e0102e" class="" dir="auto">米白＋灰綠＋灰粉＋深棕</blockquote><p id="3e80c1e9-8d99-802f-a7a1-ec0b36613233" class="" dir="auto">如果全部：</p><blockquote id="3e80c1e9-8d99-808c-bc54-dcf1b28edf45" class="" dir="auto">25%＋25%＋25%＋25%</blockquote><p id="3e80c1e9-8d99-80e9-a6b0-d302bd398bea" class="" dir="auto">容易沒有主次。</p><p id="3e80c1e9-8d99-808f-a0c7-c053262756bf" class="" dir="auto">可以改成類似：</p><ul id="3e80c1e9-8d99-80d8-9d1b-f5c98ad45960" class="bulleted-list" dir="auto"><li style="list-style-type:disc">60% 米白</li></ul><ul id="3e80c1e9-8d99-80f1-86bf-e70b0c2a1c15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">25% 灰綠</li></ul><ul id="3e80c1e9-8d99-80f4-a33c-c574d7c8af99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">10% 深棕</li></ul><ul id="3e80c1e9-8d99-8093-a625-cb3b55273b2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">5% 灰粉</li></ul><p id="3e80c1e9-8d99-804c-9796-ed5f54206fa3" class="" dir="auto">因此設計師真正需要考慮的不是只有：</p><blockquote id="3e80c1e9-8d99-808f-b1c7-d7daf16a0905" class="" dir="auto">「選哪四個顏色？」</blockquote><p id="3e80c1e9-8d99-80bf-abf9-f0abc775eead" class="" dir="auto">而是：</p><blockquote id="3e80c1e9-8d99-80cb-8111-f7ed9cc5d2c3" class="" dir="auto"><strong>「哪四個顏色＋各占多少＋放在哪裡？」</strong></blockquote><hr id="3e80c1e9-8d99-8091-a89d-d1766c1634a1" dir="auto"/><h2 id="3e80c1e9-8d99-807a-ac7c-f191d7b4595b" class="" dir="auto">十二、莫蘭迪色適合傳達什麼情緒？</h2><p id="3e80c1e9-8d99-8084-82ee-f5325f89a6d4" class="" dir="auto">常見聯想包括：</p><ul id="3e80c1e9-8d99-80ce-8825-f03e0f713215" class="bulleted-list" dir="auto"><li style="list-style-type:disc">安靜</li></ul><ul id="3e80c1e9-8d99-8062-91c3-c165cfd72ee6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和</li></ul><ul id="3e80c1e9-8d99-8040-b110-f769a86fbda6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舒適</li></ul><ul id="3e80c1e9-8d99-8098-b2fd-f4d4c995c87e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">克制</li></ul><ul id="3e80c1e9-8d99-80e7-9a43-f756721aaf19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">成熟</li></ul><ul id="3e80c1e9-8d99-804b-b4f9-d842943edc67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內斂</li></ul><ul id="3e80c1e9-8d99-80d5-bf07-d34353b2e0c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沉穩</li></ul><ul id="3e80c1e9-8d99-801a-b38b-cb4ead5f605e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">優雅</li></ul><ul id="3e80c1e9-8d99-806c-8d6f-eac450b8f12c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生活感</li></ul><p id="3e80c1e9-8d99-80ab-8948-d2934377cd2e" class="" dir="auto">可以簡單比較：</p><h3 id="3e80c1e9-8d99-8064-a469-f6dd4e4973d4" class="" dir="auto">高彩度</h3><blockquote id="3e80c1e9-8d99-8087-9c41-c2d7ec12d152" class="" dir="auto">「看我！注意我！」</blockquote><h3 id="3e80c1e9-8d99-8085-b467-d2585e29d52a" class="" dir="auto">莫蘭迪式低彩度</h3><blockquote id="3e80c1e9-8d99-807f-bc9d-de46a48492fa" class="" dir="auto">「不用急，可以慢慢看。」</blockquote><p id="3e80c1e9-8d99-8045-b041-d1b02e99a4f3" class="" dir="auto">因此高彩度比較擅長：</p><blockquote id="3e80c1e9-8d99-80a1-94b6-c43f098004d7" class="" dir="auto"><strong>抓住注意力</strong></blockquote><p id="3e80c1e9-8d99-80ba-8374-fd762ab62fa1" class="" dir="auto">莫蘭迪比較擅長：</p><blockquote id="3e80c1e9-8d99-808e-a8ac-f800f69a3f7e" class="" dir="auto"><strong>建立氛圍</strong></blockquote><hr id="3e80c1e9-8d99-80cc-af70-c6a8ba60f6ec" dir="auto"/><h2 id="3e80c1e9-8d99-8046-9546-e41a868bcf29" class="" dir="auto">十三、莫蘭迪色常見的使用場所</h2><h3 id="3e80c1e9-8d99-8092-8acd-f9e3cbe898bc" class="" dir="auto">住宅</h3><p id="3e80c1e9-8d99-80a8-b95b-c1b717c6726b" class="" dir="auto">希望：</p><ul id="3e80c1e9-8d99-8049-89dc-df5dc9c3cb94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放鬆</li></ul><ul id="3e80c1e9-8d99-8015-a30f-d9a6f2df87fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">安定</li></ul><ul id="3e80c1e9-8d99-8012-8948-ebd4f503605c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舒適</li></ul><ul id="3e80c1e9-8d99-803a-85c4-ee10dd751f25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合長時間停留</li></ul><h3 id="3e80c1e9-8d99-80c6-81db-dab6e9a74d53" class="" dir="auto">咖啡廳／甜點店</h3><p id="3e80c1e9-8d99-8088-bb4d-c3e016ee6cf7" class="" dir="auto">希望：</p><ul id="3e80c1e9-8d99-8015-b0dd-fca25dcd6a42" class="bulleted-list" dir="auto"><li style="list-style-type:disc">慢步調</li></ul><ul id="3e80c1e9-8d99-8010-9aa2-cfddd01fa193" class="bulleted-list" dir="auto"><li style="list-style-type:disc">溫柔</li></ul><ul id="3e80c1e9-8d99-80fb-a9f5-ced68acc7366" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文藝</li></ul><ul id="3e80c1e9-8d99-801b-8b81-f6f3e473df26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加停留感</li></ul><h3 id="3e80c1e9-8d99-8084-b99e-ffc14204c21c" class="" dir="auto">文創／選物店</h3><p id="3e80c1e9-8d99-8003-8d71-f5424e05584f" class="" dir="auto">希望：</p><ul id="3e80c1e9-8d99-80a0-9aab-eeffee13a6b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">安靜</li></ul><ul id="3e80c1e9-8d99-8085-b433-ef95525e64e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生活感</li></ul><ul id="3e80c1e9-8d99-802e-bf45-e1cb38f69fd7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不讓環境搶走商品注意力</li></ul><h3 id="3e80c1e9-8d99-80e8-85d7-c3cf58bdc2e9" class="" dir="auto">美妝／保養</h3><p id="3e80c1e9-8d99-8048-a49d-dd3f50338d05" class="" dir="auto">希望：</p><ul id="3e80c1e9-8d99-80f0-a428-dc909ebcdefa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和</li></ul><ul id="3e80c1e9-8d99-80c9-b510-d46482e01018" class="bulleted-list" dir="auto"><li style="list-style-type:disc">精緻</li></ul><ul id="3e80c1e9-8d99-801a-b634-cdfeb77393d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">成熟</li></ul><ul id="3e80c1e9-8d99-802f-92d3-c855ced0d900" class="bulleted-list" dir="auto"><li style="list-style-type:disc">溫和</li></ul><h3 id="3e80c1e9-8d99-80c0-8e8d-c8ad71762827" class="" dir="auto">服飾／生活品牌</h3><p id="3e80c1e9-8d99-80aa-860a-f7d617467f6b" class="" dir="auto">希望：</p><ul id="3e80c1e9-8d99-80c4-a005-c79bd69f3ad7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">內斂</li></ul><ul id="3e80c1e9-8d99-80ec-b22d-f98e07c1c9ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">成熟</li></ul><ul id="3e80c1e9-8d99-804b-a5be-fa61141504da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低調</li></ul><ul id="3e80c1e9-8d99-80ff-ad2c-d029ab19ce5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">有質感</li></ul><h3 id="3e80c1e9-8d99-8009-af3b-c9e6b210354c" class="" dir="auto">書籍／雜誌／平面設計</h3><p id="3e80c1e9-8d99-801c-9854-f9ab5a913d8a" class="" dir="auto">希望：</p><ul id="3e80c1e9-8d99-8098-871c-fec114bfa001" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓內容成為主角</li></ul><ul id="3e80c1e9-8d99-8050-a5aa-fae30fbfb912" class="bulleted-list" dir="auto"><li style="list-style-type:disc">降低背景刺激</li></ul><ul id="3e80c1e9-8d99-804f-90d5-e375cf47e377" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立文藝、沉靜氣質</li></ul><hr id="3e80c1e9-8d99-801c-a849-e7785a0acb4d" dir="auto"/><h2 id="3e80c1e9-8d99-807f-b52e-cd2dcc5b694a" class="" dir="auto">十四、不太適合純莫蘭迪配色的場合</h2><p id="3e80c1e9-8d99-802c-b0b2-f706b963963c" class="" dir="auto">莫蘭迪最大的優點「低刺激」，同時也是最大的限制。</p><h3 id="3e80c1e9-8d99-8088-9a41-d346499345dc" class="" dir="auto">警告／危險標示</h3><p id="3e80c1e9-8d99-80cd-bf32-f69cfb9f3416" class="" dir="auto">需要：</p><blockquote id="3e80c1e9-8d99-8072-b47e-f1f0c2eaa11e" class="" dir="auto">快速辨識＋高注意力</blockquote><p id="3e80c1e9-8d99-806a-9ea6-c99e706f5605" class="" dir="auto">功能性應優先於美學。</p><hr id="3e80c1e9-8d99-80d2-b59b-c69ef0306481" dir="auto"/><h3 id="3e80c1e9-8d99-8065-abcd-c16c0457e6d3" class="" dir="auto">SALE／限時促銷</h3><p id="3e80c1e9-8d99-8005-8980-ed65577f95f1" class="" dir="auto">需要：</p><blockquote id="3e80c1e9-8d99-8054-aed4-f4581f48a7c6" class="" dir="auto">立即吸引注意＋刺激行動</blockquote><p id="3e80c1e9-8d99-809f-8a20-ca1f82bd195d" class="" dir="auto">如果全部低彩度，可能缺乏急迫感。</p><hr id="3e80c1e9-8d99-80cf-8a48-f9e1012ffb21" dir="auto"/><h3 id="3e80c1e9-8d99-8006-821c-d28a8f2ab6da" class="" dir="auto">運動／競賽／電競</h3><p id="3e80c1e9-8d99-8068-8076-d56f4c809de7" class="" dir="auto">經常需要：</p><ul id="3e80c1e9-8d99-8089-807f-ce8392d8769f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">速度</li></ul><ul id="3e80c1e9-8d99-809f-9c96-fc1b687cad78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">力量</li></ul><ul id="3e80c1e9-8d99-8095-a4df-d41de59ffbc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">爆發</li></ul><ul id="3e80c1e9-8d99-8072-a7b5-dfca2a06c2c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">興奮</li></ul><p id="3e80c1e9-8d99-8048-97e2-d1cc6dabd0d0" class="" dir="auto">典型莫蘭迪的安靜與克制可能與需求相反。</p><hr id="3e80c1e9-8d99-8009-8d4f-f9eee9dadbc7" dir="auto"/><h3 id="3e80c1e9-8d99-8044-a330-f6a0ea72667a" class="" dir="auto">UI 功能色</h3><p id="3e80c1e9-8d99-80d4-adb3-f1d2a770d8b7" class="" dir="auto">如果：</p><ul id="3e80c1e9-8d99-80c5-9f7f-dafb202be754" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確認</li></ul><ul id="3e80c1e9-8d99-80dd-b792-f529406f1ad8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">取消</li></ul><ul id="3e80c1e9-8d99-8086-8aaa-e077a009ab07" class="bulleted-list" dir="auto"><li style="list-style-type:disc">錯誤</li></ul><ul id="3e80c1e9-8d99-807d-8cc6-f25a76b70d36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">成功</li></ul><ul id="3e80c1e9-8d99-80ae-b77f-c4cd3e270b82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">停用</li></ul><p id="3e80c1e9-8d99-80d0-89e3-cca03a36bb04" class="" dir="auto">全部都是相近的灰調色，使用者可能難以快速區分。</p><hr id="3e80c1e9-8d99-8066-a5d4-e7e5c859a6f4" dir="auto"/><h3 id="3e80c1e9-8d99-806d-9c52-f34f2a6dae93" class="" dir="auto">核心判斷</h3><p id="3e80c1e9-8d99-80c1-8b4e-d4e6208c1c61" class="" dir="auto">可以問：</p><blockquote id="3e80c1e9-8d99-8089-943a-f151593e1870" class="" dir="auto"><strong>這個設計需要「立即吸引注意」，還是「建立長時間氛圍」？</strong></blockquote><p id="3e80c1e9-8d99-804f-943b-de68f2d0272b" class="" dir="auto">越需要：</p><blockquote id="3e80c1e9-8d99-8049-9a57-cbcb808b3632" class="" dir="auto">快速辨識、興奮、立即行動</blockquote><p id="3e80c1e9-8d99-80bb-a357-d153d48abdea" class="" dir="auto">越需要增加對比。</p><p id="3e80c1e9-8d99-804c-a446-c3a855c46e57" class="" dir="auto">越需要：</p><blockquote id="3e80c1e9-8d99-806d-a3cc-f3fef3578718" class="" dir="auto">放鬆、停留、沉靜</blockquote><p id="3e80c1e9-8d99-80c3-ac56-d3b345e3bc46" class="" dir="auto">莫蘭迪式配色的優勢越明顯。</p><hr id="3e80c1e9-8d99-80fa-aa9f-e2b8c72a3cbd" dir="auto"/><h2 id="3e80c1e9-8d99-8004-a152-fc4abfc24697" class="" dir="auto">十五、什麼材質特別適合莫蘭迪色？</h2><p id="3e80c1e9-8d99-80f3-8d8c-da2038f68725" class="" dir="auto">莫蘭迪色特別適合：</p><blockquote id="3e80c1e9-8d99-807e-8b92-e4accf9ac2b0" class="" dir="auto"><strong>低反光＋自然紋理＋柔和材質</strong></blockquote><hr id="3e80c1e9-8d99-80c0-b7fe-c6aec0677792" dir="auto"/><h3 id="3e80c1e9-8d99-8045-b6e2-d76460ab7165" class="" dir="auto">1. 霧面材質</h3><p id="3e80c1e9-8d99-80a7-a412-ca8c32d642fc" class="" dir="auto">非常適合。</p><p id="3e80c1e9-8d99-8026-ac0b-e7afb17a22a2" class="" dir="auto">因為：</p><p id="3e80c1e9-8d99-801a-a611-e84f293b4c95" class="" dir="auto"><strong>莫蘭迪色</strong></p><p id="3e80c1e9-8d99-805f-83af-e7e790c6385d" class="" dir="auto">→ 降低色彩刺激</p><p id="3e80c1e9-8d99-8061-b326-cde161855a7e" class="" dir="auto"><strong>霧面材質</strong></p><p id="3e80c1e9-8d99-80db-806d-cc86c5351cca" class="" dir="auto">→ 降低光線反射刺激</p><p id="3e80c1e9-8d99-8042-8dbc-eb7ae3827473" class="" dir="auto">兩者方向一致。</p><hr id="3e80c1e9-8d99-8040-b26e-f62bd5abaa24" dir="auto"/><h3 id="3e80c1e9-8d99-8020-b440-d717b7501cc7" class="" dir="auto">2. 木材</h3><p id="3e80c1e9-8d99-8022-997e-cfa41a1d86ca" class="" dir="auto">例如：</p><ul id="3e80c1e9-8d99-8001-b46a-d1353283fcf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">淺橡木</li></ul><ul id="3e80c1e9-8d99-8079-85f4-efd9fee04097" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰木</li></ul><ul id="3e80c1e9-8d99-8088-87f8-c04212635455" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冷色木</li></ul><ul id="3e80c1e9-8d99-8082-a534-c489379ee1ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">胡桃木</li></ul><p id="3e80c1e9-8d99-80eb-8f2e-f78ad91d0d28" class="" dir="auto">木材可以增加自然紋理，避免低彩度設計太平。</p><hr id="3e80c1e9-8d99-80a5-b1fa-e01143ca8ffe" dir="auto"/><h3 id="3e80c1e9-8d99-8042-99d6-df3afcdf02ee" class="" dir="auto">3. 亞麻／棉／羊毛</h3><p id="3e80c1e9-8d99-8009-8a42-f1409487335f" class="" dir="auto">纖維本身會產生細微光影變化。</p><p id="3e80c1e9-8d99-807c-8ed3-ff19a883c22a" class="" dir="auto">因此：</p><blockquote id="3e80c1e9-8d99-808c-97ad-cf6905fa78ac" class="" dir="auto"><strong>顏色很安靜，材質負責增加細節。</strong></blockquote><hr id="3e80c1e9-8d99-800c-997b-c5973f1daf93" dir="auto"/><h3 id="3e80c1e9-8d99-8058-a34c-d17de152a8a5" class="" dir="auto">4. 石材／水泥</h3><p id="3e80c1e9-8d99-801d-84e2-c1740cce1a5b" class="" dir="auto">天然灰、米、棕容易和莫蘭迪色融合。</p><p id="3e80c1e9-8d99-8001-b71f-d60db8b3c1b5" class="" dir="auto">可以呈現：</p><ul id="3e80c1e9-8d99-8099-9fa0-cf4c08acda08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沉穩</li></ul><ul id="3e80c1e9-8d99-805a-b2a0-f34e645bd91e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建築感</li></ul><ul id="3e80c1e9-8d99-803a-a123-f7cc607f9391" class="bulleted-list" dir="auto"><li style="list-style-type:disc">工業感</li></ul><ul id="3e80c1e9-8d99-8028-84b7-e7a2e7b92170" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代感</li></ul><hr id="3e80c1e9-8d99-80e7-a9a5-d7fb3663fc45" dir="auto"/><h3 id="3e80c1e9-8d99-8074-b644-ee6883040b6d" class="" dir="auto">5. 陶瓷／陶土</h3><p id="3e80c1e9-8d99-8054-b741-ff94c7d3f2b1" class="" dir="auto">具有自然、不完全均勻的表面。</p><p id="3e80c1e9-8d99-800b-bc79-d3a62cd0c9d5" class="" dir="auto">適合：</p><ul id="3e80c1e9-8d99-800d-9094-f4ed64a24586" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手作感</li></ul><ul id="3e80c1e9-8d99-80ad-9e51-e76281a5543b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然感</li></ul><ul id="3e80c1e9-8d99-8062-b4f6-c3daf6a0703d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生活感</li></ul><hr id="3e80c1e9-8d99-80c1-8472-c91e50884ff9" dir="auto"/><h3 id="3e80c1e9-8d99-8014-b148-d818e5e25e14" class="" dir="auto">6. 磨砂玻璃</h3><p id="3e80c1e9-8d99-8053-bda5-e41298f6a155" class="" dir="auto">可以柔化光線。</p><p id="3e80c1e9-8d99-80e2-a1ee-e3a14ba2c48d" class="" dir="auto">適合營造：</p><ul id="3e80c1e9-8d99-8031-8b38-f6a6ee7e3588" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輕盈</li></ul><ul id="3e80c1e9-8d99-80b4-859f-c4b12d00c934" class="bulleted-list" dir="auto"><li style="list-style-type:disc">朦朧</li></ul><ul id="3e80c1e9-8d99-80d8-b44d-cfb8a7637341" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代</li></ul><hr id="3e80c1e9-8d99-806c-bc4a-d2d2dcddb87c" dir="auto"/><h3 id="3e80c1e9-8d99-8091-b39d-fded742c75c6" class="" dir="auto">7. 金屬</h3><p id="3e80c1e9-8d99-804f-bdf0-e44c6cfe30e3" class="" dir="auto">可以使用，但適合控制比例。</p><p id="3e80c1e9-8d99-80d8-ba09-d75567eb1b34" class="" dir="auto">比起高度鏡面的黃金，更容易搭配：</p><ul id="3e80c1e9-8d99-8046-b0df-e5b0e5b5c1bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拉絲銀</li></ul><ul id="3e80c1e9-8d99-8025-8f2d-fc3a6b497204" class="bulleted-list" dir="auto"><li style="list-style-type:disc">霧金</li></ul><ul id="3e80c1e9-8d99-80d0-94c2-fddd1984854e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">香檳金</li></ul><ul id="3e80c1e9-8d99-80fc-ac35-f48fbbea002d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古銅</li></ul><ul id="3e80c1e9-8d99-800a-b4fc-c241baad1df6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑鐵</li></ul><p id="3e80c1e9-8d99-80d9-ad2b-df0fa5279b0f" class="" dir="auto">金屬可以作為 <strong>Accent Material（強調材質）</strong>。</p><hr id="3e80c1e9-8d99-8013-b01a-ffd169bf658c" dir="auto"/><h2 id="3e80c1e9-8d99-8074-96c9-e411dd462e46" class="" dir="auto">十六、材質搭配公式</h2><p id="3e80c1e9-8d99-8004-81fe-da103653a45d" class="" dir="auto">可以使用：</p><blockquote id="3e80c1e9-8d99-8091-ac11-dda96e38b6cf" class="" dir="auto"><strong>莫蘭迪主色＋ 大面積霧面＋ 一種自然材質＋ 少量對比材質</strong></blockquote><p id="3e80c1e9-8d99-8079-8710-dca3b819ff7e" class="" dir="auto">例如：</p><h3 id="3e80c1e9-8d99-80cf-8014-f5a56ec217bf" class="" dir="auto">自然空間</h3><blockquote id="3e80c1e9-8d99-80b2-84b1-e22bf1e9900b" class="" dir="auto">灰綠＋米白<p id="3e80c1e9-8d99-8046-bf99-d86ff12f2ae6" class="" dir="auto">＋霧面牆</p><p id="3e80c1e9-8d99-8094-8220-f9d05ac0b850" class="" dir="auto">＋橡木</p><p id="3e80c1e9-8d99-8073-b9eb-d7c831565ba6" class="" dir="auto">＋少量黃銅</p></blockquote><h3 id="3e80c1e9-8d99-804c-b5a1-e3582b4d5931" class="" dir="auto">工業空間</h3><blockquote id="3e80c1e9-8d99-80ad-a226-d4087276f6b4" class="" dir="auto">灰藍＋灰綠＋白灰<p id="3e80c1e9-8d99-801a-97ef-c7f360fec4e4" class="" dir="auto">＋水泥</p><p id="3e80c1e9-8d99-809e-9326-c936b760c01c" class="" dir="auto">＋冷色木</p><p id="3e80c1e9-8d99-8019-93aa-cbb0bb0ac416" class="" dir="auto">＋深灰金屬</p></blockquote><h3 id="3e80c1e9-8d99-8043-b2c0-f5d4b4c36c1a" class="" dir="auto">包裝</h3><blockquote id="3e80c1e9-8d99-8036-916c-d7846fb69703" class="" dir="auto">灰藍＋暖白<p id="3e80c1e9-8d99-805e-8661-d5c32c476138" class="" dir="auto">＋霧面美術紙</p><p id="3e80c1e9-8d99-80fe-982a-dd0c72630422" class="" dir="auto">＋紙張纖維</p><p id="3e80c1e9-8d99-8082-8dc0-ea687ee53c2c" class="" dir="auto">＋少量燙銀</p></blockquote><p id="3e80c1e9-8d99-80a0-a86b-d2a246db4ec6" class="" dir="auto">核心原則：</p><blockquote id="3e80c1e9-8d99-807e-b214-cca6a0cc54ae" class="" dir="auto"><strong>色彩越克制，材質越可以負責表現層次。</strong></blockquote><hr id="3e80c1e9-8d99-80b8-9947-d9576afc85d1" dir="auto"/><h2 id="3e80c1e9-8d99-8011-8407-ef5d9519072b" class="" dir="auto">十七、如果客戶指定「我要莫蘭迪配色」，設計師怎麼辦？</h2><p id="3e80c1e9-8d99-80db-be16-cdfc7a7da7a1" class="" dir="auto">「莫蘭迪」應該被理解為：</p><blockquote id="3e80c1e9-8d99-80b1-8d2e-d361a3d84b7e" class="" dir="auto"><strong>Art Direction（視覺方向）</strong></blockquote><p id="3e80c1e9-8d99-80a4-934c-eb8faa022b00" class="" dir="auto">而不是：</p><blockquote id="3e80c1e9-8d99-8010-898f-d85105b8f175" class="" dir="auto"><strong>Color Specification（固定色彩規格）</strong></blockquote><hr id="3e80c1e9-8d99-80ad-8ae8-e08509f532e4" dir="auto"/><h3 id="3e80c1e9-8d99-80f0-9749-c5f3291b53ba" class="" dir="auto">Step 1：確認客戶所謂的「莫蘭迪」</h3><p id="3e80c1e9-8d99-8084-8a07-df490a544793" class="" dir="auto">不同人心中的莫蘭迪可能完全不同。</p><h3 id="3e80c1e9-8d99-80cf-8d2a-df2bd46f18a9" class="" dir="auto">A</h3><blockquote id="3e80c1e9-8d99-8024-8f25-dbcccbb30954" class="" dir="auto">奶油白＋灰粉＋淺灰綠</blockquote><p id="3e80c1e9-8d99-80b8-a145-fef43d7466c0" class="" dir="auto">→ 溫柔、療癒</p><h3 id="3e80c1e9-8d99-80aa-ac89-ff87db19188f" class="" dir="auto">B</h3><blockquote id="3e80c1e9-8d99-80e0-aa82-c1bbe8dc55ad" class="" dir="auto">灰藍＋墨綠＋灰棕</blockquote><p id="3e80c1e9-8d99-80d2-af42-cf807fdc3c71" class="" dir="auto">→ 沉穩、成熟</p><h3 id="3e80c1e9-8d99-80f2-b947-f44378a34766" class="" dir="auto">C</h3><blockquote id="3e80c1e9-8d99-801e-bd4a-cd993bf538c1" class="" dir="auto">米灰＋卡其＋深棕</blockquote><p id="3e80c1e9-8d99-80a8-b9ee-cbc24f30af91" class="" dir="auto">→ 自然、簡約</p><p id="3e80c1e9-8d99-804f-94a3-d593dcf8c899" class="" dir="auto">因此應先建立：</p><blockquote id="3e80c1e9-8d99-8041-9ed7-f1aa694a8824" class="" dir="auto"><strong>Moodboard（情緒板）</strong></blockquote><p id="3e80c1e9-8d99-8047-b7a0-fc268e033ecd" class="" dir="auto">確認雙方想像一致。</p><hr id="3e80c1e9-8d99-80cb-83e7-e5334880823d" dir="auto"/><h3 id="3e80c1e9-8d99-8091-93be-eee91d99ddfe" class="" dir="auto">Step 2：把形容詞轉換成色彩條件</h3><p id="3e80c1e9-8d99-80e5-a2d9-e833b98206f9" class="" dir="auto">例如客戶說：</p><blockquote id="3e80c1e9-8d99-8056-b96f-f7112b22c03e" class="" dir="auto">「溫暖、自然、成熟的莫蘭迪。」</blockquote><p id="3e80c1e9-8d99-8013-8a68-dc6536129b18" class="" dir="auto">可以轉換成：</p><h3 id="3e80c1e9-8d99-80c2-bece-cb18d2d420e6" class="" dir="auto">Hue 色相</h3><p id="3e80c1e9-8d99-8085-9eb5-c19dee16e7c9" class="" dir="auto">暖色為主：</p><blockquote id="3e80c1e9-8d99-8044-bf54-f9568e2d7864" class="" dir="auto">米、棕、灰粉、灰橘</blockquote><h3 id="3e80c1e9-8d99-80fe-a3e1-e3329b5a6c90" class="" dir="auto">Saturation 彩度</h3><blockquote id="3e80c1e9-8d99-80dc-a91a-f6fb05e691bf" class="" dir="auto">整體偏低</blockquote><h3 id="3e80c1e9-8d99-8011-beee-ee205acb36b3" class="" dir="auto">Value / Lightness 明度</h3><blockquote id="3e80c1e9-8d99-80f0-8e72-e6aaf31f9c30" class="" dir="auto">背景高明度<p id="3e80c1e9-8d99-80d2-98e9-e172348b4e2d" class="" dir="auto">主色中明度</p><p id="3e80c1e9-8d99-8071-bb6f-dbd93fa9da03" class="" dir="auto">文字低明度</p></blockquote><h3 id="3e80c1e9-8d99-8010-9c5c-c0b55e771663" class="" dir="auto">Contrast 對比</h3><blockquote id="3e80c1e9-8d99-807b-ba82-c38b85be2a4a" class="" dir="auto">色相對比較柔和<p id="3e80c1e9-8d99-80ca-ac08-efccab6a3fb6" class="" dir="auto">保留足夠明度差</p></blockquote><hr id="3e80c1e9-8d99-8019-beec-c575eaf125d4" dir="auto"/><h3 id="3e80c1e9-8d99-8004-93ff-d60d7933e302" class="" dir="auto">Step 3：建立品牌配色系統</h3><p id="3e80c1e9-8d99-80ee-a56c-c6c97da80bf0" class="" dir="auto">例如：</p><table id="3e80c1e9-8d99-8043-8310-c7510557d4d9" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e80c1e9-8d99-8032-99b2-eff6c3297bd9" dir="ltr"><th id="RP:B" class="simple-table-header-color simple-table-header">功能</th><th id="W{R`" class="simple-table-header-color simple-table-header">顏色</th></tr></thead><tbody><tr id="3e80c1e9-8d99-8093-a0f6-f59bd90fb07e" dir="ltr"><td id="RP:B" class="">背景</td><td id="W{R`" class="">米白</td></tr><tr id="3e80c1e9-8d99-805e-bab8-f10f7c7d93cc" dir="ltr"><td id="RP:B" class="">主色</td><td id="W{R`" class="">灰綠</td></tr><tr id="3e80c1e9-8d99-80ab-afcb-ca2bcce79195" dir="ltr"><td id="RP:B" class="">輔助色</td><td id="W{R`" class="">灰棕</td></tr><tr id="3e80c1e9-8d99-805a-ba8e-ec3762495a84" dir="ltr"><td id="RP:B" class="">深色</td><td id="W{R`" class="">墨綠</td></tr><tr id="3e80c1e9-8d99-8074-bcd7-c97bd38adc36" dir="ltr"><td id="RP:B" class="">Accent</td><td id="W{R`" class="">柔和橘</td></tr></tbody></table><p id="3e80c1e9-8d99-80db-befe-d86a962e57dd" class="" dir="auto">而不是：</p><blockquote id="3e80c1e9-8d99-80a1-9046-d6983c5f4a9f" class="" dir="auto">「這五個都是莫蘭迪色，所以一定能搭。」</blockquote><hr id="3e80c1e9-8d99-8023-8d0e-ffdc6c5afeb2" dir="auto"/><h2 id="3e80c1e9-8d99-8063-a60c-da83e07ad691" class="" dir="auto">十八、《延禧攻略》到底是不是莫蘭迪色？</h2><p id="3e80c1e9-8d99-8002-82e7-fabeebc50edd" class="" dir="auto">這是一個很重要的案例。</p><p id="3e80c1e9-8d99-80ea-85b5-c1f0e736be66" class="" dir="auto">《延禧攻略》播出後，因為：</p><ul id="3e80c1e9-8d99-8069-8cb6-d94e09cb1667" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低彩度</li></ul><ul id="3e80c1e9-8d99-80a0-89f7-c9b931e041ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰調</li></ul><ul id="3e80c1e9-8d99-8085-bc88-ff82a1643332" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和</li></ul><ul id="3e80c1e9-8d99-80c2-8b40-dd947e1bb15e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩克制</li></ul><p id="3e80c1e9-8d99-80ea-a68c-eb0a9ec7d66b" class="" dir="auto">與大眾理解中的莫蘭迪美學非常相似，因此媒體與觀眾大量稱它為：</p><blockquote id="3e80c1e9-8d99-8051-b830-f65757246ee3" class="" dir="auto"><strong>「莫蘭迪色宮廷劇」</strong></blockquote><p id="3e80c1e9-8d99-80f7-90a5-e7e23741eae0" class="" dir="auto">但後來的資料與劇組訪談顯示，其美術設計的重要參考其實包括：</p><ul id="3e80c1e9-8d99-8053-90ce-d1a3b1f34416" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中國傳統色</li></ul><ul id="3e80c1e9-8d99-80ef-89a2-ed91fa328456" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清代繪畫</li></ul><ul id="3e80c1e9-8d99-803e-b981-dfde59828172" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清代畫家冷枚</li></ul><ul id="3e80c1e9-8d99-8009-bfe9-fe9289e5c10b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中國水墨與西方繪畫的視覺融合</li></ul><ul id="3e80c1e9-8d99-8028-b0dd-ca0a44cf9fea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">長時間觀看的舒適性</li></ul><p id="3e80c1e9-8d99-8096-bcd7-e334b36d63aa" class="" dir="auto">因此比較準確的說法不是：</p><blockquote id="3e80c1e9-8d99-80da-bbac-f51e1d0300f2" class="" dir="auto">❌《延禧攻略》刻意使用莫蘭迪色。</blockquote><p id="3e80c1e9-8d99-80bc-b136-ed14087db383" class="" dir="auto">而是：</p><blockquote id="3e80c1e9-8d99-809f-89f8-dd4762fab7a8" class="" dir="auto"><strong>《延禧攻略》的中國傳統色與低彩度視覺處理，在視覺結果上與大眾所稱的「莫蘭迪色」相似，因此被媒體與觀眾冠上「莫蘭迪色」的名稱。</strong></blockquote><hr id="3e80c1e9-8d99-802c-834c-ffb435f13ac9" dir="auto"/><h2 id="3e80c1e9-8d99-80c2-a2a5-d0970543ca56" class="" dir="auto">十九、《延禧攻略》與「莫蘭迪色」的傳播</h2><p id="3e80c1e9-8d99-801c-ad8d-ee4e797e657b" class="" dir="auto">這反而是一個很有意思的傳播案例。</p><p id="3e80c1e9-8d99-803c-a4da-da953e8f949f" class="" dir="auto">可以整理成：</p><blockquote id="3e80c1e9-8d99-8041-a4ea-fc94ca250cca" class="" dir="auto"><strong>中國傳統藝術／清代繪畫參考</strong></blockquote><p id="3e80c1e9-8d99-801d-9874-e490b31bbb6f" class="" dir="auto">↓</p><blockquote id="3e80c1e9-8d99-8058-8765-dee2ed5afdea" class="" dir="auto"><strong>劇組控制彩度、明度與整體畫面</strong></blockquote><p id="3e80c1e9-8d99-8009-b200-edbc4c00d38c" class="" dir="auto">↓</p><blockquote id="3e80c1e9-8d99-8087-bffd-ca2b20869a68" class="" dir="auto"><strong>形成柔和、灰調、古典的視覺</strong></blockquote><p id="3e80c1e9-8d99-802f-ad40-ef67fa35fbd5" class="" dir="auto">↓</p><blockquote id="3e80c1e9-8d99-802b-97f6-c54917873477" class="" dir="auto"><strong>觀眾發現與「莫蘭迪色」很像</strong></blockquote><p id="3e80c1e9-8d99-80c5-b59c-eb0014d57b55" class="" dir="auto">↓</p><blockquote id="3e80c1e9-8d99-8042-8c85-dcc289153d53" class="" dir="auto"><strong>媒體以「莫蘭迪色」描述《延禧攻略》</strong></blockquote><p id="3e80c1e9-8d99-80dc-8e9c-c4c6b7c6a140" class="" dir="auto">↓</p><blockquote id="3e80c1e9-8d99-8099-8000-dfec36f0acb9" class="" dir="auto"><strong>「延禧攻略＝莫蘭迪色」大量傳播</strong></blockquote><p id="3e80c1e9-8d99-80d5-b31f-c028dd375f39" class="" dir="auto">↓</p><blockquote id="3e80c1e9-8d99-8034-9cc1-cb997eae0401" class="" dir="auto"><strong>更多華語大眾因此認識「莫蘭迪色」這個名稱</strong></blockquote><p id="3e80c1e9-8d99-80b2-9398-daaea5a330dc" class="" dir="auto">因此《延禧攻略》更適合被研究成：</p><blockquote id="3e80c1e9-8d99-802f-9e8d-dfc2065602fb" class="" dir="auto"><strong>「莫蘭迪色概念在華語圈的媒體傳播案例」</strong></blockquote><p id="3e80c1e9-8d99-80ae-9081-caa7a37b0c2f" class="" dir="auto">而不是：</p><blockquote id="3e80c1e9-8d99-8080-bb2c-de2ad6022878" class="" dir="auto">「標準莫蘭迪配色應用案例」。</blockquote><hr id="3e80c1e9-8d99-808d-98c7-f5986ac54942" dir="auto"/><h2 id="3e80c1e9-8d99-8021-be33-f652f5b6d7cf" class="" dir="auto">二十、為什麼莫蘭迪色在2010年代特別流行？</h2><p id="3e80c1e9-8d99-80df-9314-e4179810e82e" class="" dir="auto">並不能完全歸因於《延禧攻略》。</p><p id="3e80c1e9-8d99-8076-812f-d3348e3a6252" class="" dir="auto">在2010年代，本來就已經出現：</p><ul id="3e80c1e9-8d99-80c1-bb86-f63683be594e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Minimalism 極簡主義</li></ul><ul id="3e80c1e9-8d99-80cd-815c-d1a4296d0577" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Millennial Pink</li></ul><ul id="3e80c1e9-8d99-8093-ae27-d56da797a3e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pastel 粉彩</li></ul><ul id="3e80c1e9-8d99-8001-9adc-fcbb0dc40097" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muted Color</li></ul><ul id="3e80c1e9-8d99-803f-b95e-ce65b260d80e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Neutral Color</li></ul><ul id="3e80c1e9-8d99-80d7-a525-e00c75e82a1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Earth Tone</li></ul><ul id="3e80c1e9-8d99-8092-a94f-c38d21d82869" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然生活美學</li></ul><p id="3e80c1e9-8d99-80e8-bd78-dc737e982151" class="" dir="auto">等趨勢。</p><p id="3e80c1e9-8d99-8097-b197-df3152fb392b" class="" dir="auto">例如 2016 年 Pantone 選擇：</p><ul id="3e80c1e9-8d99-8009-b854-e44908f9b486" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Rose Quartz</li></ul><ul id="3e80c1e9-8d99-80ec-9004-fa62d594328e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Serenity</li></ul><p id="3e80c1e9-8d99-80db-8d15-e57cba59fe7e" class="" dir="auto">作為年度代表色，本身就反映當時柔和色彩受到關注。</p><hr id="3e80c1e9-8d99-8017-8244-fdc1f95d1ffc" dir="auto"/><h3 id="3e80c1e9-8d99-8061-b950-ecf8fb060242" class="" dir="auto">社會心理</h3><p id="3e80c1e9-8d99-806e-8698-d1caa6e37bb6" class="" dir="auto">現代人長時間接觸：</p><ul id="3e80c1e9-8d99-80b8-8502-c72ef6616475" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手機</li></ul><ul id="3e80c1e9-8d99-80ca-b311-f7f14fdda640" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群媒體</li></ul><ul id="3e80c1e9-8d99-80b5-a724-f0e70e4335b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廣告</li></ul><ul id="3e80c1e9-8d99-8096-a08e-ca5a237164ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">資訊</li></ul><ul id="3e80c1e9-8d99-8075-b7ce-cf1cc77f25e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高刺激視覺</li></ul><p id="3e80c1e9-8d99-8058-b71b-cbaf146c7f37" class="" dir="auto">因此設計逐漸出現反方向：</p><blockquote id="3e80c1e9-8d99-8093-a3af-fcc3ad334520" class="" dir="auto"><strong>外界越吵，設計越安靜。</strong></blockquote><p id="3e80c1e9-8d99-80b0-96cf-f9215311cf06" class="" dir="auto">低彩度開始與：</p><ul id="3e80c1e9-8d99-808e-927f-ca2661e86479" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Calm</li></ul><ul id="3e80c1e9-8d99-8032-a2a9-c49931a3f684" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Quiet</li></ul><ul id="3e80c1e9-8d99-80cd-a962-ce6d8dc176f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Well-being</li></ul><ul id="3e80c1e9-8d99-8064-bd80-d276428c1f74" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Slow Living</li></ul><p id="3e80c1e9-8d99-808d-a63e-cc0221e5807e" class="" dir="auto">等概念產生連結。</p><hr id="3e80c1e9-8d99-80d2-81d5-cfe6ee78a77a" dir="auto"/><h3 id="3e80c1e9-8d99-800e-9dd8-c7787a371ad8" class="" dir="auto">社群媒體</h3><p id="3e80c1e9-8d99-801f-b86e-e7cc0e088c64" class="" dir="auto">Instagram、Pinterest 等圖片型社群重視：</p><blockquote id="3e80c1e9-8d99-8009-9a10-ff6b96f7ac8f" class="" dir="auto">「整體畫面是否統一？」</blockquote><p id="3e80c1e9-8d99-8005-b138-f347f795ddd9" class="" dir="auto">而低彩度顏色很容易互相協調。</p><p id="3e80c1e9-8d99-804e-8bb9-c529acbd0bd4" class="" dir="auto">例如：</p><blockquote id="3e80c1e9-8d99-8037-96f9-da237b9356b1" class="" dir="auto">灰粉＋灰藍＋灰綠＋米白＋灰棕</blockquote><p id="3e80c1e9-8d99-80cc-b0d4-f5f8748288a8" class="" dir="auto">即使色相不同，因為彩度相近，也很容易形成統一版面。</p><hr id="3e80c1e9-8d99-80c7-ae47-da9d6dbec94f" dir="auto"/><h2 id="3e80c1e9-8d99-803c-ac54-e3f3749cc74c" class="" dir="auto">二十一、真正直接使用「Morandi」概念的現代設計</h2><p id="3e80c1e9-8d99-808c-9429-fc20b7c9675d" class="" dir="auto">和《延禧攻略》不同，有一些設計案例確實由設計方直接將「Morandi」作為設計概念。</p><p id="3e80c1e9-8d99-8070-8344-d2d49ae59cad" class="" dir="auto">例如：</p><h3 id="3e80c1e9-8d99-8052-b281-fb9342aa4112" class="" dir="auto">The Elegance of Morandi</h3><p id="3e80c1e9-8d99-8089-b425-c99f9e71094e" class="" dir="auto">住宅設計直接以 Morandi 命名，使用低調、優雅的 Morandi color scheme 建立中性、精緻的空間。</p><h3 id="3e80c1e9-8d99-80a9-b8fd-ccd489546744" class="" dir="auto">Morandi Blue</h3><p id="3e80c1e9-8d99-8019-aad3-c74c897b5b93" class="" dir="auto">展示空間直接使用 Morandi Blue 作為作品名稱，並以灰、黑、藍、棕建立低調、成熟的空間。</p><h3 id="3e80c1e9-8d99-80a5-9288-f376d1b8edb5" class="" dir="auto">Domain of Tranquility</h3><p id="3e80c1e9-8d99-80dc-9389-fa4f8ff92ae9" class="" dir="auto">住宅設計以 Morandi color tone 搭配自然光、石材與木質家具，營造安靜、優雅的居住環境。</p><p id="3e80c1e9-8d99-8006-a2f0-e9e947bdb09a" class="" dir="auto">這些案例比《延禧攻略》更適合證明：</p><blockquote id="3e80c1e9-8d99-80c1-9cca-e219aa92984e" class="" dir="auto"><strong>「Morandi」已經成為現代設計領域可以直接使用的一種配色／美學方向。</strong></blockquote><hr id="3e80c1e9-8d99-802f-8c72-c13e10efad5f" dir="auto"/><h2 id="3e80c1e9-8d99-80a9-9022-ea43824d679c" class="" dir="auto">二十二、知名品牌的低彩度案例要注意什麼？</h2><p id="3e80c1e9-8d99-80ad-8d54-e91db5bdb3fd" class="" dir="auto">例如：</p><ul id="3e80c1e9-8d99-80aa-bc05-ffddf47340df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MUJI 無印良品</li></ul><ul id="3e80c1e9-8d99-8037-a2b2-dd9c3ec64fbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Aesop</li></ul><p id="3e80c1e9-8d99-80b6-811e-c8512bd3bad3" class="" dir="auto">都經常使用：</p><ul id="3e80c1e9-8d99-8041-8bb5-ebe3f4e95c01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中性色</li></ul><ul id="3e80c1e9-8d99-801e-acc0-c7ee4ff7e923" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然色</li></ul><ul id="3e80c1e9-8d99-80ff-aed7-c1d1dfcdfb4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">低彩度</li></ul><ul id="3e80c1e9-8d99-8068-8a70-e8480898ba95" class="bulleted-list" dir="auto"><li style="list-style-type:disc">木材</li></ul><ul id="3e80c1e9-8d99-805e-8bcb-deec3d5afa1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白</li></ul><ul id="3e80c1e9-8d99-8091-957f-cd063b704a10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰色</li></ul><ul id="3e80c1e9-8d99-80c0-9254-eb5b04ce205f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">棕色</li></ul><p id="3e80c1e9-8d99-809b-9796-d79bce98b49d" class="" dir="auto">因此視覺上容易讓人聯想到莫蘭迪。</p><p id="3e80c1e9-8d99-8083-bc83-c4192668bb58" class="" dir="auto">但：</p><blockquote id="3e80c1e9-8d99-80a6-9073-f2eff57d6e02" class="" dir="auto"><strong>視覺結果相似 ≠ 設計來源相同。</strong></blockquote><p id="3e80c1e9-8d99-80b9-90ef-f0e938fc23bb" class="" dir="auto">例如 MUJI 的色彩理念更強調：</p><blockquote id="3e80c1e9-8d99-80d6-8f9d-e588aaa03396" class="" dir="auto">天然材料本身的顏色＋簡化＋自然</blockquote><p id="3e80c1e9-8d99-80f3-b230-d0edb9bfd4b6" class="" dir="auto">因此不應直接寫：</p><blockquote id="3e80c1e9-8d99-807b-92fb-da8385031844" class="" dir="auto">「MUJI 使用莫蘭迪色。」</blockquote><p id="3e80c1e9-8d99-8092-bbfb-d30864923510" class="" dir="auto">比較適合寫：</p><blockquote id="3e80c1e9-8d99-80e7-a4bb-c39d2d426b77" class="" dir="auto"><strong>「MUJI 的自然低彩度配色與莫蘭迪式色彩美學具有相似的視覺特徵。」</strong></blockquote><hr id="3e80c1e9-8d99-80a2-8352-e384ee04d4d1" dir="auto"/><h2 id="3e80c1e9-8d99-808e-8fd7-eee1f2e09bfb" class="" dir="auto">二十三、目前客廳設計的莫蘭迪應用</h2><p id="3e80c1e9-8d99-8078-b9e6-f6bad4b29550" class="" dir="auto">本次生成的客廳方向為：</p><blockquote id="3e80c1e9-8d99-8054-be30-f8c001536603" class="" dir="auto"><strong>高明度莫蘭迪＋工業風</strong></blockquote><p id="3e80c1e9-8d99-806e-b79e-cd7ffcfc751d" class="" dir="auto">主要配色：</p><h3 id="3e80c1e9-8d99-80a0-af51-c854cd952603" class="" dir="auto">主色</h3><ul id="3e80c1e9-8d99-8087-bef9-d07502902b08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">莫蘭迪灰藍</li></ul><ul id="3e80c1e9-8d99-8043-8646-f3a74a80a430" class="bulleted-list" dir="auto"><li style="list-style-type:disc">莫蘭迪灰綠</li></ul><h3 id="3e80c1e9-8d99-80dd-bb42-ee9fc15a2321" class="" dir="auto">中性色</h3><ul id="3e80c1e9-8d99-806c-8a00-de6bd38ba002" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白</li></ul><ul id="3e80c1e9-8d99-80db-863d-c15ba3f07e6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白灰</li></ul><ul id="3e80c1e9-8d99-8097-af86-e33a81b1e610" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深灰</li></ul><h3 id="3e80c1e9-8d99-807d-a4fa-fd1aa09ebb39" class="" dir="auto">材質</h3><ul id="3e80c1e9-8d99-8005-92ac-eec7f3e8d0b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冷色木材</li></ul><ul id="3e80c1e9-8d99-80d0-8475-fa605a5b71b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水泥</li></ul><ul id="3e80c1e9-8d99-80e4-b8bf-c96afed4e61f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰色織品</li></ul><ul id="3e80c1e9-8d99-8077-a1d8-cf2ce4d93e10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金屬</li></ul><ul id="3e80c1e9-8d99-80e1-a5ab-c9598c58378a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">玻璃</li></ul><hr id="3e80c1e9-8d99-80f3-a9e2-cdf15306b1a4" dir="auto"/><h2 id="3e80c1e9-8d99-800f-828a-f93e095458d2" class="" dir="auto">為什麼這樣搭配？</h2><h3 id="3e80c1e9-8d99-8035-8656-f005cb8e8852" class="" dir="auto">白／白灰</h3><p id="3e80c1e9-8d99-8079-bae5-f73dcada0240" class="" dir="auto">提高整體明度，避免灰藍、灰綠產生過度沉重或「髒」的效果。</p><h3 id="3e80c1e9-8d99-80fd-8465-df05b29ca246" class="" dir="auto">深灰</h3><p id="3e80c1e9-8d99-80d8-bd14-ff34fe800280" class="" dir="auto">建立：</p><blockquote id="3e80c1e9-8d99-800e-806f-c96bc4cd4d29" class="" dir="auto">淺 → 中 → 深</blockquote><p id="3e80c1e9-8d99-8034-a24d-edc1ce1a79c3" class="" dir="auto">的明度層級，同時呼應工業風。</p><h3 id="3e80c1e9-8d99-80ed-956f-f93093a3f54e" class="" dir="auto">莫蘭迪藍＋綠</h3><p id="3e80c1e9-8d99-80d1-b4b2-f804a2ed79f1" class="" dir="auto">兩者在色相上相近，形成：</p><blockquote id="3e80c1e9-8d99-80f9-b3bf-f042a287f126" class="" dir="auto"><strong>Analogous 類似色配色</strong></blockquote><p id="3e80c1e9-8d99-8036-b6cd-e52c6dbb6632" class="" dir="auto">因此容易保持：</p><ul id="3e80c1e9-8d99-805c-baaa-fef8c6ecb4da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">安靜</li></ul><ul id="3e80c1e9-8d99-8086-b1ed-f2f14e4630b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一</li></ul><ul id="3e80c1e9-8d99-8013-b5a7-c994bdbcec24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和</li></ul><h3 id="3e80c1e9-8d99-8030-89c8-d54fba15cd0b" class="" dir="auto">冷色木材</h3><p id="3e80c1e9-8d99-8047-a919-c87b5671bbda" class="" dir="auto">增加天然紋理，但不會像暖黃木材一樣突然破壞冷色調。</p><h3 id="3e80c1e9-8d99-8060-be8d-e4d47088e925" class="" dir="auto">水泥／金屬</h3><p id="3e80c1e9-8d99-80fe-b11f-c6597a6158e9" class="" dir="auto">提供工業感。</p><p id="3e80c1e9-8d99-8058-beaf-e0550245660e" class="" dir="auto">因此最後形成：</p><blockquote id="3e80c1e9-8d99-8038-a70e-ce262d75c53e" class="" dir="auto"><strong>莫蘭迪的柔和 × 工業風的冷硬</strong></blockquote><p id="3e80c1e9-8d99-80da-81a1-efbf15120f3f" class="" dir="auto">兩種不同視覺語言之間的平衡。</p><hr id="3e80c1e9-8d99-80b9-8f4a-f9ea27ea689f" dir="auto"/><h2 id="3e80c1e9-8d99-801f-a01a-f032aa13f474" class="" dir="auto">二十四、莫蘭迪配色實際操作公式</h2><p id="3e80c1e9-8d99-809c-b839-f877e6257c6b" class="" dir="auto">如果未來自己設計，可以先使用：</p><blockquote id="3e80c1e9-8d99-8015-ae16-d5b6aaa565af" class="" dir="auto"><strong>淺色中性色 50～60%</strong><p id="3e80c1e9-8d99-8054-a93b-e327154f7d34" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-809d-bfcb-d04da77ed42b" class="" dir="auto"><strong>莫蘭迪主色 25～30%</strong></p><p id="3e80c1e9-8d99-8051-80a9-e8e5f81d71bd" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-80ec-8f4a-d209de940010" class="" dir="auto"><strong>深色 10～15%</strong></p><p id="3e80c1e9-8d99-802d-8d2a-d1a716543a0a" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-8091-ae00-ff3eb9254ee7" class="" dir="auto"><strong>Accent Color 0～5%</strong></p></blockquote><p id="3e80c1e9-8d99-8066-81c0-ff38066859b8" class="" dir="auto">再搭配：</p><blockquote id="3e80c1e9-8d99-80b1-84ea-edb52e62f27f" class="" dir="auto"><strong>大面積霧面＋自然材質＋少量對比材質</strong></blockquote><hr id="3e80c1e9-8d99-800d-9b7b-fae0a412162c" dir="auto"/><h2 id="3e80c1e9-8d99-8015-aa24-ee16b7fdfea9" class="" dir="auto">二十五、最終核心觀念</h2><p id="3e80c1e9-8d99-80a9-8bbf-d3c1b44ad6e3" class="" dir="auto">莫蘭迪色最容易被誤解成：</p><blockquote id="3e80c1e9-8d99-806c-af9c-d1ea8a60cae2" class="" dir="auto">「把所有顏色加灰，就會變高級。」</blockquote><p id="3e80c1e9-8d99-8004-b62d-e45b39cd7852" class="" dir="auto">實際上並不是。</p><p id="3e80c1e9-8d99-8097-9759-eece45416370" class="" dir="auto">真正需要控制的是：</p><p id="3e80c1e9-8d99-80ca-9020-c4b1c154d55c" class="" dir="auto"><strong>Hue 色相</strong></p><p id="3e80c1e9-8d99-8009-916f-ec08c60feab1" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8081-9b69-e7bd6f6195eb" class="" dir="auto">顏色之間是類似、互補還是其他關係？</p><p id="3e80c1e9-8d99-800f-bb8f-e2cc418883ba" class="" dir="auto"><strong>Saturation 彩度</strong></p><p id="3e80c1e9-8d99-80e5-a74e-d08c10f8821e" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-801a-bef6-cb4a5b326f2c" class="" dir="auto">降低多少才能保持柔和，又不至於全部變灰？</p><p id="3e80c1e9-8d99-80d8-8de8-c829341191d5" class="" dir="auto"><strong>Value / Lightness 明度</strong></p><p id="3e80c1e9-8d99-800e-a0ef-df249569f265" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8010-a5f4-f5f324c95b27" class="" dir="auto">有沒有建立淺、中、深層級？</p><p id="3e80c1e9-8d99-8063-9c36-d2ffdcabdfc7" class="" dir="auto"><strong>Contrast 對比</strong></p><p id="3e80c1e9-8d99-8086-8a03-f6f024648998" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-80ad-92fc-ec6a1fbdf721" class="" dir="auto">需要多少視覺刺激？</p><p id="3e80c1e9-8d99-8085-a805-ef6fdd6dd014" class="" dir="auto"><strong>Proportion 面積比例</strong></p><p id="3e80c1e9-8d99-80f6-a84a-dbb2f9c84e45" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-802f-a44b-ca5d16d35ffc" class="" dir="auto">誰是主色？誰是輔助色？誰只是 Accent？</p><p id="3e80c1e9-8d99-8052-807e-c24f0b869042" class="" dir="auto"><strong>Material 材質</strong></p><p id="3e80c1e9-8d99-801f-a307-fc1b43ac21e0" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-80c9-919d-c9844532524e" class="" dir="auto">顏色放在木頭、紙、水泥、布料或金屬上會產生什麼效果？</p><p id="3e80c1e9-8d99-80c2-8daa-cef2764c77ce" class="" dir="auto"><strong>Context 使用情境</strong></p><p id="3e80c1e9-8d99-805d-9b35-e6f9713d0c0f" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8035-a841-f19b2a8c3621" class="" dir="auto">這個設計需要「立即吸引注意」，還是「建立長時間氛圍」？</p><hr id="3e80c1e9-8d99-8061-a7dd-dbe095b7eebb" dir="auto"/><h2 id="3e80c1e9-8d99-8003-847e-c2c52f19e1ac" class="" dir="auto">總結</h2><blockquote id="3e80c1e9-8d99-80d4-8fd9-da918ed22a37" class="" dir="auto"><strong>莫蘭迪色並不是一套具有固定色票的正式色彩系統，而是後世從 Giorgio Morandi 作品中歸納出的色彩美學。它以低彩度、灰調、柔和對比與克制協調的色彩關係為主要特徵。</strong></blockquote><p id="3e80c1e9-8d99-8004-90e1-e7ab8a5f5c11" class="" dir="auto">因此：</p><blockquote id="3e80c1e9-8d99-80a4-9d13-e315f6865a03" class="" dir="auto"><strong>低彩度 ≠ 莫蘭迪色</strong><p id="3e80c1e9-8d99-801e-a39f-cc9b793e32ff" class="" dir="auto"><strong>灰調色 ≠ 莫蘭迪色</strong></p><p id="3e80c1e9-8d99-8075-bde5-f1dbc12ac28c" class="" dir="auto"><strong>粉彩色 ≠ 莫蘭迪色</strong></p></blockquote><p id="3e80c1e9-8d99-80e5-bd53-c4258db93047" class="" dir="auto">真正的莫蘭迪式配色更應該被理解為：</p><blockquote id="3e80c1e9-8d99-80b8-a78b-d02c996e2594" class="" dir="auto"><strong>透過控制彩度、明度、色相、對比、面積與材質，建立安靜、柔和、克制且協調的整體視覺關係。</strong></blockquote><p id="3e80c1e9-8d99-8074-82b5-e11e37190854" class="" dir="auto">所以學習莫蘭迪配色真正需要學的不是：</p><blockquote id="3e80c1e9-8d99-800a-a4bc-cfd8e91a551b" class="" dir="auto">「莫蘭迪藍是哪個 HEX？」</blockquote><p id="3e80c1e9-8d99-80bd-aec8-c3ade2dbdea6" class="" dir="auto">而是：</p><blockquote id="3e80c1e9-8d99-8068-ae06-c107fb0befd7" class="" dir="auto"><strong>「如何讓不同顏色彼此退讓，但又保有足夠的層次與視覺焦點。」</strong></blockquote><h1 id="3e80c1e9-8d99-80a5-9e53-f09c523ddb36" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">配色討論生成圖卡</h1><figure id="3e80c1e9-8d99-8071-8af3-dcbc48c3907d" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8827%E6%97%A5_%E4%B8%8B%E5%8D%8809_32_41.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8827%E6%97%A5_%E4%B8%8B%E5%8D%8809_32_41.png"><img style="width:703.984375px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8827%E6%97%A5_%E4%B8%8B%E5%8D%8809_32_41.png"/></a></figure><h1 id="3e80c1e9-8d99-804f-888e-de7d66e07028" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">配色風格討論連結</h1><p id="3e80c1e9-8d99-80c6-8297-d8460ba5f783" class="" dir="auto"><a href="https://chatgpt.com/share/6ab91b37-010c-83ee-9bfd-4a9b2c14dd1d">https://chatgpt.com/share/6ab91b37-010c-83ee-9bfd-4a9b2c14dd1d</a></p><h1 id="3e80c1e9-8d99-8029-8b6f-f42bd3badd25" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">字體設計討論：圓體與源泉圓體（AI討論整理）</h1><h2 id="3e80c1e9-8d99-8067-aeac-f79f6259ff72" class="" dir="auto">一、什麼是圓體？</h2><p id="3e80c1e9-8d99-80be-8507-de18932ccf40" class="" dir="auto"><strong>圓體（Rounded Gothic／丸ゴシック）是一種字體風格的大分類</strong>，就像黑體、明體／宋體、楷體一樣，並不是某一套特定字型的名稱。</p><p id="3e80c1e9-8d99-8030-a695-d466c7db5cc1" class="" dir="auto">圓體大多以黑體的結構為基礎，將原本較方正、銳利的筆畫端點與轉角處理得更加圓潤。</p><h3 id="3e80c1e9-8d99-807a-9dcd-daa45d28073b" class="" dir="auto">圓體的主要視覺特色</h3><ul id="3e80c1e9-8d99-8078-8506-cf49de78374e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫粗細通常較平均</li></ul><ul id="3e80c1e9-8d99-8092-b274-fb4338a6c071" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫末端較圓</li></ul><ul id="3e80c1e9-8d99-8067-8268-e39144b31c18" class="bulleted-list" dir="auto"><li style="list-style-type:disc">轉角經過圓角處理</li></ul><ul id="3e80c1e9-8d99-80b7-8d88-eb1a75d28418" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留黑體清楚、規則的基本骨架</li></ul><ul id="3e80c1e9-8d99-800e-bf24-eb795ff63865" class="bulleted-list" dir="auto"><li style="list-style-type:disc">比一般黑體更柔和</li></ul><ul id="3e80c1e9-8d99-80bb-8fb9-e1e686ed832f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">容易形成親切、友善的視覺感受</li></ul><p id="3e80c1e9-8d99-8056-aee2-f3e086440db9" class="" dir="auto">因此可以簡單理解成：</p><blockquote id="3e80c1e9-8d99-80a7-a691-ec86153c874d" class="" dir="auto"><strong>圓體 = 黑體清晰、規則的骨架 + 圓潤柔和的筆畫處理</strong></blockquote><hr id="3e80c1e9-8d99-80db-9ea6-ce46c6bf5ec4" dir="auto"/><h2 id="3e80c1e9-8d99-8046-b1aa-e53e48a3459e" class="" dir="auto">二、圓體和黑體有什麼不同？</h2><table id="3e80c1e9-8d99-804a-8ced-e7a40dd9a9f6" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e80c1e9-8d99-8020-be46-cf9aa2d6dae6" dir="ltr"><th id="W~tW" class="simple-table-header-color simple-table-header">特徵</th><th id="V|{B" class="simple-table-header-color simple-table-header">黑體</th><th id=":Otp" class="simple-table-header-color simple-table-header">圓體</th></tr></thead><tbody><tr id="3e80c1e9-8d99-8060-9f47-ea65f31d2548" dir="ltr"><td id="W~tW" class="">筆畫末端</td><td id="V|{B" class="">平直、俐落</td><td id=":Otp" class="">圓潤</td></tr><tr id="3e80c1e9-8d99-80bf-8dc3-f3e4a6787a82" dir="ltr"><td id="W~tW" class="">轉角</td><td id="V|{B" class="">方正、明確</td><td id=":Otp" class="">圓角</td></tr><tr id="3e80c1e9-8d99-8099-a3da-db00caa9a560" dir="ltr"><td id="W~tW" class="">筆畫粗細</td><td id="V|{B" class="">通常較均勻</td><td id=":Otp" class="">通常較均勻</td></tr><tr id="3e80c1e9-8d99-80d5-a3cb-fa018b14ebc2" dir="ltr"><td id="W~tW" class="">結構</td><td id="V|{B" class="">規則</td><td id=":Otp" class="">通常仍然規則</td></tr><tr id="3e80c1e9-8d99-800b-94f6-ee68f43ae09a" dir="ltr"><td id="W~tW" class="">整體印象</td><td id="V|{B" class="">理性、現代、穩定</td><td id=":Otp" class="">柔和、親切、活潑</td></tr><tr id="3e80c1e9-8d99-8023-8096-e84d48016ff7" dir="ltr"><td id="W~tW" class="">常見用途</td><td id="V|{B" class="">UI、資訊、科技、標題</td><td id=":Otp" class="">教育、食品、生活、娛樂、活動</td></tr></tbody></table><p id="3e80c1e9-8d99-8077-b08c-c34b6ecfee95" class="" dir="auto">不過「圓體＝可愛」是過度簡化的理解。</p><p id="3e80c1e9-8d99-8095-85ff-f9fdbf46aa42" class="" dir="auto">圓體可以透過不同的：</p><ul id="3e80c1e9-8d99-809d-b08d-c38fa0bbaff8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字重</li></ul><ul id="3e80c1e9-8d99-8009-ba97-e89534fafc96" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字寬</li></ul><ul id="3e80c1e9-8d99-8068-89cc-ff7e02477bf6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中宮</li></ul><ul id="3e80c1e9-8d99-80f5-b1b2-cef3f3759235" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字面</li></ul><ul id="3e80c1e9-8d99-8059-a6f5-dcb30936868d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓角大小</li></ul><ul id="3e80c1e9-8d99-8095-a394-f5363603a5b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">骨架</li></ul><ul id="3e80c1e9-8d99-8045-bb74-e16fa9a3cdb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫比例</li></ul><p id="3e80c1e9-8d99-808b-b00e-e2cb02ef5a1e" class="" dir="auto">呈現完全不同的性格。</p><p id="3e80c1e9-8d99-80b4-90c1-df7fa9e54503" class="" dir="auto">例如：</p><p id="3e80c1e9-8d99-8040-a93a-c49891dfcfaf" class="" dir="auto"><strong>細字重＋小圓角</strong></p><p id="3e80c1e9-8d99-8063-a76b-e76b72842c12" class="" dir="auto">→ 精緻、柔和、現代</p><p id="3e80c1e9-8d99-80b6-be3f-e6f19d8c3e48" class="" dir="auto"><strong>粗字重＋大圓角</strong></p><p id="3e80c1e9-8d99-809b-a3f4-fadaede7b7e8" class="" dir="auto">→ 活潑、親切、可愛</p><p id="3e80c1e9-8d99-80c0-a850-e352ad47c059" class="" dir="auto"><strong>粗字重＋寬字面</strong></p><p id="3e80c1e9-8d99-80e1-85df-d19f5e9e0e71" class="" dir="auto">→ 厚實、穩定、有份量</p><p id="3e80c1e9-8d99-80f9-8ad4-cdfa55624f2d" class="" dir="auto">因此圓體並不只有兒童或可愛風格。</p><hr id="3e80c1e9-8d99-80ab-9b3f-ceff5696702f" dir="auto"/><h2 id="3e80c1e9-8d99-800d-a88c-efb929f882e5" class="" dir="auto">三、圓體是誰發明的？</h2><p id="3e80c1e9-8d99-809f-a75d-f7229e8ea0a1" class="" dir="auto">圓體並沒有一位可以明確認定的「發明者」。</p><p id="3e80c1e9-8d99-80c5-b708-dcc4b1e02274" class="" dir="auto">它不像某件產品由某位設計師在某一年突然發明，而是隨著近代印刷、招牌、廣告與字體設計逐漸發展形成。</p><p id="3e80c1e9-8d99-801b-907a-ca82b3a64cf3" class="" dir="auto">在東亞字體發展中，日本的：</p><p id="3e80c1e9-8d99-8012-893c-d6a1873f33b0" class="" dir="auto"><strong>丸ゴシック（Maru Gothic）</strong></p><p id="3e80c1e9-8d99-8032-b5c7-dc172af75aeb" class="" dir="auto">對今日中文圓體的發展具有相當重要的影響。</p><p id="3e80c1e9-8d99-80ec-b85f-d64bceee0c9c" class="" dir="auto">早期設計者逐漸嘗試把原本較方正的黑體／哥德體：</p><blockquote id="3e80c1e9-8d99-80d2-8f5f-f1d32b09d9d2" class="" dir="auto">方正、醒目、清楚</blockquote><p id="3e80c1e9-8d99-80b8-94be-d1e912569cbe" class="" dir="auto">轉變成：</p><blockquote id="3e80c1e9-8d99-802c-b3c0-e83c13890634" class="" dir="auto">同樣醒目、清楚，但視覺更加柔和</blockquote><p id="3e80c1e9-8d99-804b-96d5-d4d0a1bc8d45" class="" dir="auto">因此逐漸形成今天所理解的圓體。</p><hr id="3e80c1e9-8d99-8054-9c8c-c387a94be7da" dir="auto"/><h2 id="3e80c1e9-8d99-80b6-a3b2-ebb40f4f3667" class="" dir="auto">四、圓體一開始的用途</h2><p id="3e80c1e9-8d99-8023-9a2a-e8f7957a5808" class="" dir="auto">圓體早期與：</p><ul id="3e80c1e9-8d99-807c-addb-ca9d44ad6314" class="bulleted-list" dir="auto"><li style="list-style-type:disc">招牌</li></ul><ul id="3e80c1e9-8d99-80d3-bd07-eb786860562c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廣告</li></ul><ul id="3e80c1e9-8d99-808b-b8fd-ddb2e8c285e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題</li></ul><ul id="3e80c1e9-8d99-80ff-9cf9-f24821f4ef9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展示文字</li></ul><ul id="3e80c1e9-8d99-8067-a07d-f53e31edf6f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商業印刷</li></ul><p id="3e80c1e9-8d99-8081-a0e7-d1618a0ea7ce" class="" dir="auto">等用途具有密切關係。</p><p id="3e80c1e9-8d99-8054-bc6a-c366cd71d9a9" class="" dir="auto">它的重要特色是：</p><blockquote id="3e80c1e9-8d99-80b0-b6d2-d3ee65ae0881" class="" dir="auto"><strong>保留黑體的醒目與辨識度，同時降低方正筆畫帶來的生硬感。</strong></blockquote><p id="3e80c1e9-8d99-805e-ac13-c590b1da338d" class="" dir="auto">因此，「圓體最初就是為兒童設計」並不是非常準確的說法。</p><p id="3e80c1e9-8d99-809c-8bac-f518a09f4ff2" class="" dir="auto">兒童、教育、可愛等印象，是後來圓體非常重要的應用方向之一，但不是它唯一的起源。</p><hr id="3e80c1e9-8d99-80ae-9009-f9c553d50e1c" dir="auto"/><h2 id="3e80c1e9-8d99-807a-a6dd-c92b6bdcea73" class="" dir="auto">五、圓體不是「黑體直接加圓角」</h2><p id="3e80c1e9-8d99-804f-aab5-f50415f233a7" class="" dir="auto">從外觀看，圓體似乎只是：</p><blockquote id="3e80c1e9-8d99-80e7-a5bc-cb7950af0649" class="" dir="auto">黑體 → Round Corner → 圓體</blockquote><p id="3e80c1e9-8d99-8068-a571-e906190826bb" class="" dir="auto">但真正的字體設計並沒有這麼簡單。</p><p id="3e80c1e9-8d99-806c-b761-fd11586ddeb5" class="" dir="auto">設計師還需要重新處理：</p><h3 id="3e80c1e9-8d99-805d-9834-fd5d8ba2a708" class="" dir="auto">筆畫末端</h3><p id="3e80c1e9-8d99-8053-8aa3-e28ace9eb485" class="" dir="auto">橫、豎、撇、捺應該如何收尾？</p><h3 id="3e80c1e9-8d99-8095-8d04-c6cf27d2b3d3" class="" dir="auto">轉折</h3><p id="3e80c1e9-8d99-805c-8295-f6d973913f05" class="" dir="auto">「口、田、國」等具有大量直角的字，內外圓角應該如何處理？</p><h3 id="3e80c1e9-8d99-80e7-8805-e2de4d845508" class="" dir="auto">內部空間</h3><p id="3e80c1e9-8d99-80ff-b177-e96e3ffad38b" class="" dir="auto">「體、鬱、響」等高筆畫密度的中文字，如果筆畫變粗、變圓，內部空間可能過於擁擠。</p><h3 id="3e80c1e9-8d99-8051-8346-ce684e255b3d" class="" dir="auto">視覺重量</h3><p id="3e80c1e9-8d99-809b-a659-f9bc50befc28" class="" dir="auto">圓形端點可能改變筆畫在視覺上的重量，因此不能完全沿用黑體原本的數值。</p><p id="3e80c1e9-8d99-8006-8eef-dabbfb5b853f" class="" dir="auto">所以：</p><blockquote id="3e80c1e9-8d99-8044-b991-dbf5c16ada3f" class="" dir="auto"><strong>圓體 ≠ 黑體 + 圓角濾鏡</strong></blockquote><p id="3e80c1e9-8d99-80e1-9b6d-fe1cbfea8435" class="" dir="auto">而是需要建立完整的圓體字形系統。</p><hr id="3e80c1e9-8d99-80a2-b542-ed7da82b886a" dir="auto"/><h2 id="3e80c1e9-8d99-804f-83d9-e22c3ee7710f" class="" dir="auto">六、什麼是源泉圓體？</h2><p id="3e80c1e9-8d99-80ea-98e6-db16b3955fb2" class="" dir="auto"><strong>源泉圓體（GenSen Rounded）是一套具體的開源圓體字型。</strong></p><p id="3e80c1e9-8d99-80e9-ac9f-c95c7d4b76c7" class="" dir="auto">這裡要區分：</p><blockquote id="3e80c1e9-8d99-806f-b499-c626b1398b48" class="" dir="auto"><strong>圓體 = 字體風格的大分類</strong></blockquote><blockquote id="3e80c1e9-8d99-80e5-8c5f-e8a520410335" class="" dir="auto"><strong>源泉圓體 = 屬於圓體分類中的一套具體字型</strong></blockquote><p id="3e80c1e9-8d99-806e-a302-fec5c7424130" class="" dir="auto">就像：</p><blockquote id="3e80c1e9-8d99-8011-b2c6-f5649c4b56fd" class="" dir="auto">明體 → 一種字體分類<p id="3e80c1e9-8d99-80f5-b92e-edad362f9334" class="" dir="auto">思源宋體 → 一套具體字型</p></blockquote><p id="3e80c1e9-8d99-80e9-88f6-d3f3aed639b8" class="" dir="auto">兩者的關係相同。</p><hr id="3e80c1e9-8d99-803e-b544-c962e6f0c211" dir="auto"/><h2 id="3e80c1e9-8d99-80ba-b236-d32f15fbecdf" class="" dir="auto">七、源泉圓體的設計起源</h2><p id="3e80c1e9-8d99-80b3-bc84-dacd7393b637" class="" dir="auto">源泉圓體由台灣字型開發者 **But Ko（ButTaiwan）**維護。</p><p id="3e80c1e9-8d99-80bf-bba3-f033603c3b3f" class="" dir="auto">它並不是從零開始重新繪製所有中文字，而是建立在既有的開源 CJK 字型系統之上。</p><p id="3e80c1e9-8d99-80be-9620-d40b61ec0faf" class="" dir="auto">大致可以理解成：</p><p id="3e80c1e9-8d99-80f3-b781-f32ca0ded7ee" class="" dir="auto"><strong>思源黑體等既有開源成果</strong></p><p id="3e80c1e9-8d99-8034-94d8-fbd752c45140" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8033-9570-c1085cc44c69" class="" dir="auto"><strong>源起黑體</strong></p><p id="3e80c1e9-8d99-8041-aa96-cf6cf378271a" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8058-b5bb-f3b94aafe737" class="" dir="auto"><strong>程式化圓角與字形調整</strong></p><p id="3e80c1e9-8d99-8029-9fe5-d2f8bf36bf1b" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-80ac-9bcf-ed837c84b735" class="" dir="auto"><strong>源泉圓體</strong></p><p id="3e80c1e9-8d99-80dc-b7c9-e8b3b1bd321f" class="" dir="auto">因此它利用了既有開源中文字型已經建立的大量：</p><ul id="3e80c1e9-8d99-8087-be26-c266ac3cdf91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漢字</li></ul><ul id="3e80c1e9-8d99-8091-ae07-c50f628897e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">假名</li></ul><ul id="3e80c1e9-8d99-80a9-9d55-f8c46f706aaf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拉丁文字</li></ul><ul id="3e80c1e9-8d99-80c7-8adc-f7cee5e3816f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數字</li></ul><ul id="3e80c1e9-8d99-802d-a4c2-fb0e1da42fd9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標點</li></ul><ul id="3e80c1e9-8d99-80db-b517-d57faa3fb1f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">符號</li></ul><ul id="3e80c1e9-8d99-808f-9946-d133d595e697" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同地區字形</li></ul><p id="3e80c1e9-8d99-80b7-8848-f7eb1722f0bf" class="" dir="auto">再進一步發展成圓體。</p><p id="3e80c1e9-8d99-8075-9559-eeacbd117b7b" class="" dir="auto">這也是開源字體的重要價值之一：</p><blockquote id="3e80c1e9-8d99-8057-8703-e2c74a17a06e" class="" dir="auto"><strong>新的字體設計者不必每一次都從零重新製作數萬個字符，而可以建立在前人的開源成果上繼續發展。</strong></blockquote><hr id="3e80c1e9-8d99-8044-8d75-ff3db8d01ddc" dir="auto"/><h2 id="3e80c1e9-8d99-804a-9a0b-c831a9f1190e" class="" dir="auto">八、源泉圓體的核心特色</h2><p id="3e80c1e9-8d99-805c-a51e-d49e6ebd5cff" class="" dir="auto">源泉圓體最大的特色並不是「非常圓」，而是：</p><blockquote id="3e80c1e9-8d99-807d-8a5e-f035fd31fe73" class="" dir="auto"><strong>保留黑體中性、規整的骨架，再利用圓角降低黑體的生硬感。</strong></blockquote><p id="3e80c1e9-8d99-804f-a520-d3913c2957a2" class="" dir="auto">因此可以概括成：</p><p id="3e80c1e9-8d99-80f1-b62a-d521edd9bab8" class="" dir="auto"><strong>思源黑體系統的理性與規整</strong></p><p id="3e80c1e9-8d99-80db-a408-f2483c7be3ea" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-8016-b26e-c22cc9e03fef" class="" dir="auto"><strong>圓體的柔和與親切</strong></p><p id="3e80c1e9-8d99-802b-87a6-cc10c3f746c7" class="" dir="auto">＝</p><p id="3e80c1e9-8d99-80e3-80b3-d0c561b2b988" class="" dir="auto"><strong>源泉圓體</strong></p><p id="3e80c1e9-8d99-8078-99c6-e2599e69d4de" class="" dir="auto">這使它成為一套相對中性、泛用性高的圓體。</p><hr id="3e80c1e9-8d99-8028-b5e7-f350a42af1de" dir="auto"/><h2 id="3e80c1e9-8d99-80d6-a9c9-efe8ca611912" class="" dir="auto">九、源泉圓體與特色圓體的差別</h2><p id="3e80c1e9-8d99-8076-a6a7-ec562cfdf9c2" class="" dir="auto">不同圓體之間並不只是「圓角大小不同」。</p><p id="3e80c1e9-8d99-8056-a0bd-c0e7bdad9460" class="" dir="auto">有些特色圓體還會：</p><ul id="3e80c1e9-8d99-8009-b5e2-de4ffc10b5d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">改變字體寬度</li></ul><ul id="3e80c1e9-8d99-8063-b2ae-c8760496a536" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放大中宮</li></ul><ul id="3e80c1e9-8d99-8080-ba2f-d2819ae3e724" class="bulleted-list" dir="auto"><li style="list-style-type:disc">改變撇、捺比例</li></ul><ul id="3e80c1e9-8d99-8046-95e6-d269f02c2b14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強化圓形結構</li></ul><ul id="3e80c1e9-8d99-8052-a9e4-c9b016983dc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入手寫感</li></ul><ul id="3e80c1e9-8d99-80fd-9982-de103c479dc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓骨架更加活潑</li></ul><ul id="3e80c1e9-8d99-8025-9bed-ceeeeb2fa592" class="bulleted-list" dir="auto"><li style="list-style-type:disc">刻意製造不規則感</li></ul><p id="3e80c1e9-8d99-802c-b214-e1c13a3b7891" class="" dir="auto">源泉圓體則比較克制。</p><p id="3e80c1e9-8d99-80ff-bed6-cdee1d14c13c" class="" dir="auto">可以把它想成一條光譜：</p><p id="3e80c1e9-8d99-8014-9801-e22965809d0f" class="" dir="auto"><strong>理性／中性</strong></p><p id="3e80c1e9-8d99-8023-9f99-de1816d3c60a" class="" dir="auto">黑體</p><p id="3e80c1e9-8d99-805b-bb4c-ca626b6f2905" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8028-9d3d-c26686f5d2b3" class="" dir="auto">源泉圓體</p><p id="3e80c1e9-8d99-8002-a18c-dfb3691e9203" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8084-ad94-e874232f01c1" class="" dir="auto">一般圓體</p><p id="3e80c1e9-8d99-8089-8946-f54c74e1d1ac" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-807e-a2ad-e2e7bff44a73" class="" dir="auto">特色圓體</p><p id="3e80c1e9-8d99-8097-b7f3-ceb802680425" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8056-8143-e44b01e79408" class="" dir="auto">手寫／卡通／泡泡字</p><p id="3e80c1e9-8d99-80c7-8f8b-ca835dfccd3e" class="" dir="auto"><strong>活潑／強烈</strong></p><p id="3e80c1e9-8d99-80ac-a81f-f3427e017626" class="" dir="auto">源泉圓體的位置相對靠近黑體。</p><hr id="3e80c1e9-8d99-8058-a24c-e9cb521d2e7c" dir="auto"/><h2 id="3e80c1e9-8d99-803b-aeb0-f88aa52954fc" class="" dir="auto">十、源泉圓體與 jf open 粉圓的差異</h2><p id="3e80c1e9-8d99-804d-961b-fabe054e972a" class="" dir="auto">兩者都是台灣創作者容易接觸到的免費圓體，但視覺方向不同。</p><table id="3e80c1e9-8d99-804d-bfec-d931033df5b3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e80c1e9-8d99-8040-a689-e6c56ab214f7" dir="ltr"><th id="BQNN" class="simple-table-header-color simple-table-header">特徵</th><th id="Wr{I" class="simple-table-header-color simple-table-header">源泉圓體</th><th id="x{tB" class="simple-table-header-color simple-table-header">jf open 粉圓等特色圓體</th></tr></thead><tbody><tr id="3e80c1e9-8d99-805f-a804-d54ee9b10bb7" dir="ltr"><td id="BQNN" class="">基本骨架</td><td id="Wr{I" class="">黑體感較強</td><td id="x{tB" class="">個性更加明顯</td></tr><tr id="3e80c1e9-8d99-80bf-a169-cbd022e5b677" dir="ltr"><td id="BQNN" class="">結構</td><td id="Wr{I" class="">規整</td><td id="x{tB" class="">可以更加活潑</td></tr><tr id="3e80c1e9-8d99-809b-b8d9-cfea48ab1778" dir="ltr"><td id="BQNN" class="">圓角</td><td id="Wr{I" class="">明顯但相對克制</td><td id="x{tB" class="">圓潤感可能更突出</td></tr><tr id="3e80c1e9-8d99-80d8-9d91-ebf1833eea05" dir="ltr"><td id="BQNN" class="">整體印象</td><td id="Wr{I" class="">中性、現代、親切</td><td id="x{tB" class="">活潑、生活、可愛</td></tr><tr id="3e80c1e9-8d99-805a-82a6-cd00caa63e9e" dir="ltr"><td id="BQNN" class="">資訊呈現</td><td id="Wr{I" class="">容易使用</td><td id="x{tB" class="">視字體特色而定</td></tr><tr id="3e80c1e9-8d99-80ea-9aac-cb779852d0a2" dir="ltr"><td id="BQNN" class="">Logo特色</td><td id="Wr{I" class="">相對較弱</td><td id="x{tB" class="">通常較容易建立個性</td></tr><tr id="3e80c1e9-8d99-80e5-8f7e-f0c0da7e1f58" dir="ltr"><td id="BQNN" class="">主要優勢</td><td id="Wr{I" class="">泛用性、開源、語言支援</td><td id="x{tB" class="">視覺特色</td></tr></tbody></table><p id="3e80c1e9-8d99-806d-af38-fd660ff3a1d2" class="" dir="auto">這並不是哪一款比較好，而是設計目的不同。</p><hr id="3e80c1e9-8d99-8002-a0f7-d243d7f5153a" dir="auto"/><h2 id="3e80c1e9-8d99-8006-9fed-e27121cac5d3" class="" dir="auto">十一、源泉圓體的台灣在地化</h2><p id="3e80c1e9-8d99-80eb-93a9-d46515d8ba78" class="" dir="auto">源泉圓體另一個重要特色，是它不只考慮「中文字看起來漂不漂亮」，還考慮台灣實際的文字使用需求。</p><p id="3e80c1e9-8d99-8000-b89f-c5dc752eb241" class="" dir="auto">例如支援：</p><ul id="3e80c1e9-8d99-8013-9f05-cbcd3797612c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">台灣繁體中文字形</li></ul><ul id="3e80c1e9-8d99-8082-a4db-f807a3d46bfb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">台語漢字</li></ul><ul id="3e80c1e9-8d99-8026-8444-e69d02d611f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">客語漢字</li></ul><ul id="3e80c1e9-8d99-8047-9a56-d3acac13bef9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">台羅</li></ul><ul id="3e80c1e9-8d99-803d-967c-d84761bfb165" class="bulleted-list" dir="auto"><li style="list-style-type:disc">客語拼音</li></ul><ul id="3e80c1e9-8d99-8079-9690-f87aabd62409" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白話字（POJ）</li></ul><ul id="3e80c1e9-8d99-8095-b896-ccf4e2b3cb6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">原住民族語拼音</li></ul><ul id="3e80c1e9-8d99-801f-ad78-d6024279fba5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">注音等</li></ul><p id="3e80c1e9-8d99-809a-ba9d-c9d528130624" class="" dir="auto">這點很重要，因為：</p><blockquote id="3e80c1e9-8d99-804c-8ae3-c64f3e38ee92" class="" dir="auto"><strong>支援繁體中文 ≠ 完整支援台灣所有語言使用需求。</strong></blockquote><p id="3e80c1e9-8d99-8061-bc4d-fffea4d10237" class="" dir="auto">一般日常中文可能感受不到差異，但在：</p><ul id="3e80c1e9-8d99-80ad-9323-ee5c17383e0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">教育</li></ul><ul id="3e80c1e9-8d99-8073-a160-e489c7ecbda9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">出版</li></ul><ul id="3e80c1e9-8d99-8054-8122-d3d291ec050a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">本土語言</li></ul><ul id="3e80c1e9-8d99-80e3-8990-c8c009d3c504" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文化保存</li></ul><ul id="3e80c1e9-8d99-800e-95e0-efc26e2255af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">語言研究</li></ul><p id="3e80c1e9-8d99-804e-94a3-e42e763cefa5" class="" dir="auto">等情境中，完整的語言支援就非常重要。</p><hr id="3e80c1e9-8d99-8096-a121-e7ec9aff89ee" dir="auto"/><h2 id="3e80c1e9-8d99-802e-9d13-fa78ca327d6b" class="" dir="auto">十二、「月」與「丹」版本</h2><p id="3e80c1e9-8d99-804a-af48-c01748da7c47" class="" dir="auto">源泉圓體還針對繁體中文字形提供不同取向。</p><h3 id="3e80c1e9-8d99-800c-87ef-e7455188dbca" class="" dir="auto">源泉圓體月（TW）</h3><p id="3e80c1e9-8d99-8004-88db-da6954715a41" class="" dir="auto">偏向現代台灣常見的通俗字形。</p><p id="3e80c1e9-8d99-805c-83a7-e94bc6b241d8" class="" dir="auto">較適合：</p><ul id="3e80c1e9-8d99-80eb-8323-c3e7c188c302" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代文書</li></ul><ul id="3e80c1e9-8d99-80a0-a41a-c6ccae7f4fae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡報</li></ul><ul id="3e80c1e9-8d99-806c-93dc-c1df180d09e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一般資訊</li></ul><ul id="3e80c1e9-8d99-80f1-8c99-fac0c1ed62c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數位內容</li></ul><h3 id="3e80c1e9-8d99-800d-95fb-f85176199eaa" class="" dir="auto">源泉圓體丹（TC）</h3><p id="3e80c1e9-8d99-8085-bee1-f08c8d63fd83" class="" dir="auto">保留較多傳統鉛字印刷字形特色。</p><p id="3e80c1e9-8d99-8056-87bb-caa6ffe5446b" class="" dir="auto">較適合：</p><ul id="3e80c1e9-8d99-80df-9542-c3a248c446e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">書籍</li></ul><ul id="3e80c1e9-8d99-80a9-82d4-f0d21e13baa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳統文化內容</li></ul><ul id="3e80c1e9-8d99-80ea-b105-dc668310fee4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">希望保留傳統印刷氣質的設計</li></ul><p id="3e80c1e9-8d99-807c-aafe-fc96d6ff88d7" class="" dir="auto">因此源泉圓體考慮的不只是：</p><blockquote id="3e80c1e9-8d99-8036-8c2f-ea81a987f940" class="" dir="auto">「這個角要多圓？」</blockquote><p id="3e80c1e9-8d99-80d2-a823-fc4b804c4f09" class="" dir="auto">還包括：</p><blockquote id="3e80c1e9-8d99-8062-83b1-f047cecead8f" class="" dir="auto">「台灣讀者習慣看到什麼樣的中文字形？」</blockquote><hr id="3e80c1e9-8d99-80ec-8618-d81630ac67b9" dir="auto"/><h2 id="3e80c1e9-8d99-806b-b078-f3be97603fe4" class="" dir="auto">十三、源泉圓體常見的使用場景</h2><p id="3e80c1e9-8d99-8089-bec8-e7a54e3d4636" class="" dir="auto">源泉圓體並不是主要依靠某一個世界知名品牌而聞名，而是一套非常實用的免費開源圓體。</p><p id="3e80c1e9-8d99-8022-b83f-eef7e72502f4" class="" dir="auto">日常創作中適合出現在：</p><ul id="3e80c1e9-8d99-8073-8c23-e720f3e97f3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">YouTube／影片字幕</li></ul><ul id="3e80c1e9-8d99-80a6-9e5e-f82125465d83" class="bulleted-list" dir="auto"><li style="list-style-type:disc">影片動態字卡</li></ul><ul id="3e80c1e9-8d99-806a-93a1-ef5c3aadcefd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PPT／簡報</li></ul><ul id="3e80c1e9-8d99-80fb-aaee-df7c3f792344" class="bulleted-list" dir="auto"><li style="list-style-type:disc">學生報告</li></ul><ul id="3e80c1e9-8d99-80b5-a7aa-d5846882e586" class="bulleted-list" dir="auto"><li style="list-style-type:disc">校園活動海報</li></ul><ul id="3e80c1e9-8d99-803c-87f4-f10300336a69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群圖卡</li></ul><ul id="3e80c1e9-8d99-802a-8f77-f0d675792c1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">教育教材</li></ul><ul id="3e80c1e9-8d99-80a2-8caa-cd6b691b7969" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動文宣</li></ul><ul id="3e80c1e9-8d99-80f0-b11d-d78c771dccba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網站</li></ul><ul id="3e80c1e9-8d99-803c-944b-ef4b1d9981f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">App</li></ul><ul id="3e80c1e9-8d99-802e-a3be-c78924937abc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人創作</li></ul><ul id="3e80c1e9-8d99-802c-8628-ec6a951d0203" class="bulleted-list" dir="auto"><li style="list-style-type:disc">同人創作</li></ul><ul id="3e80c1e9-8d99-807c-9358-c8761f5fe427" class="bulleted-list" dir="auto"><li style="list-style-type:disc">食品／生活類視覺設計</li></ul><hr id="3e80c1e9-8d99-806d-bc7e-dc565736ae92" dir="auto"/><h2 id="3e80c1e9-8d99-804c-a8cc-fa8729f0fd3b" class="" dir="auto">十四、為什麼適合影片字幕？</h2><p id="3e80c1e9-8d99-80d9-9e45-cda0379f4730" class="" dir="auto">一般黑體：</p><blockquote id="3e80c1e9-8d99-80a4-9d91-f8b371d42dc3" class="" dir="auto">清楚，但是可能比較正式、硬朗</blockquote><p id="3e80c1e9-8d99-80e2-a22f-c7efcd29f73e" class="" dir="auto">手寫體：</p><blockquote id="3e80c1e9-8d99-8022-b129-fb7735f5af2b" class="" dir="auto">有個性，但是大量閱讀可能比較吃力</blockquote><p id="3e80c1e9-8d99-807f-b790-d16400242311" class="" dir="auto">源泉圓體：</p><blockquote id="3e80c1e9-8d99-8035-a1ef-f6667317d079" class="" dir="auto">清楚 + 規整 + 柔和</blockquote><p id="3e80c1e9-8d99-8077-b635-d57ec7e8345b" class="" dir="auto">因此位於兩者之間。</p><p id="3e80c1e9-8d99-80ff-913d-d7b5e59bbc10" class="" dir="auto">對於：</p><ul id="3e80c1e9-8d99-803f-aad4-ff5eb564e71c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Vlog</li></ul><ul id="3e80c1e9-8d99-8092-95e6-c85ce1c22e33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">美食影片</li></ul><ul id="3e80c1e9-8d99-80fb-9b6a-f4bc280a5594" class="bulleted-list" dir="auto"><li style="list-style-type:disc">旅遊影片</li></ul><ul id="3e80c1e9-8d99-80ce-98ad-f8e64aad7209" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遊戲內容</li></ul><ul id="3e80c1e9-8d99-8074-aaf2-f54a11af2fc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">教學影片</li></ul><ul id="3e80c1e9-8d99-805f-9be0-e276e44751f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群短影音</li></ul><p id="3e80c1e9-8d99-8091-824a-d0d6c1c656a9" class="" dir="auto">而言，圓體可以在保持辨識度的情況下，降低一般黑體的正式感。</p><hr id="3e80c1e9-8d99-802c-b2c4-cf121518d839" dir="auto"/><h2 id="3e80c1e9-8d99-805b-bf6f-eef3eb46acb9" class="" dir="auto">十五、為什麼適合學生簡報與活動？</h2><p id="3e80c1e9-8d99-8005-815c-e3c40051675e" class="" dir="auto">例如：</p><blockquote id="3e80c1e9-8d99-8010-a964-f975d0026893" class="" dir="auto">2026 校園文化祭<p id="3e80c1e9-8d99-80a8-a95f-e62f4da02849" class="" dir="auto">活動日期｜10 月 15 日</p></blockquote><p id="3e80c1e9-8d99-8033-b2c0-c77a9a0ebfe6" class="" dir="auto">如果使用黑體，容易形成：</p><blockquote id="3e80c1e9-8d99-807a-8f09-f757cc5e98bc" class="" dir="auto">公告／資訊／正式</blockquote><p id="3e80c1e9-8d99-802b-a02b-f19ecdcc2fbe" class="" dir="auto">使用圓體則比較容易形成：</p><blockquote id="3e80c1e9-8d99-8067-9247-de2b352196f7" class="" dir="auto">活動／學生／親切／輕鬆</blockquote><p id="3e80c1e9-8d99-80a2-8a82-fbf9dee7d536" class="" dir="auto">因此：</p><ul id="3e80c1e9-8d99-8067-9ebb-e590ef7c7d30" class="bulleted-list" dir="auto"><li style="list-style-type:disc">園遊會</li></ul><ul id="3e80c1e9-8d99-804b-b914-c757dede3f13" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社團活動</li></ul><ul id="3e80c1e9-8d99-801c-bcbb-fc7d83922730" class="bulleted-list" dir="auto"><li style="list-style-type:disc">迎新</li></ul><ul id="3e80c1e9-8d99-801e-8388-cca3b1b444d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">學生簡報</li></ul><ul id="3e80c1e9-8d99-8011-a096-c081bde548cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">講座</li></ul><ul id="3e80c1e9-8d99-8033-9bdd-e576d86da2e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">校園活動</li></ul><p id="3e80c1e9-8d99-80bd-bc0c-da51b4ae87bb" class="" dir="auto">都是圓體很自然的應用情境。</p><hr id="3e80c1e9-8d99-800f-87c0-dab29b7e27b9" dir="auto"/><h2 id="3e80c1e9-8d99-8007-9f71-ce983a31897a" class="" dir="auto">十六、為什麼適合教育內容？</h2><p id="3e80c1e9-8d99-80ec-8644-f0fb40c41ffa" class="" dir="auto">圓體具有：</p><p id="3e80c1e9-8d99-809d-a25e-d339fdc132e7" class="" dir="auto"><strong>規整骨架</strong></p><p id="3e80c1e9-8d99-800f-b704-f82d7c53426a" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-80b8-939c-c3ec4997f167" class="" dir="auto"><strong>較大的可辨識結構</strong></p><p id="3e80c1e9-8d99-80d0-aa0e-cdbec0383525" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-80fa-8c2f-fb9031e59096" class="" dir="auto"><strong>柔和圓角</strong></p><p id="3e80c1e9-8d99-80f9-95cb-e97322c7d677" class="" dir="auto">因此容易營造友善的閱讀氣氛。</p><p id="3e80c1e9-8d99-80c2-a30b-e795a996c0af" class="" dir="auto">不過需要注意：</p><blockquote id="3e80c1e9-8d99-8067-a160-d81596274ff1" class="" dir="auto"><strong>適合兒童內容 ≠ 專門為兒童閱讀設計。</strong></blockquote><p id="3e80c1e9-8d99-80f0-823b-ccb79736ad47" class="" dir="auto">真正針對兒童閱讀或識字教育設計的字體，還可能特別考慮：</p><ul id="3e80c1e9-8d99-8055-88e9-c1fc8ab09e4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">教育標準字形</li></ul><ul id="3e80c1e9-8d99-803d-aa7c-d0194461c8c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆順</li></ul><ul id="3e80c1e9-8d99-80dc-bfb3-cee07d37901c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字形辨識</li></ul><ul id="3e80c1e9-8d99-80a2-b369-e42daff9b1be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">易混淆字符</li></ul><ul id="3e80c1e9-8d99-808b-bec8-e1448dc5651f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">閱讀研究</li></ul><p id="3e80c1e9-8d99-8023-8b58-d73e69300738" class="" dir="auto">因此不能單純因為字體「圓圓的」，就認為它一定是兒童專用字體。</p><hr id="3e80c1e9-8d99-80d6-b522-d972baa1e1ea" dir="auto"/><h2 id="3e80c1e9-8d99-80a0-a9fd-f75adeac4443" class="" dir="auto">十七、源泉圓體為什麼容易被一般創作者使用？</h2><p id="3e80c1e9-8d99-807b-ba31-ff1b5de99928" class="" dir="auto">除了視覺設計之外，還有一個非常實際的原因：</p><h3 id="3e80c1e9-8d99-80af-8356-ff5720d9814b" class="" dir="auto">免費開源</h3><p id="3e80c1e9-8d99-80c0-b058-e909844801d0" class="" dir="auto">源泉圓體採用開放字型授權。</p><p id="3e80c1e9-8d99-8089-895f-f5c2bbe278b4" class="" dir="auto">對：</p><ul id="3e80c1e9-8d99-8084-a8a5-fcc6d3362840" class="bulleted-list" dir="auto"><li style="list-style-type:disc">學生</li></ul><ul id="3e80c1e9-8d99-8036-9b04-f9316c7cc835" class="bulleted-list" dir="auto"><li style="list-style-type:disc">YouTuber</li></ul><ul id="3e80c1e9-8d99-8019-bbf0-dd01e1a27e82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人創作者</li></ul><ul id="3e80c1e9-8d99-80c6-9ae5-fe385889af99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">小型工作室</li></ul><ul id="3e80c1e9-8d99-8000-978c-cf5ebb3e5971" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群經營者</li></ul><ul id="3e80c1e9-8d99-80a3-bf76-de2cc47ec76b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">非營利活動</li></ul><p id="3e80c1e9-8d99-8002-8ae4-faedda662f38" class="" dir="auto">而言，可以降低購買商業中文字體授權的成本。</p><p id="3e80c1e9-8d99-8045-b925-ee300926f875" class="" dir="auto">因此它的優勢不只是：</p><blockquote id="3e80c1e9-8d99-80a7-82e6-ec9f1e2e46b7" class="" dir="auto">「這套字很好看。」</blockquote><p id="3e80c1e9-8d99-8083-b7b7-c58924c32762" class="" dir="auto">還包括：</p><blockquote id="3e80c1e9-8d99-80a9-b723-cdd87317a9b3" class="" dir="auto"><strong>取得容易 + 授權相對簡單 + 繁中支援完整 + 多種字重 + 實用性高</strong></blockquote><hr id="3e80c1e9-8d99-804e-b2f6-e0b80a26ed62" dir="auto"/><h2 id="3e80c1e9-8d99-806e-97e5-d4cd7d8fa24d" class="" dir="auto">十八、免費不代表製作成本是零</h2><p id="3e80c1e9-8d99-80db-95f2-deb2142284e3" class="" dir="auto">源泉圓體也可以作為「開源字體」很好的案例。</p><p id="3e80c1e9-8d99-8050-a2d0-c88d919bc58b" class="" dir="auto">它的發展模式大致可以理解成：</p><p id="3e80c1e9-8d99-80c8-9bd5-e25a8b4e2619" class="" dir="auto"><strong>企業／專業團隊投入資源建立大型開源 CJK 字型</strong></p><p id="3e80c1e9-8d99-8003-8dc6-d27825b4fcd0" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8056-a0bd-fcc5fa2c15fb" class="" dir="auto"><strong>公開字型與授權</strong></p><p id="3e80c1e9-8d99-8059-bfea-f5e1f9135ac7" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-800c-85c2-e770125971f4" class="" dir="auto"><strong>其他開發者可以建立在既有成果上</strong></p><p id="3e80c1e9-8d99-8010-bde8-ec3c97a6b920" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-80e3-a742-fb5871d7f38e" class="" dir="auto"><strong>進行圓體化、在地化與工程修改</strong></p><p id="3e80c1e9-8d99-809a-b889-ebf827553b0a" class="" dir="auto">↓</p><p id="3e80c1e9-8d99-8045-8dbd-d207d0708e3c" class="" dir="auto"><strong>形成新的開源字型</strong></p><p id="3e80c1e9-8d99-80ed-913e-f7e735fbc0e2" class="" dir="auto">因此：</p><blockquote id="3e80c1e9-8d99-80b7-a99b-c5b858599746" class="" dir="auto"><strong>免費字體 ≠ 沒有製作成本</strong></blockquote><p id="3e80c1e9-8d99-808d-a08f-d6f8064af67b" class="" dir="auto">而是：</p><blockquote id="3e80c1e9-8d99-801e-b67f-cf06585e9ff2" class="" dir="auto"><strong>使用者不一定是直接支付製作成本的人。</strong></blockquote><p id="3e80c1e9-8d99-80fd-b782-d23968975c32" class="" dir="auto">開源字體可以透過前人的開放成果，大幅降低後續創作者重新製作數萬個中文字所需要的成本。</p><hr id="3e80c1e9-8d99-80fc-b3c6-c5588e90757c" dir="auto"/><h2 id="3e80c1e9-8d99-80f2-a6f5-fe3598e57030" class="" dir="auto">十九、如何辨認源泉圓體？</h2><p id="3e80c1e9-8d99-80f6-82e3-e64dd0719e3a" class="" dir="auto">看到一個圓體時，不能只因為：</p><blockquote id="3e80c1e9-8d99-80b1-8f46-eac4f42dd000" class="" dir="auto">「它的角是圓的。」</blockquote><p id="3e80c1e9-8d99-80ef-8650-d64775d31e81" class="" dir="auto">就判斷：</p><blockquote id="3e80c1e9-8d99-8005-94ae-f2d1ebf4e9cd" class="" dir="auto">「這一定是源泉圓體。」</blockquote><p id="3e80c1e9-8d99-80c8-9223-e00b76c05541" class="" dir="auto">因為繁體中文存在非常多不同圓體。</p><p id="3e80c1e9-8d99-8039-be98-f93b27fc884d" class="" dir="auto">可以依照以下順序觀察：</p><h3 id="3e80c1e9-8d99-80be-b01e-f009887466c7" class="" dir="auto">① 骨架</h3><p id="3e80c1e9-8d99-80a1-94a0-c3145735019c" class="" dir="auto">是否保留非常明顯的現代黑體結構？</p><h3 id="3e80c1e9-8d99-80b6-849c-ff1d9bdf5797" class="" dir="auto">② 筆畫端點</h3><p id="3e80c1e9-8d99-801a-9b32-dc868c708d13" class="" dir="auto">橫、豎等原本平直的末端是否變得圓潤？</p><h3 id="3e80c1e9-8d99-80d6-a017-d96d7f57d38a" class="" dir="auto">③ 內外轉角</h3><p id="3e80c1e9-8d99-8011-bb1a-f7e23d721ee3" class="" dir="auto">觀察：</p><blockquote id="3e80c1e9-8d99-80be-b5c8-ce4a22260eae" class="" dir="auto">口、田、國、回</blockquote><p id="3e80c1e9-8d99-80bd-aa21-d24651e8cdf4" class="" dir="auto">等具有大量轉角的字。</p><h3 id="3e80c1e9-8d99-805a-b04e-da4e269b7770" class="" dir="auto">④ 字面</h3><p id="3e80c1e9-8d99-8008-9dc8-caeae9272d5e" class="" dir="auto">整體偏寬、偏窄，還是相對中性？</p><h3 id="3e80c1e9-8d99-80f9-b02a-e75d56e0009d" class="" dir="auto">⑤ 筆畫密度</h3><p id="3e80c1e9-8d99-808b-b398-ea5b329484f4" class="" dir="auto">觀察：</p><blockquote id="3e80c1e9-8d99-809f-888e-d5ddab75abd3" class="" dir="auto">體、響、鬱</blockquote><p id="3e80c1e9-8d99-802c-9b32-fe0bf436400b" class="" dir="auto">等複雜字如何處理內部空間。</p><h3 id="3e80c1e9-8d99-80cc-94b5-d454aea19646" class="" dir="auto">⑥ 特定繁中字形</h3><p id="3e80c1e9-8d99-802b-a4e2-f9b8478f2b42" class="" dir="auto">可以觀察「者」等字的造型，進一步判斷使用的地區字形版本。</p><hr id="3e80c1e9-8d99-80f5-a4c4-f6567b62055e" dir="auto"/><h2 id="3e80c1e9-8d99-80c3-8285-ccfb93b5a9b4" class="" dir="auto">二十、源泉圓體真正的特色</h2><p id="3e80c1e9-8d99-8091-866a-e927e43c2f13" class="" dir="auto">源泉圓體最大的特色並不是：</p><blockquote id="3e80c1e9-8d99-8004-be8e-c674c8ba7cf2" class="" dir="auto"><strong>「比別的圓體更圓。」</strong></blockquote><p id="3e80c1e9-8d99-80a6-93a9-fda439729f91" class="" dir="auto">而是：</p><blockquote id="3e80c1e9-8d99-801f-a7fb-ea66bad80550" class="" dir="auto"><strong>「它沒有試圖讓『圓』成為主角，而是利用圓潤的筆畫處理，讓原本中性的黑體變得更加柔和。」</strong></blockquote><p id="3e80c1e9-8d99-80e7-aa41-f9966db22895" class="" dir="auto">因此它的設計性格可以整理成：</p><p id="3e80c1e9-8d99-804b-b76c-ca125ab9658b" class="" dir="auto"><strong>中性</strong></p><p id="3e80c1e9-8d99-809a-86c4-ef37c9085e71" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-8065-a18c-ebd72525e74a" class="" dir="auto"><strong>現代</strong></p><p id="3e80c1e9-8d99-80db-9f6c-e45242a9c397" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-8053-a7a5-c33a15f697a7" class="" dir="auto"><strong>規整</strong></p><p id="3e80c1e9-8d99-80ff-9278-cec981a93a83" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-807b-b966-f3d41f043230" class="" dir="auto"><strong>清楚</strong></p><p id="3e80c1e9-8d99-80be-9c52-da3d4fa2ad00" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-803f-b872-f13c3259bbee" class="" dir="auto"><strong>柔和</strong></p><p id="3e80c1e9-8d99-8011-b161-ff8eb8800a8f" class="" dir="auto">＋</p><p id="3e80c1e9-8d99-8046-914f-e018a2881f5c" class="" dir="auto"><strong>親切</strong></p><p id="3e80c1e9-8d99-80e9-8773-eed4d42011e7" class="" dir="auto">這也是它適合：</p><blockquote id="3e80c1e9-8d99-8095-bf28-c3a9d8afc679" class="" dir="auto">字幕、簡報、教育、網站、社群圖卡與一般資訊設計</blockquote><p id="3e80c1e9-8d99-806f-9a57-d9f306d105be" class="" dir="auto">的重要原因。</p><hr id="3e80c1e9-8d99-80ea-ac36-ef271f7c6cbd" dir="auto"/><h2 id="3e80c1e9-8d99-8045-94bb-e509b1d7183d" class="" dir="auto">二十一、總結</h2><p id="3e80c1e9-8d99-80b4-9826-f43b2bbe40b6" class="" dir="auto">「圓體」是一種字體風格的大分類，而「源泉圓體」則是其中一套具體的繁體中文開源字型。</p><p id="3e80c1e9-8d99-8001-af17-dc3c2c2d698b" class="" dir="auto">圓體主要是在黑體清楚、規則的結構上，透過圓潤的筆畫端點與轉角降低視覺上的銳利感，因此容易形成柔和、親切的視覺語氣。</p><p id="3e80c1e9-8d99-805b-95d7-f8150192232d" class="" dir="auto">源泉圓體則選擇了一條相對中性的設計路線：</p><blockquote id="3e80c1e9-8d99-8081-b45a-cf2bc71f1a8c" class="" dir="auto"><strong>保留黑體骨架，而不是大幅改造字形。</strong></blockquote><p id="3e80c1e9-8d99-8021-99b0-cd91396d6c3f" class="" dir="auto">因此它不像某些特色圓體那樣強調可愛、手寫或卡通感，而是在：</p><blockquote id="3e80c1e9-8d99-80cf-b865-f78f5b0a6765" class="" dir="auto"><strong>黑體的理性 × 圓體的親和</strong></blockquote><p id="3e80c1e9-8d99-80a6-8a5d-fd81c34bbeeb" class="" dir="auto">之間取得平衡。</p><p id="3e80c1e9-8d99-8010-a531-fd9e56595cba" class="" dir="auto">除此之外，它的價值還來自：</p><ul id="3e80c1e9-8d99-8017-8e16-f83b3a667695" class="bulleted-list" dir="auto"><li style="list-style-type:disc">免費開源</li></ul><ul id="3e80c1e9-8d99-80b8-b05e-f91574f4997f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">完整繁體中文支援</li></ul><ul id="3e80c1e9-8d99-80c1-9d89-e054e3bb2b82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">台灣字形在地化</li></ul><ul id="3e80c1e9-8d99-806d-bbd9-ec6a45648d05" class="bulleted-list" dir="auto"><li style="list-style-type:disc">台語、客語等本土語言支援</li></ul><ul id="3e80c1e9-8d99-80e8-8b6a-f64f453d730a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多種字重</li></ul><ul id="3e80c1e9-8d99-8045-8473-fc5f992006b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廣泛的實際應用能力</li></ul><p id="3e80c1e9-8d99-8054-96e5-c64bb94b5b37" class="" dir="auto">因此，源泉圓體可以視為一個很典型的案例：</p><blockquote id="3e80c1e9-8d99-80fd-a324-f5b3cc6d440a" class="" dir="auto"><strong>圓體不一定是為了「可愛」，也可以是一種降低黑體生硬感、同時維持資訊清晰度的字體設計方法。</strong></blockquote><h1 id="3e80c1e9-8d99-8017-a8b3-f7589dd4a191" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">字體討論生成圖卡</h1><figure id="3e80c1e9-8d99-80e2-a450-ecb085200def" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8827%E6%97%A5_%E4%B8%8B%E5%8D%8811_22_14.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8827%E6%97%A5_%E4%B8%8B%E5%8D%8811_22_14.png"><img style="width:704px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8827%E6%97%A5_%E4%B8%8B%E5%8D%8811_22_14.png"/></a></figure><h1 id="3e80c1e9-8d99-8040-a8a7-e7c88787563a" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">字體設計討論連結</h1><p id="3e80c1e9-8d99-80b8-8199-ffcf61380b9b" class="" dir="auto"><a href="https://chatgpt.com/share/6ab93500-99f4-83e8-ab42-4e519356fc5f">https://chatgpt.com/share/6ab93500-99f4-83e8-ab42-4e519356fc5f</a></p><h1 id="3e90c1e9-8d99-8052-b624-e7e4b1480962" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">練習設計作品與連結</h1><p id="3e90c1e9-8d99-8017-9939-dcdc34ad5947" class="" dir="auto"><a href="https://chatgpt.com/share/6aba6149-29d4-83e8-a619-8ab5b3597245">https://chatgpt.com/share/6aba6149-29d4-83e8-a619-8ab5b3597245</a></p><figure id="3e90c1e9-8d99-8068-89bd-f5b0e2621989" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8808_45_47.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8808_45_47.png"><img style="width:703.96875px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8808_45_47.png"/></a></figure><div id="3e90c1e9-8d99-80ee-8ce4-c7af379594ba" class="column-list" data-notion-column-list="" dir="auto"><div id="3e90c1e9-8d99-8001-bd39-e613e23deb77" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3e90c1e9-8d99-80b0-be87-f50c442675a8" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8808_45_37.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8808_45_37.png"><img style="width:336px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8808_45_37.png"/></a></figure></div><div id="3e90c1e9-8d99-80a2-8816-f8a6b1112d08" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3e90c1e9-8d99-8087-b4e6-d4b182d96a42" class="image" data-notion-image="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8808_52_01.png" dir="ltr"><a href="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8808_52_01.png"><img style="width:336px" src="ChatGPT_%E5%9C%96%E5%83%8F_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8808_52_01.png"/></a></figure></div></div><h1 id="3e80c1e9-8d99-80da-95f0-ebeb13723800" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">心得</h1><p id="3e80c1e9-8d99-8093-ac53-e392ec85d659" class="" dir="auto">　　在這次的討論前，我並沒有深刻了解過莫蘭迪配色究竟是什麼概念，我才知道實際上是以畫家名字做命名並以其畫作使用的配色稱之為「莫蘭迪色」。我原先也以為它有固定的一套色票或一種搭配，但其實莫蘭迪更像是一種為「柔和、協調、低調」等現代人所需的氛圍所生的配色，並不是在原色中加入白色、灰色就形成的顏色，更講究所有顏色搭在一起的協調舒適感。延禧攻略為這種配色引來風潮與話題也令我意料之外，雖然其實際上並非直接參考使用莫蘭迪色，主要是使用中國傳統色與目標降低觀眾的觀看疲勞，卻能從傳統中式的古裝劇中連結兩者，讓我覺得有趣也大開眼界，也許也可以嘗試在原先沒開發過的領域使用，碰撞出新的感受。</p><p id="3e80c1e9-8d99-80dc-8a49-f2f626136d97" class="" dir="auto">　　字體方面，我對於設計字體完全一竅不通，也無法想像怎麼會有人能創造出十幾萬字的繁體中文字體。與AI討論後才了解，原來有專門的字體設計工具可以使用，在原先的開源字體上做變化就能形成一套新的字體，例如我這次研究的源泉圓體，就是從思源黑體做程式圓角化與微調創造的。但即使有方便的科技使用，字體設計仍然需要大量勞力與討論才能完成，包含視覺協調性、視覺感受、排版考量等，一套字體也許需要數年的團隊創作才能完整，而我也藉由討論了解了字體設計的產業過程，甚至可能包含到產品推廣考量，以致必須設計出一套大家都能使用的字體，這些討論增長了我對於設計的思考。</p><p id="3e80c1e9-8d99-80fe-a2c9-c2147fe564b3" class="" dir="auto">　　在使用AI的期間，我已經逐漸抓到如何從中討論到更深的層次，並得到有用的反饋，也因為每周的討論讓AI的資料庫更加龐大，有時候會先提出我還沒想到的問題解答，在生成圖片的時候也比較會下提示詞了，希望在之後的討論也能夠更加順利。</p><p id="3e80c1e9-8d99-80c9-a228-edd56c30d9f1" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
