@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>台北設計獎討論</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="4130c1e9-8d99-8098-920a-c3962222dcf8" class="page sans"><header><h1 class="page-title" dir="auto">台北設計獎討論</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-11-09T15:35">2026年11月9日 下午3:35</time></td></tr></tbody></table></header><div class="page-body"><h1 id="4130c1e9-8d99-80bf-a14b-c0fa350a9bd6" class="" dir="auto">《Les Printemps de Sévelin 25》優選作品<strong>設計討論</strong></h1><figure id="4130c1e9-8d99-8024-8b40-e489a899e85a" class="image" data-notion-image="image.png" dir="ltr"><a href="image.png"><img style="width:703.984375px" src="image.png"/></a></figure><h1 id="4130c1e9-8d99-8054-8494-d8652798a967" class="block-color-pink_background" data-notion-highlight="pink_background" dir="auto">AI討論對話統整</h1><h1 id="4130c1e9-8d99-8017-9d45-dc7d0a96e107" class="" dir="auto">《Les Printemps de Sévelin 25》視覺設計分析與排版技巧整理</h1><h2 id="4130c1e9-8d99-80fc-81d1-dd068656513c" class="" dir="auto">一、作品基本介紹</h2><h3 id="4130c1e9-8d99-80cd-8fb3-ddf2cbe41e53" class="" dir="auto">1. 作品背景</h3><ul id="4130c1e9-8d99-80d8-82bb-e81ac5a6cf0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品名稱：</strong> Les Printemps de Sévelin 25</li></ul><ul id="4130c1e9-8d99-800c-b67a-ea30391b295b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計團隊：</strong> WePlayDesign</li></ul><ul id="4130c1e9-8d99-80c1-9934-f8dd502c22c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計師：</strong> Sophie Rubin、Cédric Rossel</li></ul><ul id="4130c1e9-8d99-8069-b452-c07ce8ab6e59" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品類型：</strong> 舞蹈節視覺識別設計</li></ul><ul id="4130c1e9-8d99-8000-8b48-c1b6998dbab0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>活動地點：</strong> 瑞士洛桑（Lausanne）</li></ul><ul id="4130c1e9-8d99-801c-bb9b-f35b22ee8f96" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計應用：</strong> 主視覺海報、活動手冊、節目資訊、社群宣傳、影片及空間投影等。</li></ul><p id="4130c1e9-8d99-80a0-b7f1-cfe0c8a70062" class="" dir="auto">本作品是為當代舞蹈節所設計的整體視覺識別。設計並非單純使用舞者照片來呈現舞蹈活動，而是進一步將舞蹈中的動作原理、身體關係及空間概念轉化成平面設計語言。</p><h3 id="4130c1e9-8d99-80a9-9441-f1c4a7f8f29b" class="" dir="auto">2. 核心設計概念</h3><p id="4130c1e9-8d99-80b2-ab71-f6546381f2e1" class="" dir="auto">作品以五種編舞原理作為視覺設計的概念基礎：</p><table id="4130c1e9-8d99-800f-bb2b-d14668e94657" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-80a6-b4d2-d94dff62aeb1" dir="ltr"><th id="GXXG" class="simple-table-header-color simple-table-header">概念</th><th id="Zq[x" class="simple-table-header-color simple-table-header">中文意義</th><th id="a^&gt;q" class="simple-table-header-color simple-table-header">可延伸的視覺表現</th></tr></thead><tbody><tr id="4130c1e9-8d99-804d-93c4-d7468d0a45ca" dir="ltr"><td id="GXXG" class="">Gravity</td><td id="Zq[x" class="">重力</td><td id="a^&gt;q" class="">人物姿勢、身體重量、上下方向</td></tr><tr id="4130c1e9-8d99-8049-aa0c-d5824de4033b" dir="ltr"><td id="GXXG" class="">Balance</td><td id="Zq[x" class="">平衡</td><td id="a^&gt;q" class="">畫面重心、元素分布、視覺重量</td></tr><tr id="4130c1e9-8d99-80d0-95b3-e5c490c1e16a" dir="ltr"><td id="GXXG" class="">Tension</td><td id="Zq[x" class="">張力</td><td id="a^&gt;q" class="">人物互動、方向衝突、元素交錯</td></tr><tr id="4130c1e9-8d99-804d-b0df-cc0901ac71d6" dir="ltr"><td id="GXXG" class="">Circulation</td><td id="Zq[x" class="">流動</td><td id="a^&gt;q" class="">視線動線、重複排列、動態構圖</td></tr><tr id="4130c1e9-8d99-8009-b6c5-fbbd5252808b" dir="ltr"><td id="GXXG" class="">Invisible Spatial Structures</td><td id="Zq[x" class="">隱形空間結構</td><td id="a^&gt;q" class="">圖片位置、前後關係、距離與空間層次</td></tr></tbody></table><p id="4130c1e9-8d99-8064-8cbe-d1180dbf48a7" class="" dir="auto">設計的核心並不是直接描繪舞蹈，而是將舞蹈背後的動作原理轉化為視覺規則，使平面設計也能呈現動態、力量與空間感。</p><p id="4130c1e9-8d99-80d4-b9a6-f587681a275b" class="" dir="auto"><strong>概念上的重要差異：</strong></p><ul id="4130c1e9-8d99-8097-8e79-da9f92f4102e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">直接呈現舞蹈：使用舞者照片或舞蹈動作作為主視覺。</li></ul><ul id="4130c1e9-8d99-803f-8a4e-ffa815d8d83f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">轉譯舞蹈原理：將舞蹈中的重力、平衡、張力與流動，轉化為構圖、排列、疊合及視覺節奏。</li></ul><p id="4130c1e9-8d99-8008-837c-d1c83826f2af" class="" dir="auto">因此，這件作品不只是舞蹈活動的宣傳設計，也是在探索如何讓靜態平面呈現舞蹈的動態特質。</p><hr id="4130c1e9-8d99-80ef-855b-e6696fe31827" dir="auto"/><h2 id="4130c1e9-8d99-80ca-8b5e-c334082b17d0" class="" dir="auto">二、人物影像與視覺構成</h2><h3 id="4130c1e9-8d99-80de-9c52-e6cc3d1673f2" class="" dir="auto">1. 主視覺人物的選擇</h3><p id="4130c1e9-8d99-8034-b5f2-dba797001dec" class="" dir="auto">主海報使用多位舞者的影像，其中主要人物呈現出兩人互相支撐、抬舉的動作。</p><p id="4130c1e9-8d99-8076-9dd6-d88d6b6b6e80" class="" dir="auto">這類人物互動可以讓觀眾聯想到：</p><ul id="4130c1e9-8d99-80a2-97ae-d858d9fc2dba" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>重力（Gravity）：</strong> 人物需要承受及轉移身體重量。</li></ul><ul id="4130c1e9-8d99-8019-b3c1-db8e36d27660" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>平衡（Balance）：</strong> 兩個人的身體位置與支撐關係形成平衡。</li></ul><ul id="4130c1e9-8d99-805e-8ffe-e3befce31223" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>張力（Tension）：</strong> 身體之間的力量作用與動作方向形成視覺張力。</li></ul><p id="4130c1e9-8d99-808e-8a6b-d342ec840393" class="" dir="auto">人物影像不只是活動內容的紀錄，也成為整體構圖的主要視覺元素。</p><h3 id="4130c1e9-8d99-80aa-8cfa-c9684e0c46af" class="" dir="auto">2. 重複使用人物照片的目的</h3><p id="4130c1e9-8d99-8068-95a5-cf362fc639e9" class="" dir="auto">作品將不同舞者照片重複排列，並改變圖片大小、位置與方向。</p><p id="4130c1e9-8d99-801e-a8ad-c4cd3fb36bb5" class="" dir="auto">這種做法不只是增加照片數量，而是具有以下功能：</p><ol type="1" id="4130c1e9-8d99-8031-9fa6-cceba5e6221a" class="numbered-list" start="1" dir="auto"><li><strong>創造視覺節奏：</strong> 重複的人物影像使靜態畫面產生類似動作連續發生的感覺。</li></ol><ol type="1" id="4130c1e9-8d99-806e-ab32-dde49ea57de9" class="numbered-list" start="2" dir="auto"><li><strong>呈現動態感：</strong> 不同姿勢與方向的排列，讓觀眾聯想到舞蹈中的連續動作。</li></ol><ol type="1" id="4130c1e9-8d99-806c-a81d-e68ed2172708" class="numbered-list" start="3" dir="auto"><li><strong>建立視覺層次：</strong> 透過大小、位置及重疊關係，區分主要與次要影像。</li></ol><ol type="1" id="4130c1e9-8d99-8049-b02e-dc39bcd10340" class="numbered-list" start="4" dir="auto"><li><strong>呈現群體特質：</strong> 多位舞者共同出現，讓作品不只聚焦於單一人物或動作。</li></ol><ol type="1" id="4130c1e9-8d99-8053-9871-d11c6b0ea954" class="numbered-list" start="5" dir="auto"><li><strong>增加畫面豐富度：</strong> 使人物照片同時具有資訊傳達與構圖功能。</li></ol><h3 id="4130c1e9-8d99-80a6-93d8-e46dfc6e2a41" class="" dir="auto">3. 重複排列與逐格動畫的差異</h3><table id="4130c1e9-8d99-80bf-9bfa-cf4400009aee" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-8014-8067-cedc80514cc0" dir="ltr"><th id="inTS" class="simple-table-header-color simple-table-header">比較項目</th><th id="FnbQ" class="simple-table-header-color simple-table-header">重複影像排列</th><th id="]^AU" class="simple-table-header-color simple-table-header">逐格動畫</th></tr></thead><tbody><tr id="4130c1e9-8d99-806b-909e-cf86a4a1f1ec" dir="ltr"><td id="inTS" class="">主要目的</td><td id="FnbQ" class="">創造節奏及視覺延伸</td><td id="]^AU" class="">呈現連續動作</td></tr><tr id="4130c1e9-8d99-80fb-99e7-fda419264584" dir="ltr"><td id="inTS" class="">呈現方式</td><td id="FnbQ" class="">靜態圖片重複排列</td><td id="]^AU" class="">不同畫格連續播放</td></tr><tr id="4130c1e9-8d99-8084-853d-f47053f31207" dir="ltr"><td id="inTS" class="">動態來源</td><td id="FnbQ" class="">位置、密度、方向及視覺聯想</td><td id="]^AU" class="">動作姿勢的時間變化</td></tr><tr id="4130c1e9-8d99-80cb-aa31-dc5d3fe2ba31" dir="ltr"><td id="inTS" class="">視覺效果</td><td id="FnbQ" class="">產生節奏與流動感</td><td id="]^AU" class="">直接呈現動作過程</td></tr></tbody></table><p id="4130c1e9-8d99-80a2-8489-ed87ee0fe46f" class="" dir="auto">重複影像不一定要呈現完整的動作過程，也能透過空間排列讓觀眾感受到動態。</p><hr id="4130c1e9-8d99-80d4-bd9e-e13767846faf" dir="auto"/><h2 id="4130c1e9-8d99-802c-bbbc-fce83a595c69" class="" dir="auto">三、生成式圖像語言與視覺識別</h2><h3 id="4130c1e9-8d99-8019-80c3-f6b8cb4e9e7d" class="" dir="auto">1. 生成式圖像語言（Generative Visual Language）</h3><p id="4130c1e9-8d99-80c8-b58f-cff5f7d68da9" class="" dir="auto">生成式圖像語言並不等於使用 AI 生成圖片，也不代表一定要透過電腦自動產生圖像。</p><p id="4130c1e9-8d99-8003-9f21-eed139608e5c" class="" dir="auto">它的核心是建立一套可以持續延伸與變化的視覺規則。</p><p id="4130c1e9-8d99-809a-a9bd-eb7ead48a425" class="" dir="auto">設計師先確立基本元素及操作方式，再透過不同組合產生多種視覺成果。</p><p id="4130c1e9-8d99-80db-88cb-c2ca1e6e7ad0" class="" dir="auto">本作品可以觀察到的設計元素包括：</p><ul id="4130c1e9-8d99-80a1-8468-defa29c8395b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舞者照片。</li></ul><ul id="4130c1e9-8d99-80ba-818e-c78eb3f96a82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉紅色與螢光黃色。</li></ul><ul id="4130c1e9-8d99-804b-962f-c8fa518c704b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑白影像處理。</li></ul><ul id="4130c1e9-8d99-8065-8c1a-c14c399cffb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人物重複排列。</li></ul><ul id="4130c1e9-8d99-80e0-b25c-f9e9f4bf7132" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片放大、縮小及旋轉。</li></ul><ul id="4130c1e9-8d99-809d-b675-ed0de8f1c7b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片彼此疊合與遮擋。</li></ul><ul id="4130c1e9-8d99-8081-a54a-e79d2a2f66ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字與人物影像交錯配置。</li></ul><p id="4130c1e9-8d99-80cc-bb2d-e03f2ba026c2" class="" dir="auto">透過這些元素的重新組合，能夠延伸出海報、手冊、社群貼文及其他宣傳媒介。</p><h3 id="4130c1e9-8d99-80fa-b710-f6284c52f495" class="" dir="auto">2. 生成式視覺語言與單純重複圖片的差異</h3><table id="4130c1e9-8d99-8009-9a47-d353bd7bdbe6" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-80be-a344-e617402e7d4e" dir="ltr"><th id="Tfi&gt;" class="simple-table-header-color simple-table-header">單純重複圖片</th><th id="qOQJ" class="simple-table-header-color simple-table-header">生成式視覺語言</th></tr></thead><tbody><tr id="4130c1e9-8d99-80f7-9040-c531da36b104" dir="ltr"><td id="Tfi&gt;" class="">將同一張圖片重複使用</td><td id="qOQJ" class="">建立一套可以持續變化的視覺規則</td></tr><tr id="4130c1e9-8d99-8070-a024-e91b16d84efc" dir="ltr"><td id="Tfi&gt;" class="">重點在圖片數量</td><td id="qOQJ" class="">重點在元素之間的組合方式</td></tr><tr id="4130c1e9-8d99-80d8-9094-e5de837767ce" dir="ltr"><td id="Tfi&gt;" class="">可能只有單一排列形式</td><td id="qOQJ" class="">可以延伸出不同構圖與視覺成果</td></tr><tr id="4130c1e9-8d99-8026-b026-f208877c3246" dir="ltr"><td id="Tfi&gt;" class="">容易形成固定模板</td><td id="qOQJ" class="">保持整體一致性，同時具有變化</td></tr></tbody></table><h3 id="4130c1e9-8d99-80ad-ae25-e80a35851786" class="" dir="auto">3. 生成式設計的延伸價值</h3><p id="4130c1e9-8d99-8015-8312-cf2e33143252" class="" dir="auto">生成式設計的優勢在於能夠維持視覺識別的一致性，同時避免所有宣傳媒介都長得一模一樣。</p><p id="4130c1e9-8d99-80de-9935-f4e24a515c49" class="" dir="auto">例如：</p><ul id="4130c1e9-8d99-803c-8ac9-f6724f5c5a8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報可以使用大型人物照片與文字疊合。</li></ul><ul id="4130c1e9-8d99-8064-a012-f5c01de545d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動手冊可以利用小型照片重複排列。</li></ul><ul id="4130c1e9-8d99-80fc-98d0-eeeb7a8cee2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群貼文可以重新組合人物、色彩及標題。</li></ul><ul id="4130c1e9-8d99-80a5-8fd4-faab5d2590e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動態影片可以讓原本的平面元素產生移動與變化。</li></ul><p id="4130c1e9-8d99-805d-9a4f-c991bccd6d8c" class="" dir="auto">因此，視覺識別不再只是一張固定的主視覺，而是一套能夠應用於不同媒介的設計系統。</p><hr id="4130c1e9-8d99-80d1-a7d2-c278546ee4e0" dir="auto"/><h2 id="4130c1e9-8d99-807d-9aa0-cc1cf71125c1" class="" dir="auto">四、WePlayDesign 的設計風格與創作方法</h2><h3 id="4130c1e9-8d99-80d2-bfaf-f4a085ac74c6" class="" dir="auto">1. 工作室的視覺特徵</h3><p id="4130c1e9-8d99-8009-9d46-f4e57a2c3c5a" class="" dir="auto">從 WePlayDesign 的其他作品也能觀察到一些反覆出現的設計方法：</p><ul id="4130c1e9-8d99-801d-866f-eb821436b989" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>重疊構圖（Overlapping Composition）：</strong> 讓文字、圖片或圖形彼此交錯。</li></ul><ul id="4130c1e9-8d99-8014-8da0-dddf8d61d57c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>動態排版（Dynamic Layout）：</strong> 透過不同方向、位置及大小，打破固定排列。</li></ul><ul id="4130c1e9-8d99-80b2-9cab-c54d4ea3ff00" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>高彩度配色（High-Chroma Color Palette）：</strong> 使用鮮明色彩吸引注意力。</li></ul><ul id="4130c1e9-8d99-8077-8735-c40f71389a00" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>實驗性構圖（Experimental Composition）：</strong> 嘗試不規則排列、不同尺度及多種視覺組合。</li></ul><ul id="4130c1e9-8d99-8050-a1ce-ee35359c89f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>元素重新組合（Visual Recombination）：</strong> 將既有圖像、文字及色彩重新排列，形成新的視覺成果。</li></ul><h3 id="4130c1e9-8d99-80b0-b49a-fd8331420f39" class="" dir="auto">2. 以 Play It Again 為例</h3><p id="4130c1e9-8d99-80b3-8048-e9d9b760711d" class="" dir="auto">工作室的《Play It Again》作品透過重新組合過去的平面設計、字體與色彩，產生不同的靜態及動態海報。</p><p id="4130c1e9-8d99-8032-8708-fb0492a00d08" class="" dir="auto">這顯示工作室的創作方法不一定依賴某一種固定的視覺風格，而是透過實驗、拆解與重新組合，為不同主題發展新的視覺語言。</p><h3 id="4130c1e9-8d99-80ba-962f-ff3eca718901" class="" dir="auto">3. 視覺風格與創作方法的差異</h3><table id="4130c1e9-8d99-80fa-a9b8-c6a4d3834b07" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-80eb-8bec-c8339bff0744" dir="ltr"><th id="U]MV" class="simple-table-header-color simple-table-header">類型</th><th id="mUGe" class="simple-table-header-color simple-table-header">說明</th></tr></thead><tbody><tr id="4130c1e9-8d99-80b2-80fe-f27e80afacad" dir="ltr"><td id="U]MV" class="">視覺風格一致性</td><td id="mUGe" class="">重疊構圖、高彩度配色、動態排版等反覆出現的視覺特徵</td></tr><tr id="4130c1e9-8d99-8078-9480-da73407e2ef5" dir="ltr"><td id="U]MV" class="">創作方法一致性</td><td id="mUGe" class="">透過實驗、變化、拆解及重新組合，發展不同主題的視覺表現</td></tr></tbody></table><p id="4130c1e9-8d99-807e-a70c-cc278973d0a1" class="" dir="auto">工作室的特色不一定是每件作品都使用相同的顏色或排版，而是具有實驗性及重新組合視覺元素的創作方法。</p><hr id="4130c1e9-8d99-80c1-a170-fba3f9533fbc" dir="auto"/><h2 id="4130c1e9-8d99-801d-8a40-cf2792a2faaf" class="" dir="auto">五、色彩設計分析</h2><h3 id="4130c1e9-8d99-804b-a80a-f8aa073c7c37" class="" dir="auto">1. 主要配色</h3><p id="4130c1e9-8d99-8099-af41-f35a400f50e7" class="" dir="auto">作品主要使用：</p><ul id="4130c1e9-8d99-8033-a610-d362401af4a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">螢光粉紅色。</li></ul><ul id="4130c1e9-8d99-8044-acde-cbdb1aabca6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">螢光黃色。</li></ul><ul id="4130c1e9-8d99-8018-b43a-e2e19f9460d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑色與白色。</li></ul><p id="4130c1e9-8d99-8000-b914-f59c656074a3" class="" dir="auto">其中，粉紅色與黃色形成鮮明的色相對比，黑白則負責影像的明暗層次與視覺結構。</p><h3 id="4130c1e9-8d99-80ae-a195-d4b665b58b5a" class="" dir="auto">2. 高彩度配色的視覺效果</h3><p id="4130c1e9-8d99-802b-86fa-d30ce16fbc59" class="" dir="auto">高彩度色彩具有強烈的視覺吸引力，能夠讓作品在眾多宣傳媒介中快速被注意。</p><p id="4130c1e9-8d99-8022-b743-ee4cff8e5383" class="" dir="auto">在本作品中，高彩度配色可以傳達：</p><ul id="4130c1e9-8d99-80ac-8ac4-d9c241d55002" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活力與能量。</li></ul><ul id="4130c1e9-8d99-8081-bec6-c08309b6a02c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">實驗性與創造力。</li></ul><ul id="4130c1e9-8d99-8009-90f3-fb354f9d07f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">當代藝術的鮮明風格。</li></ul><ul id="4130c1e9-8d99-8080-948b-f601b34f2240" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舞蹈活動的動態與活潑感。</li></ul><p id="4130c1e9-8d99-8088-bcfc-c3a507a19e6a" class="" dir="auto">但色彩聯想並不是絕對的，實際效果仍會受到色相、明度、文化及使用情境影響。</p><h3 id="4130c1e9-8d99-80ac-a1d9-f2e9a9a835f6" class="" dir="auto">3. 色彩的分工</h3><table id="4130c1e9-8d99-8066-85b0-d463bd9d2e4d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-80a3-8cd9-f346f59b03cc" dir="ltr"><th id="}x[p" class="simple-table-header-color simple-table-header">色彩</th><th id="n]j]" class="simple-table-header-color simple-table-header">主要功能</th></tr></thead><tbody><tr id="4130c1e9-8d99-80ee-af21-ef3586d574c5" dir="ltr"><td id="}x[p" class="">螢光粉紅色</td><td id="n]j]" class="">建立鮮明的品牌辨識度，吸引注意</td></tr><tr id="4130c1e9-8d99-80ec-9c63-fd213dbc133c" dir="ltr"><td id="}x[p" class="">螢光黃色</td><td id="n]j]" class="">強化色彩對比，突出局部視覺</td></tr><tr id="4130c1e9-8d99-8017-842a-fc3450c8724d" dir="ltr"><td id="}x[p" class="">黑色</td><td id="n]j]" class="">增加影像重量及明暗層次</td></tr><tr id="4130c1e9-8d99-8005-897a-fd53ff47dcff" dir="ltr"><td id="}x[p" class="">白色</td><td id="n]j]" class="">提供文字辨識度與視覺空間</td></tr></tbody></table><h3 id="4130c1e9-8d99-80b7-912a-c812833f4516" class="" dir="auto">4. 為什麼不使用更多顏色？</h3><p id="4130c1e9-8d99-804c-8b49-e943ad219bbb" class="" dir="auto">作品本身已經有大量人物照片、重疊影像及不同方向的文字，如果再增加太多色彩，容易讓畫面變得複雜。</p><p id="4130c1e9-8d99-806b-b6c9-f7501089beb5" class="" dir="auto">因此，限制主要色彩種類能夠：</p><ul id="4130c1e9-8d99-8090-9c18-e9f9a275c6e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">維持整體視覺一致性。</li></ul><ul id="4130c1e9-8d99-80a5-ba75-eebb462e917b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免色彩彼此競爭。</li></ul><ul id="4130c1e9-8d99-806d-9823-ce8ed624eb51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓高彩度色彩成為主要識別。</li></ul><ul id="4130c1e9-8d99-809c-9fea-ca05d5eee51e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使豐富的人物影像仍然具有辨識度。</li></ul><h3 id="4130c1e9-8d99-8063-8201-ea87bcda9b58" class="" dir="auto">5. 如果更換成其他高明度、高彩度配色？</h3><p id="4130c1e9-8d99-80cc-ab53-f8f9b905296c" class="" dir="auto">例如亮藍色搭配螢光黃色，不一定會降低視覺效果，但會改變整體氛圍。</p><table id="4130c1e9-8d99-80c3-a787-c85b3219aa37" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-80c9-955a-f72b06f26697" dir="ltr"><th id="vOrb" class="simple-table-header-color simple-table-header">配色</th><th id="whal" class="simple-table-header-color simple-table-header">可能產生的視覺感受</th></tr></thead><tbody><tr id="4130c1e9-8d99-8040-8004-dccbdf8ef26f" dir="ltr"><td id="vOrb" class="">粉紅＋螢光黃</td><td id="whal" class="">活潑、鮮明、實驗性、較具玩味</td></tr><tr id="4130c1e9-8d99-80f9-90b0-fae81d9da087" dir="ltr"><td id="vOrb" class="">亮藍＋螢光黃</td><td id="whal" class="">清爽、科技感、速度感</td></tr><tr id="4130c1e9-8d99-802e-b627-f05749ccd079" dir="ltr"><td id="vOrb" class="">橘色＋黃色</td><td id="whal" class="">熱情、溫暖，但色相差異可能較小</td></tr><tr id="4130c1e9-8d99-8074-9dbe-c340b408e4b0" dir="ltr"><td id="vOrb" class="">綠色＋黃色</td><td id="whal" class="">活力、自然感，但需要注意兩色之間的辨識度</td></tr></tbody></table><p id="4130c1e9-8d99-80c0-9f0b-c6562098e8a1" class="" dir="auto">色彩選擇不應只看是否鮮豔，而是要考慮色彩是否符合主題、品牌定位及希望營造的情緒。</p><hr id="4130c1e9-8d99-80e3-9247-fd4af3025246" dir="auto"/><h2 id="4130c1e9-8d99-8028-8b81-faf9b1c37e13" class="" dir="auto">六、字體設計與文字排版</h2><h3 id="4130c1e9-8d99-804d-acbd-cbe5370c7900" class="" dir="auto">1. 字體選擇</h3><p id="4130c1e9-8d99-808c-97db-d663663cfdb8" class="" dir="auto">作品使用筆畫較細、造型簡潔的字體，與大量人物照片及高彩度色彩形成對比。</p><p id="4130c1e9-8d99-801c-a0c8-e2c32c8c9add" class="" dir="auto">這樣的選擇具有以下作用：</p><ol type="1" id="4130c1e9-8d99-8086-909f-dad7399e3651" class="numbered-list" start="1" dir="auto"><li><strong>降低文字的視覺重量：</strong> 避免文字與豐富的圖片互相競爭。</li></ol><ol type="1" id="4130c1e9-8d99-8034-9a79-d53b26882209" class="numbered-list" start="2" dir="auto"><li><strong>維持資訊清晰：</strong> 讓活動名稱及相關資訊容易辨識。</li></ol><ol type="1" id="4130c1e9-8d99-80de-aacf-ccceb3e9e842" class="numbered-list" start="3" dir="auto"><li><strong>保留畫面空間：</strong> 細字體不會過度佔據視覺面積。</li></ol><ol type="1" id="4130c1e9-8d99-8032-8562-c4d1fae60bb1" class="numbered-list" start="4" dir="auto"><li><strong>營造現代感：</strong> 簡潔的字體造型讓整體畫面更俐落。</li></ol><p id="4130c1e9-8d99-8023-be02-e96762c6bdb1" class="" dir="auto">現代感並不是單靠細字體產生，而是由字體、色彩、構圖及留白共同形成。</p><h3 id="4130c1e9-8d99-8041-97d8-f54deaf5c39f" class="" dir="auto">2. 文字與圖片的視覺分工</h3><table id="4130c1e9-8d99-8032-bc5d-eb4baa6d9435" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-80fb-90bc-eae1a4f3c0ee" dir="ltr"><th id="sJ&lt;d" class="simple-table-header-color simple-table-header">元素</th><th id="FvRK" class="simple-table-header-color simple-table-header">功能</th></tr></thead><tbody><tr id="4130c1e9-8d99-80e1-87d2-ca13742fda08" dir="ltr"><td id="sJ&lt;d" class="">大型人物照片</td><td id="FvRK" class="">吸引注意，建立主視覺</td></tr><tr id="4130c1e9-8d99-804c-8643-d07b54ad096d" dir="ltr"><td id="sJ&lt;d" class="">高彩度色彩</td><td id="FvRK" class="">增加辨識度及視覺張力</td></tr><tr id="4130c1e9-8d99-8085-a96d-cca01e6314ab" dir="ltr"><td id="sJ&lt;d" class="">細字體</td><td id="FvRK" class="">傳遞資訊，降低視覺干擾</td></tr><tr id="4130c1e9-8d99-8056-876a-ecf61dc22d69" dir="ltr"><td id="sJ&lt;d" class="">大小不同的文字</td><td id="FvRK" class="">建立資訊層級</td></tr><tr id="4130c1e9-8d99-8074-95d0-cae06239bc1d" dir="ltr"><td id="sJ&lt;d" class="">文字與圖片重疊</td><td id="FvRK" class="">增加空間感及視覺關係</td></tr></tbody></table><h3 id="4130c1e9-8d99-80de-905b-dc7f824f2ee1" class="" dir="auto">3. 值得學習的排版原則</h3><p id="4130c1e9-8d99-8038-ab75-e4a72aef697f" class="" dir="auto">作品透過較強烈的圖片及色彩搭配較簡潔的文字，形成「繁而不亂」的效果。</p><p id="4130c1e9-8d99-8035-b649-f1f239522141" class="" dir="auto">當圖片已經具有豐富的視覺資訊時，文字不一定要同樣複雜；適度降低文字的視覺重量，反而能讓整體畫面更有層次。</p><hr id="4130c1e9-8d99-80de-bd2f-d98544a93006" dir="auto"/><h2 id="4130c1e9-8d99-80e0-acbd-df978f93695c" class="" dir="auto">七、排版技巧分析：除了重複與觀看順序，還能學習什麼？</h2><p id="4130c1e9-8d99-8089-b39c-cee36b1cc6cb" class="" dir="auto">這件作品在排版上值得學習的，不只是圖片重複使用，以及安排觀眾從左上到右下的觀看順序，更重要的是如何透過圖片大小、位置、密度、方向與留白，控制整張版面的視覺重量。</p><h3 id="4130c1e9-8d99-80a9-a5ee-d6d87580c06c" class="" dir="auto">1. 圖片大小差異：建立視覺層級（Visual Hierarchy）</h3><p id="4130c1e9-8d99-802a-8f0e-f6afae9cd8ea" class="" dir="auto">作品並沒有讓所有人物照片維持相同尺寸，而是透過不同大小建立主從關係。</p><table id="4130c1e9-8d99-80fa-8353-e1abe010f399" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-8098-81f3-e0cb5d352e7d" dir="ltr"><th id="K@K\" class="simple-table-header-color simple-table-header">圖片大小</th><th id="PD]k" class="simple-table-header-color simple-table-header">主要功能</th></tr></thead><tbody><tr id="4130c1e9-8d99-80fb-8129-f501412f4c05" dir="ltr"><td id="K@K\" class="">大圖</td><td id="PD]k" class="">吸引注意力，建立主要視覺焦點</td></tr><tr id="4130c1e9-8d99-80f6-86a1-fd614520c3fe" dir="ltr"><td id="K@K\" class="">中圖</td><td id="PD]k" class="">補充主視覺，延伸畫面層次</td></tr><tr id="4130c1e9-8d99-8083-ae34-c59f77cadd3c" dir="ltr"><td id="K@K\" class="">小圖</td><td id="PD]k" class="">提供細節，增加視覺節奏</td></tr></tbody></table><p id="4130c1e9-8d99-807b-b2f8-e839fae94aba" class="" dir="auto">圖片大小不只是排版上的變化，也是在告訴觀眾哪些內容重要、哪些內容屬於輔助。</p><p id="4130c1e9-8d99-8012-86f9-e4dd007e8446" class="" dir="auto">例如，音樂節海報可以讓主要表演者的照片最大，其他表演者則以較小圖片呈現，使觀眾先注意主要人物，再逐步閱讀其他資訊。</p><h3 id="4130c1e9-8d99-8021-8677-eb1af7c241d2" class="" dir="auto">2. 圖片集中與分散：控制視覺重量（Visual Weight）</h3><p id="4130c1e9-8d99-8095-808f-f757621ba47d" class="" dir="auto">圖片集中在某一區域時，該區域通常會形成較強的視覺重量。</p><p id="4130c1e9-8d99-8066-95dd-e3b3daab96e1" class="" dir="auto">原因包括：</p><ul id="4130c1e9-8d99-8072-947e-e60a39aa9b3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人物照片具有明確輪廓。</li></ul><ul id="4130c1e9-8d99-8055-ad43-dceef5a7a6cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片通常包含較多細節。</li></ul><ul id="4130c1e9-8d99-8062-af3b-e5725d4f2eb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高彩度或高對比影像容易吸引注意力。</li></ul><ul id="4130c1e9-8d99-8002-a0b3-dc6d8c00d91c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多張圖片集中時會形成較高的資訊密度。</li></ul><p id="4130c1e9-8d99-808e-add4-ea0cb45a1399" class="" dir="auto">但圖片集中不代表版面一定失衡。</p><p id="4130c1e9-8d99-8032-a53c-e1b2b4a81e3a" class="" dir="auto">可以透過以下方式維持平衡：</p><p id="4130c1e9-8d99-803e-862c-faf6c2458c3d" class="" dir="auto"><strong>（1）視覺重量集中</strong></p><ul id="4130c1e9-8d99-8051-9c7a-dc1cd44cbf50" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將主要圖片集中在某一區域。</li></ul><ul id="4130c1e9-8d99-80bf-8d72-ece31f77772f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立明確的視覺重心。</li></ul><ul id="4130c1e9-8d99-80d7-a8e7-cde35911a7d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓觀眾知道第一眼應該看哪裡。</li></ul><p id="4130c1e9-8d99-80d0-aa7b-ff70097d4947" class="" dir="auto"><strong>（2）另一側的重量補償</strong></p><ul id="4130c1e9-8d99-8037-9071-f4b4b205aec7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用標題、文字、色塊或小圖片補足另一側。</li></ul><ul id="4130c1e9-8d99-80c1-bcf1-f90b48728b75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不一定要使用相同數量的元素。</li></ul><ul id="4130c1e9-8d99-8088-92f3-c7cc9020c142" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字的位置、大小及顏色也會影響視覺重量。</li></ul><p id="4130c1e9-8d99-8060-aa34-fb6d563fe978" class="" dir="auto"><strong>（3）利用留白形成平衡</strong></p><ul id="4130c1e9-8d99-800e-8df9-ca5c264d0a52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不必將每個空間都填滿。</li></ul><ul id="4130c1e9-8d99-802d-92f0-c130199aa812" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白可以緩和密集區域帶來的視覺壓力。</li></ul><ul id="4130c1e9-8d99-80ee-9a19-e30ac2590415" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓主要視覺更加突出。</li></ul><p id="4130c1e9-8d99-8078-b6ee-f0062172a9bf" class="" dir="auto"><strong>重要觀念：視覺平衡不等於左右對稱，也不等於元素數量相同，而是整體視覺重量是否協調。</strong></p><h3 id="4130c1e9-8d99-80a6-a49c-f8095eed53fa" class="" dir="auto">3. 圖片密度變化：創造視覺節奏（Visual Rhythm）</h3><p id="4130c1e9-8d99-8080-97dd-f137ad25d372" class="" dir="auto">如果所有圖片之間的距離都相同，版面會比較規律，但也可能顯得平板。</p><p id="4130c1e9-8d99-80ed-a22a-c563310f4c37" class="" dir="auto">若圖片有些密集、有些疏散，就能產生不同的視覺節奏。</p><table id="4130c1e9-8d99-80c7-ab5e-f4bd8af4e113" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-8084-8a23-dbd4cb6af651" dir="ltr"><th id="cVUM" class="simple-table-header-color simple-table-header">排列方式</th><th id="&lt;=?g" class="simple-table-header-color simple-table-header">視覺效果</th></tr></thead><tbody><tr id="4130c1e9-8d99-800d-9a5e-cadb15cb1908" dir="ltr"><td id="cVUM" class="">平均分布</td><td id="&lt;=?g" class="">整齊、穩定、規律</td></tr><tr id="4130c1e9-8d99-8068-b829-dddbe15bc09d" dir="ltr"><td id="cVUM" class="">局部集中</td><td id="&lt;=?g" class="">強調特定區域，形成視覺焦點</td></tr><tr id="4130c1e9-8d99-8099-9b11-f08f3fe329e9" dir="ltr"><td id="cVUM" class="">疏密變化</td><td id="&lt;=?g" class="">增加節奏與視覺張力</td></tr><tr id="4130c1e9-8d99-805a-a338-f6f523d9d29b" dir="ltr"><td id="cVUM" class="">大量留白</td><td id="&lt;=?g" class="">緩和畫面密度，建立呼吸感</td></tr></tbody></table><p id="4130c1e9-8d99-804f-945c-edc22d5abe59" class="" dir="auto">這種做法也可以稱為「疏密對比」（Contrast of Density）。</p><p id="4130c1e9-8d99-8068-82e0-f60d919056de" class="" dir="auto">在舞蹈主題中，圖片的聚散與疏密變化也能讓人聯想到舞蹈動作的快慢、聚集與分散。</p><h3 id="4130c1e9-8d99-8067-88a5-c01889e6a225" class="" dir="auto">4. 圖片方向與角度：增加動態感</h3><p id="4130c1e9-8d99-8022-9184-ee957df1f4c2" class="" dir="auto">圖片不只能改變大小，也能改變方向、裁切方式及人物在畫面中的位置。</p><table id="4130c1e9-8d99-8073-b817-e110f6f16ccc" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-80c8-a148-ff9f97bfc73d" dir="ltr"><th id="`FBG" class="simple-table-header-color simple-table-header">操作方式</th><th id="QGfJ" class="simple-table-header-color simple-table-header">視覺效果</th></tr></thead><tbody><tr id="4130c1e9-8d99-80f5-9fc9-e5df5d43c026" dir="ltr"><td id="`FBG" class="">水平排列</td><td id="QGfJ" class="">穩定、延伸</td></tr><tr id="4130c1e9-8d99-800a-a8f3-f11835d7a38f" dir="ltr"><td id="`FBG" class="">垂直排列</td><td id="QGfJ" class="">建立明確方向與高低層次</td></tr><tr id="4130c1e9-8d99-8069-8831-f8c224ce83e0" dir="ltr"><td id="`FBG" class="">傾斜排列</td><td id="QGfJ" class="">增加動態感與方向性</td></tr><tr id="4130c1e9-8d99-80a2-a6e7-e85ca74ed43c" dir="ltr"><td id="`FBG" class="">不規則排列</td><td id="QGfJ" class="">打破規律，營造實驗性</td></tr><tr id="4130c1e9-8d99-805f-8afc-fec72dcd9276" dir="ltr"><td id="`FBG" class="">局部裁切</td><td id="QGfJ" class="">產生畫面延伸感與空間感</td></tr></tbody></table><p id="4130c1e9-8d99-80e0-88e2-eccea5c99252" class="" dir="auto">人物動作本身具有方向性，搭配圖片的排列方式，可以讓靜態海報產生類似舞蹈動作的動態感。</p><h3 id="4130c1e9-8d99-8086-87bb-db97fdd37832" class="" dir="auto">5. 圖片與文字的視覺重量分配</h3><p id="4130c1e9-8d99-80ff-82fe-f63a3de47dff" class="" dir="auto">當畫面已經有大量人物照片及高彩度色彩時，如果文字也使用粗重、複雜的字體，所有元素可能同時爭奪注意力。</p><p id="4130c1e9-8d99-8059-93dc-db4785902464" class="" dir="auto">因此可以利用不同元素的視覺重量進行分工：</p><table id="4130c1e9-8d99-80e2-9659-cf0f0413c105" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-80e8-a285-c7a19b824442" dir="ltr"><th id="CanF" class="simple-table-header-color simple-table-header">元素</th><th id="kpnF" class="simple-table-header-color simple-table-header">主要功能</th></tr></thead><tbody><tr id="4130c1e9-8d99-80a2-801f-ec8addf36957" dir="ltr"><td id="CanF" class="">大型人物照片</td><td id="kpnF" class="">吸引注意、建立主視覺</td></tr><tr id="4130c1e9-8d99-8056-99c4-ce3b8b4a84e9" dir="ltr"><td id="CanF" class="">小型重複照片</td><td id="kpnF" class="">延續節奏、補充細節</td></tr><tr id="4130c1e9-8d99-80bb-9025-f8b4c73f84f7" dir="ltr"><td id="CanF" class="">高彩度色彩</td><td id="kpnF" class="">強化辨識度、突出重點</td></tr><tr id="4130c1e9-8d99-802a-b3fe-f9bb706a3c9c" dir="ltr"><td id="CanF" class="">細字體與簡潔文字</td><td id="kpnF" class="">傳遞資訊、降低視覺干擾</td></tr><tr id="4130c1e9-8d99-802f-afa4-da1e9e55f02c" dir="ltr"><td id="CanF" class="">留白</td><td id="kpnF" class="">緩和密度、建立呼吸感</td></tr></tbody></table><h3 id="4130c1e9-8d99-8023-85da-d37b7647ce29" class="" dir="auto">6. 排版時的實際思考順序</h3><ol type="1" id="4130c1e9-8d99-80ad-af10-d598ef4576ae" class="numbered-list" start="1" dir="auto"><li><strong>先決定視覺焦點：</strong> 哪張圖片最能代表主題？是否應該成為最大的元素？</li></ol><ol type="1" id="4130c1e9-8d99-806f-bae0-c2e89d49dd81" class="numbered-list" start="2" dir="auto"><li><strong>安排圖片大小層級：</strong> 依照重要程度區分大、中、小圖。</li></ol><ol type="1" id="4130c1e9-8d99-80db-81c1-dad28d539ad3" class="numbered-list" start="3" dir="auto"><li><strong>決定圖片集中區域：</strong> 讓圖片集中於中央、左側，或形成對角線。</li></ol><ol type="1" id="4130c1e9-8d99-8003-90d4-fd7703f0c48d" class="numbered-list" start="4" dir="auto"><li><strong>調整其他元素的重量：</strong> 利用文字、色塊、小圖片及留白維持平衡。</li></ol><ol type="1" id="4130c1e9-8d99-8014-bcc3-ce41b3493c05" class="numbered-list" start="5" dir="auto"><li><strong>調整疏密與觀看節奏：</strong> 讓畫面有些地方密集、有些地方疏散。</li></ol><h3 id="4130c1e9-8d99-80b0-8c95-f8cb238e488f" class="" dir="auto">7. 最值得學習的三個排版觀念</h3><table id="4130c1e9-8d99-80a9-b3cb-e07976e852cf" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-800d-bc29-e3fd81ca5db6" dir="ltr"><th id="l]Xo" class="simple-table-header-color simple-table-header">排版概念</th><th id="lWuM" class="simple-table-header-color simple-table-header">核心原則</th></tr></thead><tbody><tr id="4130c1e9-8d99-8049-be22-d24337566fe3" dir="ltr"><td id="l]Xo" class="">視覺層級（Visual Hierarchy）</td><td id="lWuM" class="">透過圖片大小差異建立主從關係</td></tr><tr id="4130c1e9-8d99-80c0-9a2a-c88a34554ae8" dir="ltr"><td id="l]Xo" class="">非對稱平衡（Asymmetrical Balance）</td><td id="lWuM" class="">不追求左右平均，而是控制整體視覺重量</td></tr><tr id="4130c1e9-8d99-8086-b081-ea7835548b3d" dir="ltr"><td id="l]Xo" class="">疏密節奏（Visual Rhythm）</td><td id="lWuM" class="">利用圖片集中、分散與間距變化創造動態感</td></tr></tbody></table><p id="4130c1e9-8d99-80bb-aa9d-d4db3471bfcb" class="" dir="auto"><strong>核心觀念：好的排版不一定是將所有元素平均放好，而是知道哪些地方應該重、哪些地方應該輕，以及如何讓兩者互相平衡。</strong></p><hr id="4130c1e9-8d99-80b9-9dc9-eb9372b0700a" dir="auto"/><h2 id="4130c1e9-8d99-80f6-adea-cab37b3ba66b" class="" dir="auto">八、立體感設計分析</h2><h3 id="4130c1e9-8d99-8057-bb7e-e6def033cf3d" class="" dir="auto">1. 立體感的基本概念</h3><p id="4130c1e9-8d99-80ed-9808-f0be0885d5c2" class="" dir="auto">這件作品的立體感並不是單純將圖片或文字拉斜，而是透過人物去背疊合、前後遮擋、大小比例、角度變化與透視排列，讓原本平面的元素產生空間層次。</p><p id="4130c1e9-8d99-80c7-8181-c170b31f12bd" class="" dir="auto">相關設計術語包括：</p><ul id="4130c1e9-8d99-807b-b165-ce2d5f2606c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>透視變形（Perspective Distortion）：</strong> 改變平面元素的形狀，使其符合特定空間角度。</li></ul><ul id="4130c1e9-8d99-8061-b004-dd097f4466cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>偽立體設計（2.5D Design）：</strong> 在平面上模擬三維空間，但不一定真正建立三維模型。</li></ul><ul id="4130c1e9-8d99-80bd-a51b-ce0835abf615" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>立體擠出（Extrusion）：</strong> 讓文字或圖形出現側面厚度。</li></ul><ul id="4130c1e9-8d99-80b3-b1c7-d27ba4a79d6b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>空間構成（Spatial Composition）：</strong> 利用位置、遮擋、方向與比例建立空間關係。</li></ul><h3 id="4130c1e9-8d99-80a5-99ca-f48cb33bd947" class="" dir="auto">2. 立體感的四個主要構成要素</h3><table id="4130c1e9-8d99-805a-a0d7-eb51d9bb4fb2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-8006-9a67-de9b31a9724a" dir="ltr"><th id="Bj@g" class="simple-table-header-color simple-table-header">設計要素</th><th id="mLMM" class="simple-table-header-color simple-table-header">操作方式</th><th id="o@?I" class="simple-table-header-color simple-table-header">視覺效果</th></tr></thead><tbody><tr id="4130c1e9-8d99-801a-9909-f63240f2b94d" dir="ltr"><td id="Bj@g" class="">透視（Perspective）</td><td id="mLMM" class="">改變物件四個角的位置</td><td id="o@?I" class="">產生空間深度</td></tr><tr id="4130c1e9-8d99-80c1-8fb6-f0924c8a7c46" dir="ltr"><td id="Bj@g" class="">厚度（Extrusion）</td><td id="mLMM" class="">複製圖形並位移，連接側邊</td><td id="o@?I" class="">讓平面產生體積</td></tr><tr id="4130c1e9-8d99-8036-ac19-cc7501bec04a" dir="ltr"><td id="Bj@g" class="">陰影（Shadow）</td><td id="mLMM" class="">在物件下方或側邊增加陰影</td><td id="o@?I" class="">讓物件與背景分離</td></tr><tr id="4130c1e9-8d99-80c7-9fda-d4b6d36024dd" dir="ltr"><td id="Bj@g" class="">明暗（Light &amp; Shadow）</td><td id="mLMM" class="">正面、側面使用不同明暗</td><td id="o@?I" class="">強化立體結構</td></tr></tbody></table><p id="4130c1e9-8d99-804e-9273-f4b410a04b8b" class="" dir="auto">並非每次都需要同時使用四種效果，但如果希望呈現真正的方體，透視與側面厚度通常是最重要的。</p><h3 id="4130c1e9-8d99-80fa-806e-e689129e884a" class="" dir="auto">3. 平面如何轉換成直立方體？</h3><p id="4130c1e9-8d99-802b-aa6b-ef56fcdb0184" class="" dir="auto"><strong>第一步：建立正面的矩形</strong></p><p id="4130c1e9-8d99-8085-918e-c9fe224356e6" class="" dir="auto">先確定圖片或文字的正面內容，保留原本的比例與視覺資訊。</p><p id="4130c1e9-8d99-8075-a1a1-cc13ea831f07" class="" dir="auto"><strong>第二步：調整透視角度</strong></p><p id="4130c1e9-8d99-8069-bfd3-f06182502540" class="" dir="auto">將矩形四個角分別移動，使它變成梯形或不規則四邊形。</p><p id="4130c1e9-8d99-8085-8181-c7fe9b47e31d" class="" dir="auto">例如：</p><ul id="4130c1e9-8d99-804b-abb8-e8db42d9e009" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓遠端邊緣略微縮小。</li></ul><ul id="4130c1e9-8d99-80f4-aeae-fa51f57017e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓左右邊緣呈現不同角度。</li></ul><ul id="4130c1e9-8d99-80d9-8dd2-dd5aef248a83" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使上方與下方的邊緣形成透視關係。</li></ul><p id="4130c1e9-8d99-8043-be6a-e22a6aec4dfc" class="" dir="auto"><strong>第三步：增加側面厚度</strong></p><ol type="1" id="4130c1e9-8d99-807b-9234-e850245ccb97" class="numbered-list" start="1" dir="auto"><li>複製正面圖形。</li></ol><ol type="1" id="4130c1e9-8d99-8016-b55a-d906f93f5ce5" class="numbered-list" start="2" dir="auto"><li>將複製圖層往同一方向位移。</li></ol><ol type="1" id="4130c1e9-8d99-80e4-86f0-e42bd0a5d568" class="numbered-list" start="3" dir="auto"><li>連接兩個圖形的對應邊緣。</li></ol><ol type="1" id="4130c1e9-8d99-80b7-934e-fc26ac367732" class="numbered-list" start="4" dir="auto"><li>側面使用較深的顏色。</li></ol><p id="4130c1e9-8d99-80b6-bd15-c04b1189ebf7" class="" dir="auto">這樣就能讓原本的平面圖片看起來像有厚度的物體。</p><p id="4130c1e9-8d99-80dd-917c-e87dd8f136a3" class="" dir="auto"><strong>第四步：加入陰影</strong></p><p id="4130c1e9-8d99-8081-b926-eea9f185f633" class="" dir="auto">在物件下方或側邊增加陰影，並讓陰影方向與光源一致，使物件更有落地感。</p><h3 id="4130c1e9-8d99-8021-a736-c6ac689b2c3b" class="" dir="auto">4. 文字的立體化方式</h3><table id="4130c1e9-8d99-8088-9216-dd6732a8dc09" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-8051-be57-d99b2f378e33" dir="ltr"><th id="OoLv" class="simple-table-header-color simple-table-header">技法</th><th id="=b:?" class="simple-table-header-color simple-table-header">英文名稱</th><th id="P{Ub" class="simple-table-header-color simple-table-header">操作方式與效果</th></tr></thead><tbody><tr id="4130c1e9-8d99-80b9-81bb-dda64d919a4a" dir="ltr"><td id="OoLv" class="">文字擠出</td><td id="=b:?" class="">Extruded Typography</td><td id="P{Ub" class="">複製文字並向同一方向位移，形成側面厚度</td></tr><tr id="4130c1e9-8d99-8074-b943-c5cbaff50008" dir="ltr"><td id="OoLv" class="">透視變形</td><td id="=b:?" class="">Perspective Warp</td><td id="P{Ub" class="">改變文字形狀，使其像印在斜面上</td></tr><tr id="4130c1e9-8d99-80ad-a494-e688ecd16a48" dir="ltr"><td id="OoLv" class="">斜切</td><td id="=b:?" class="">Shear</td><td id="P{Ub" class="">讓文字向某方向傾斜，增加速度感與方向性</td></tr><tr id="4130c1e9-8d99-800c-b022-d1d7c6fd16f6" dir="ltr"><td id="OoLv" class="">長陰影</td><td id="=b:?" class="">Long Shadow</td><td id="P{Ub" class="">延伸文字陰影，模擬立體側面</td></tr></tbody></table><p id="4130c1e9-8d99-800e-b69e-f09f90f0da08" class="" dir="auto"><strong>需要注意：</strong></p><ul id="4130c1e9-8d99-8069-9e8d-d28d5fc7fd82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">單純旋轉文字，只是改變文字方向。</li></ul><ul id="4130c1e9-8d99-802c-8e11-d907f2705d02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">單純斜切文字，主要是改變字形角度。</li></ul><ul id="4130c1e9-8d99-807e-918b-f7bb549066c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">如果希望看起來像立體字，還需要側面厚度、明暗或陰影。</li></ul><h3 id="4130c1e9-8d99-8054-8891-fb1c32d2c800" class="" dir="auto">5. 如何呈現像骨牌一樣直立的方體？</h3><p id="4130c1e9-8d99-8065-9401-e72aa8dd0deb" class="" dir="auto">如果想讓多張圖片像骨牌一樣直立排列，需要特別注意以下五點：</p><ol type="1" id="4130c1e9-8d99-80ba-aa28-c87ed950951f" class="numbered-list" start="1" dir="auto"><li><strong>底部要有落地感：</strong> 讓物件底部與共同基準線或地面產生關係。</li></ol><ol type="1" id="4130c1e9-8d99-802a-91b1-c2a21edd05c1" class="numbered-list" start="2" dir="auto"><li><strong>側面要有厚度：</strong> 露出側邊，讓觀眾理解它是立體物件，而不是一張紙。</li></ol><ol type="1" id="4130c1e9-8d99-8061-a125-ce5c4e29d8b3" class="numbered-list" start="3" dir="auto"><li><strong>透視方向要一致：</strong> 多個物件的側面及遠近關係應遵循相同的空間邏輯。</li></ol><ol type="1" id="4130c1e9-8d99-802a-a299-e36a49fa144d" class="numbered-list" start="4" dir="auto"><li><strong>建立前後關係：</strong> 利用遮擋、大小差異及位置表現遠近。</li></ol><ol type="1" id="4130c1e9-8d99-80c1-a60a-fca73303e91d" class="numbered-list" start="5" dir="auto"><li><strong>陰影方向要統一：</strong> 讓所有物件遵循相同的光源方向。</li></ol><p id="4130c1e9-8d99-80d4-8354-fc6fcf6393f1" class="" dir="auto">如果希望呈現一整排骨牌，不一定要讓每張骨牌都完全相同，但角度、厚度及光源仍需保持合理的一致性。</p><hr id="4130c1e9-8d99-80f0-8af4-e2bc2130be38" dir="auto"/><h2 id="4130c1e9-8d99-80ef-85d2-e638239dbe17" class="" dir="auto">九、參考作品的立體感：兩種不同的構成方式</h2><p id="4130c1e9-8d99-80b4-89a2-d4587f3b2458" class="" dir="auto">根據提供的《Les Printemps de Sévelin 25》整體視覺圖，可以將作品中的立體效果分成兩種主要形式。</p><h3 id="4130c1e9-8d99-80e9-9056-cc403e301f22" class="" dir="auto">A. 左側主視覺：人物疊合形成空間深度</h3><p id="4130c1e9-8d99-8041-a7b7-f5d7abf74954" class="" dir="auto">這部分並不是以方體為主要構成，而是利用人物影像之間的前後關係建立空間。</p><p id="4130c1e9-8d99-80ce-8c1e-f28002904d15" class="" dir="auto"><strong>主要特徵：</strong></p><ul id="4130c1e9-8d99-80a6-8d63-fd77af69eadc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">前景人物尺寸較大，成為主要視覺焦點。</li></ul><ul id="4130c1e9-8d99-80d5-8f22-cba263da334e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中景人物穿插在主角周圍，部分被遮擋。</li></ul><ul id="4130c1e9-8d99-8030-8370-c57034bc1ef2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景人物與其他影像重疊，形成豐富的背景層次。</li></ul><ul id="4130c1e9-8d99-8031-af3a-e49031a14d95" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人物的大小、方向及位置不完全相同。</li></ul><p id="4130c1e9-8d99-8072-8413-c8eaf740a5d5" class="" dir="auto"><strong>製作方式：</strong></p><ol type="1" id="4130c1e9-8d99-8070-9023-ee692ce59468" class="numbered-list" start="1" dir="auto"><li>準備不同動作、不同角度的人物照片。</li></ol><ol type="1" id="4130c1e9-8d99-807c-b3bd-fc0687b90f52" class="numbered-list" start="2" dir="auto"><li>將人物去背，分離成獨立圖層。</li></ol><ol type="1" id="4130c1e9-8d99-8021-a90c-c374d549bc66" class="numbered-list" start="3" dir="auto"><li>安排前景、中景與背景。</li></ol><ol type="1" id="4130c1e9-8d99-803e-b65a-d27cb885e279" class="numbered-list" start="4" dir="auto"><li>利用人物彼此遮擋建立空間關係。</li></ol><ol type="1" id="4130c1e9-8d99-80a8-964c-e3bb14256a2d" class="numbered-list" start="5" dir="auto"><li>加入色彩及明暗差異，避免人物重疊後失去辨識度。</li></ol><p id="4130c1e9-8d99-8003-b0e5-d0a8c0997e22" class="" dir="auto">人物去背後，可以自由調整位置、大小及旋轉角度，讓原本獨立的照片形成一個完整的視覺場景。</p><h3 id="4130c1e9-8d99-80c8-baaa-d53f7672d809" class="" dir="auto">B. 右下方小圖卡：傾斜排列形成空間延伸</h3><p id="4130c1e9-8d99-802e-b039-d1d9ce4ce365" class="" dir="auto">這部分更接近直立骨牌或立體方塊的視覺效果。</p><p id="4130c1e9-8d99-8069-b107-c40202bdea9e" class="" dir="auto"><strong>主要特徵：</strong></p><ul id="4130c1e9-8d99-800f-94cf-e2774657263b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每張圖卡具有不同的旋轉角度。</li></ul><ul id="4130c1e9-8d99-8035-97fb-ee7b21362ff6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖卡之間有前後錯位及部分重疊。</li></ul><ul id="4130c1e9-8d99-80c1-928c-d7c90c089f85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖卡大小及位置有所變化。</li></ul><ul id="4130c1e9-8d99-80fb-8fd1-c880d975833f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體沿著斜向排列，形成視覺延伸感。</li></ul><p id="4130c1e9-8d99-8023-897a-dda037620243" class="" dir="auto">這種效果可以稱為透視式排列或立體錯位構圖，但不代表每張卡片都經過真正的三維建模。</p><p id="4130c1e9-8d99-80ce-a7f8-c8c67f8bbaeb" class="" dir="auto"><strong>製作方式：</strong></p><ol type="1" id="4130c1e9-8d99-804f-9660-f34b571b58af" class="numbered-list" start="1" dir="auto"><li>先決定所有圖卡共同的透視方向。</li></ol><ol type="1" id="4130c1e9-8d99-80b2-b41a-fdae4869ca99" class="numbered-list" start="2" dir="auto"><li>調整每張圖卡的旋轉角度與位置。</li></ol><ol type="1" id="4130c1e9-8d99-8087-9140-f288671cc5e5" class="numbered-list" start="3" dir="auto"><li>讓圖卡沿著斜線排列。</li></ol><ol type="1" id="4130c1e9-8d99-807e-89d9-fe9cf63106bd" class="numbered-list" start="4" dir="auto"><li>利用遮擋及大小變化建立前後關係。</li></ol><ol type="1" id="4130c1e9-8d99-804b-bd61-c90635191287" class="numbered-list" start="5" dir="auto"><li>若需要真正的方體效果，再增加側面厚度與陰影。</li></ol><h3 id="4130c1e9-8d99-8076-aa76-d797275c320e" class="" dir="auto">C. 兩種立體效果的差異</h3><table id="4130c1e9-8d99-804b-985a-c1eae50d1f3b" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-803b-b124-f08922b10d6c" dir="ltr"><th id="}uRR" class="simple-table-header-color simple-table-header">比較項目</th><th id="&lt;sQD" class="simple-table-header-color simple-table-header">人物疊合</th><th id="V{xM" class="simple-table-header-color simple-table-header">立體圖卡排列</th></tr></thead><tbody><tr id="4130c1e9-8d99-8012-8d52-d2e244f8538d" dir="ltr"><td id="}uRR" class="">主要方式</td><td id="&lt;sQD" class="">去背、疊合、遮擋</td><td id="V{xM" class="">旋轉、透視、錯位</td></tr><tr id="4130c1e9-8d99-8066-ba36-c8eb51010e27" dir="ltr"><td id="}uRR" class="">立體來源</td><td id="&lt;sQD" class="">人物前後關係</td><td id="V{xM" class="">物件角度與側面厚度</td></tr><tr id="4130c1e9-8d99-801c-97d0-d98813d44e6a" dir="ltr"><td id="}uRR" class="">空間效果</td><td id="&lt;sQD" class="">豐富、複雜、具有層次</td><td id="V{xM" class="">延伸、排列、具有方向性</td></tr><tr id="4130c1e9-8d99-800c-ac7b-c732d5494378" dir="ltr"><td id="}uRR" class="">適合用途</td><td id="&lt;sQD" class="">人物主視覺、拼貼海報</td><td id="V{xM" class="">圖卡、文字、方體、資訊展示</td></tr></tbody></table><hr id="4130c1e9-8d99-802c-a4f3-e93041435d4d" dir="auto"/><h2 id="4130c1e9-8d99-8028-bdd0-c61402498e62" class="" dir="auto">十、立體設計的實際操作工具</h2><table id="4130c1e9-8d99-80d2-8ffb-f1be50c929d3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-809f-8fe7-d844b30cbb0a" dir="ltr"><th id="]^ut" class="simple-table-header-color simple-table-header">工具</th><th id="b@]C" class="simple-table-header-color simple-table-header">適合的操作</th></tr></thead><tbody><tr id="4130c1e9-8d99-8060-8200-db8419194fbe" dir="ltr"><td id="]^ut" class="">Canva</td><td id="b@]C" class="">基礎旋轉、陰影、圖片疊合、立體素材</td></tr><tr id="4130c1e9-8d99-807b-a8b4-eadc703bf5ef" dir="ltr"><td id="]^ut" class="">Photoshop</td><td id="b@]C" class="">人物去背、透視變形、自由變形、圖層與陰影</td></tr><tr id="4130c1e9-8d99-8032-a4e2-ece8125363f5" dir="ltr"><td id="]^ut" class="">Illustrator</td><td id="b@]C" class="">向量圖形、立體文字、透視網格</td></tr><tr id="4130c1e9-8d99-8008-a3bf-c65e3d283f21" dir="ltr"><td id="]^ut" class="">Blender</td><td id="b@]C" class="">真正建立方體、骨牌與三維場景</td></tr></tbody></table><h3 id="4130c1e9-8d99-803d-a036-c5ee7836b6f3" class="" dir="auto">1. Canva</h3><p id="4130c1e9-8d99-801c-96b6-e358ee88e3db" class="" dir="auto">適合初學者練習：</p><ul id="4130c1e9-8d99-8055-93e2-cf641dbfaece" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人物去背。</li></ul><ul id="4130c1e9-8d99-8004-8835-f732cfeb1181" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片旋轉及縮放。</li></ul><ul id="4130c1e9-8d99-80b7-8b0a-d1869ab77bea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖層前後順序。</li></ul><ul id="4130c1e9-8d99-8076-9eac-d20ecb22149f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">陰影效果。</li></ul><ul id="4130c1e9-8d99-8095-b17f-c878d79b0938" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片重複排列。</li></ul><p id="4130c1e9-8d99-80d6-9af0-de7b03abf626" class="" dir="auto">若想模擬立體圖卡，可以使用圖片複製、位移、深色側面及陰影的方式手動製作。</p><h3 id="4130c1e9-8d99-8073-9633-f87b96fc2646" class="" dir="auto">2. Photoshop</h3><p id="4130c1e9-8d99-80da-99fa-e847791adacd" class="" dir="auto">適合：</p><ul id="4130c1e9-8d99-8054-bdac-d1fef3259c84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人物精細去背。</li></ul><ul id="4130c1e9-8d99-8073-837a-c6c37c06b657" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透視變形。</li></ul><ul id="4130c1e9-8d99-809d-9381-cce2cf32462d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自由變形。</li></ul><ul id="4130c1e9-8d99-803f-8268-edf675808e3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖片拼貼。</li></ul><ul id="4130c1e9-8d99-805c-9625-f67ed12008d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖層遮擋。</li></ul><ul id="4130c1e9-8d99-80e7-848d-f837db9728bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">光影與陰影調整。</li></ul><p id="4130c1e9-8d99-8044-8251-ce35886f9b57" class="" dir="auto">若需要精準控制圖片四個角的角度，Photoshop 會比 Canva 更方便。</p><h3 id="4130c1e9-8d99-80fa-9d78-d37ad5abc1df" class="" dir="auto">3. Illustrator</h3><p id="4130c1e9-8d99-8036-adf9-d482025ee203" class="" dir="auto">適合：</p><ul id="4130c1e9-8d99-800c-a494-fa0bfdb4711c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">向量文字與圖形。</li></ul><ul id="4130c1e9-8d99-80f7-883f-c6bb6b730e9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">立體文字擠出。</li></ul><ul id="4130c1e9-8d99-80f8-a556-cf5018baee6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透視網格。</li></ul><ul id="4130c1e9-8d99-8021-bbf5-c0b80ee63a75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">精準控制幾何圖形。</li></ul><ul id="4130c1e9-8d99-8051-9a1d-d0e7fb4df216" class="bulleted-list" dir="auto"><li style="list-style-type:disc">製作可縮放的平面設計元素。</li></ul><h3 id="4130c1e9-8d99-8090-b2b6-c39a364ee73b" class="" dir="auto">4. Blender</h3><p id="4130c1e9-8d99-8067-8e2b-f14f4c733d03" class="" dir="auto">適合真正建立三維物件及空間：</p><ul id="4130c1e9-8d99-80e1-9ec8-f8c872f88210" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立方體與骨牌。</li></ul><ul id="4130c1e9-8d99-809c-8909-cb68f27f87d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調整攝影機角度。</li></ul><ul id="4130c1e9-8d99-80b6-96c2-cfc3419383c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">控制光源及陰影。</li></ul><ul id="4130c1e9-8d99-8006-9c45-c0f3af0879ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立物件排列與空間場景。</li></ul><hr id="4130c1e9-8d99-8045-8833-cb2558ce75c3" dir="auto"/><h2 id="4130c1e9-8d99-8054-b1f2-fc87c6547de1" class="" dir="auto">十一、立體效果融入排版的四個原則</h2><p id="4130c1e9-8d99-8008-a578-c9734152b39e" class="" dir="auto">立體效果不應只是裝飾，而是可以成為版面構圖的一部分。</p><h3 id="4130c1e9-8d99-80d6-9bad-dbdc805896a8" class="" dir="auto">1. 前後層次（Depth &amp; Layering）</h3><p id="4130c1e9-8d99-80de-a9b6-f4c475ddb43a" class="" dir="auto">利用遮擋、大小及清晰度建立遠近關係。</p><h3 id="4130c1e9-8d99-8067-895f-fdf9b1f6eee3" class="" dir="auto">2. 空間方向（Spatial Direction）</h3><p id="4130c1e9-8d99-803c-aee2-c2fab8541615" class="" dir="auto">利用透視、旋轉與排列方向建立空間感。</p><h3 id="4130c1e9-8d99-80b3-997f-ddc7898536a2" class="" dir="auto">3. 厚度表現（Extrusion）</h3><p id="4130c1e9-8d99-8006-90c5-ee200ecd7648" class="" dir="auto">利用側面、陰影及明暗讓平面產生體積。</p><h3 id="4130c1e9-8d99-8014-b689-eef793d4cf12" class="" dir="auto">4. 元素穿插（Overlapping）</h3><p id="4130c1e9-8d99-804d-89ae-d7405b7a504f" class="" dir="auto">讓文字與圖片互相遮擋，打破單純平面排列。</p><p id="4130c1e9-8d99-8092-b8f5-e012df49f3fa" class="" dir="auto">這些技法可以同時使用，但需要注意視覺焦點，避免所有元素都過度突出。</p><hr id="4130c1e9-8d99-80be-b3c3-cf248da4d982" dir="auto"/><h2 id="4130c1e9-8d99-80b6-a0f1-c6ee2467bb07" class="" dir="auto">十二、作品評價與設計獎項比較</h2><h3 id="4130c1e9-8d99-802b-ac05-cb39d48fbede" class="" dir="auto">1. 與《Jingisukan Anbe》的比較</h3><p id="4130c1e9-8d99-809c-a208-ce7e72005de7" class="" dir="auto">先前討論曾以 2025 年臺北設計獎視覺傳達類金獎作品《Jingisukan Anbe》作為比較對象。</p><p id="4130c1e9-8d99-8026-a0b1-f734c0d5caa4" class="" dir="auto">兩件作品的應用方向不同：</p><table id="4130c1e9-8d99-80cb-b1ec-ca07331ff53c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-8055-9cb6-ed8cce5dc3cf" dir="ltr"><th id="AS^I" class="simple-table-header-color simple-table-header">比較項目</th><th id="vA[J" class="simple-table-header-color simple-table-header">Les Printemps de Sévelin 25</th><th id="FJT=" class="simple-table-header-color simple-table-header">Jingisukan Anbe</th></tr></thead><tbody><tr id="4130c1e9-8d99-8019-b83a-edc70fbffc8b" dir="ltr"><td id="AS^I" class="">設計主題</td><td id="vA[J" class="">當代舞蹈節視覺識別</td><td id="FJT=" class="">成吉思汗烤肉餐廳品牌識別</td></tr><tr id="4130c1e9-8d99-80b9-800a-dfa1b6ad0102" dir="ltr"><td id="AS^I" class="">核心概念</td><td id="vA[J" class="">將舞蹈原理轉化為視覺語言</td><td id="FJT=" class="">延續品牌記憶並建立新的品牌形象</td></tr><tr id="4130c1e9-8d99-8099-b048-d37f890713cd" dir="ltr"><td id="AS^I" class="">主要應用</td><td id="vA[J" class="">海報、手冊、社群、影片、投影</td><td id="FJT=" class="">品牌識別、空間、招牌、商品包裝</td></tr><tr id="4130c1e9-8d99-8054-b9c1-c844137df4da" dir="ltr"><td id="AS^I" class="">應用情境</td><td id="vA[J" class="">特定活動及活動體驗</td><td id="FJT=" class="">餐廳日常營運與消費體驗</td></tr><tr id="4130c1e9-8d99-802b-b1ab-c63726866989" dir="ltr"><td id="AS^I" class="">主要優勢</td><td id="vA[J" class="">視覺概念創新、跨媒介延伸</td><td id="FJT=" class="">品牌整合、實際應用範圍</td></tr></tbody></table><h3 id="4130c1e9-8d99-80e5-91b6-f5e01177c0a2" class="" dir="auto">2. 應用性比較</h3><p id="4130c1e9-8d99-8080-814b-c0f4a999ad15" class="" dir="auto">《Les Printemps de Sévelin 25》的設計成果主要服務於舞蹈節宣傳及活動體驗，透過不同媒介維持一致的視覺識別。</p><p id="4130c1e9-8d99-8077-9bcb-e3c3174effba" class="" dir="auto">《Jingisukan Anbe》則進一步將品牌識別整合至餐廳空間、招牌、商品包裝及消費情境，使設計成果能持續融入日常生活。</p><p id="4130c1e9-8d99-80bc-bb4d-c3c111248b02" class="" dir="auto">因此，若從應用性及品牌整合的角度比較，後者展現了更廣泛且持續的實際應用情境。</p><p id="4130c1e9-8d99-80f8-a8be-fbce014671c5" class="" dir="auto">但這不代表舞蹈節作品只有宣傳功能。它也透過影片、投影及不同媒介延伸活動體驗。</p><h3 id="4130c1e9-8d99-8075-9a53-d288a4be9a8d" class="" dir="auto">3. 比較時應注意的地方</h3><p id="4130c1e9-8d99-8028-a88b-e0d1ebccc7c5" class="" dir="auto">不能直接將「活動宣傳」視為應用性不足。</p><p id="4130c1e9-8d99-8047-a220-c68b3f2453f6" class="" dir="auto">兩者的差異在於應用的性質與深度：</p><ul id="4130c1e9-8d99-80e5-91a6-def51d871784" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舞蹈節作品：以視覺傳達建立活動識別與體驗。</li></ul><ul id="4130c1e9-8d99-802f-9ff5-c8704acc01c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">餐廳品牌作品：以視覺識別整合品牌、空間及日常消費。</li></ul><p id="4130c1e9-8d99-80a4-9803-c0e1ba8e2df6" class="" dir="auto">因此，這比較的是兩種設計成果的應用情境，而不是直接判定哪件作品的設計品質較高。</p><hr id="4130c1e9-8d99-8040-9bd0-db9d2312244e" dir="auto"/><h2 id="4130c1e9-8d99-8078-8c90-ffe4dc2f7aa8" class="" dir="auto">十三、設計技巧與適用概念整理</h2><p id="4130c1e9-8d99-80ca-b757-f2c9ab5a66f9" class="" dir="auto">以下整理前面討論過的設計技法，以及它們可以傳達的視覺感受。</p><table id="4130c1e9-8d99-806b-b251-d54e8ef72206" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-80d6-b813-cff0892f7f09" dir="ltr"><th id="GAG|" class="simple-table-header-color simple-table-header">設計技法</th><th id="Ot|Z" class="simple-table-header-color simple-table-header">英文術語</th><th id="gVe`" class="simple-table-header-color simple-table-header">可能傳達的概念</th></tr></thead><tbody><tr id="4130c1e9-8d99-804c-b459-c9ed57d7124b" dir="ltr"><td id="GAG|" class="">重疊構圖</td><td id="Ot|Z" class="">Overlapping Composition</td><td id="gVe`" class="">複雜、多元、衝突、融合</td></tr><tr id="4130c1e9-8d99-804c-bbd2-f09bb931b6e1" dir="ltr"><td id="GAG|" class="">動態排版</td><td id="Ot|Z" class="">Dynamic Layout</td><td id="gVe`" class="">速度、節奏、流動、自由</td></tr><tr id="4130c1e9-8d99-80c3-bd3f-cc19218c8f21" dir="ltr"><td id="GAG|" class="">高彩度配色</td><td id="Ot|Z" class="">High-Chroma Color Palette</td><td id="gVe`" class="">活力、實驗性、鮮明、吸睛</td></tr><tr id="4130c1e9-8d99-800a-86ae-dd3ecf84ef8b" dir="ltr"><td id="GAG|" class="">圖像重複</td><td id="Ot|Z" class="">Image Repetition</td><td id="gVe`" class="">節奏、連續、群體、擴散</td></tr><tr id="4130c1e9-8d99-8038-a991-d2de38b739fe" dir="ltr"><td id="GAG|" class="">非對稱構圖</td><td id="Ot|Z" class="">Asymmetrical Composition</td><td id="gVe`" class="">自由、不平衡、實驗性</td></tr><tr id="4130c1e9-8d99-8010-9b37-cd7dd1c18fa1" dir="ltr"><td id="GAG|" class="">視覺層級</td><td id="Ot|Z" class="">Visual Hierarchy</td><td id="gVe`" class="">主次、資訊優先順序</td></tr><tr id="4130c1e9-8d99-8041-bec1-d44884452c69" dir="ltr"><td id="GAG|" class="">非對稱平衡</td><td id="Ot|Z" class="">Asymmetrical Balance</td><td id="gVe`" class="">不對稱但協調的視覺重量</td></tr><tr id="4130c1e9-8d99-8079-9732-e625a665368b" dir="ltr"><td id="GAG|" class="">疏密對比</td><td id="Ot|Z" class="">Contrast of Density</td><td id="gVe`" class="">節奏、層次、視覺張力</td></tr><tr id="4130c1e9-8d99-8003-b4ef-e4062926bc32" dir="ltr"><td id="GAG|" class="">透視變形</td><td id="Ot|Z" class="">Perspective Distortion</td><td id="gVe`" class="">空間深度、方向</td></tr><tr id="4130c1e9-8d99-8080-ab07-e47c87ea4da9" dir="ltr"><td id="GAG|" class="">立體擠出</td><td id="Ot|Z" class="">Extrusion</td><td id="gVe`" class="">厚度、體積感</td></tr><tr id="4130c1e9-8d99-806e-9406-f4520e85a84e" dir="ltr"><td id="GAG|" class="">長陰影</td><td id="Ot|Z" class="">Long Shadow</td><td id="gVe`" class="">立體感、空間延伸</td></tr><tr id="4130c1e9-8d99-80bf-9bf7-f00939ec236a" dir="ltr"><td id="GAG|" class="">空間構成</td><td id="Ot|Z" class="">Spatial Composition</td><td id="gVe`" class="">前後關係、距離、空間層次</td></tr></tbody></table><h3 id="4130c1e9-8d99-80e8-8ad9-fc9afe0aec5c" class="" dir="auto">不同技法適合的設計主題</h3><table id="4130c1e9-8d99-80b8-b8e0-dfd08919ad30" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="4130c1e9-8d99-803b-b950-e876aa5929a2" dir="ltr"><th id=":|iD" class="simple-table-header-color simple-table-header">設計技法</th><th id="SP{O" class="simple-table-header-color simple-table-header">適合延伸的概念</th></tr></thead><tbody><tr id="4130c1e9-8d99-8090-8e5b-c746211706f1" dir="ltr"><td id=":|iD" class="">重疊構圖</td><td id="SP{O" class="">多元文化、人物關係、複雜情緒、衝突與融合</td></tr><tr id="4130c1e9-8d99-8016-b78e-d758d1a9f1a9" dir="ltr"><td id=":|iD" class="">動態排版</td><td id="SP{O" class="">運動、舞蹈、速度、音樂、科技</td></tr><tr id="4130c1e9-8d99-809b-81d9-fe3da6784659" dir="ltr"><td id=":|iD" class="">高彩度配色</td><td id="SP{O" class="">青春、活力、創新、娛樂、實驗性</td></tr><tr id="4130c1e9-8d99-8033-928c-c0206512507a" dir="ltr"><td id=":|iD" class="">圖像重複</td><td id="SP{O" class="">群體、連續性、傳播、累積、過程</td></tr><tr id="4130c1e9-8d99-8018-9ed8-fe731fb579bc" dir="ltr"><td id=":|iD" class="">非對稱構圖</td><td id="SP{O" class="">自由、突破、衝突、變化</td></tr><tr id="4130c1e9-8d99-80ee-9fae-c0258020c513" dir="ltr"><td id=":|iD" class="">疏密對比</td><td id="SP{O" class="">節奏、聚散、情緒變化</td></tr><tr id="4130c1e9-8d99-80e9-80cf-c838e163054d" dir="ltr"><td id=":|iD" class="">透視變形</td><td id="SP{O" class="">空間、未來、視角轉換、立體物件</td></tr><tr id="4130c1e9-8d99-806a-a07c-c1ae4adcbf81" dir="ltr"><td id=":|iD" class="">立體擠出</td><td id="SP{O" class="">力量、厚度、存在感、視覺焦點</td></tr></tbody></table><p id="4130c1e9-8d99-8097-b6b4-c08a1196f2ad" class="" dir="auto"><strong>重要提醒：</strong> 同一種設計技法可以用來傳達不同概念，實際效果取決於色彩、材質、元素密度及排列方式。不能只憑技法名稱，就直接認定它一定代表某種情緒。</p><hr id="4130c1e9-8d99-80fa-9f05-cd42e15b06aa" dir="auto"/><h2 id="4130c1e9-8d99-80ae-9d08-f88b5ec17eed" class="" dir="auto">十四、整體分析結論</h2><p id="4130c1e9-8d99-801d-b09f-e18e5bf95ba2" class="" dir="auto">《Les Printemps de Sévelin 25》最值得學習的地方，在於它並不是依靠單一視覺特效吸引注意，而是將色彩、圖片、文字、構圖及空間關係整合成一套完整的視覺系統。</p><h3 id="4130c1e9-8d99-80d3-b9be-cc18df1a5939" class="" dir="auto">作品的主要設計特色</h3><ol type="1" id="4130c1e9-8d99-8081-8d13-da1a40cf8d5a" class="numbered-list" start="1" dir="auto"><li><strong>概念轉譯：</strong> 將舞蹈中的重力、平衡、張力、流動及空間結構轉化為視覺語言。</li></ol><ol type="1" id="4130c1e9-8d99-80f1-9704-eb9e7f8972df" class="numbered-list" start="2" dir="auto"><li><strong>生成式圖像語言：</strong> 透過重複、放大、縮小、旋轉及疊合，建立能夠延伸至不同媒介的視覺系統。</li></ol><ol type="1" id="4130c1e9-8d99-80c7-a996-eb114c5f4030" class="numbered-list" start="3" dir="auto"><li><strong>色彩對比：</strong> 使用螢光粉紅與黃色建立鮮明的品牌識別。</li></ol><ol type="1" id="4130c1e9-8d99-801b-82cf-fbca39f86cd7" class="numbered-list" start="4" dir="auto"><li><strong>字體分工：</strong> 透過簡潔、較細的字體降低文字重量，避免與人物影像互相競爭。</li></ol><ol type="1" id="4130c1e9-8d99-8071-a879-f48e6d2d29d7" class="numbered-list" start="5" dir="auto"><li><strong>視覺層級：</strong> 透過圖片大小差異，建立主要與次要視覺。</li></ol><ol type="1" id="4130c1e9-8d99-80e8-8390-e1bcadc1bf0a" class="numbered-list" start="6" dir="auto"><li><strong>非對稱平衡：</strong> 不追求元素平均分布，而是利用文字、圖片及留白調整整體視覺重量。</li></ol><ol type="1" id="4130c1e9-8d99-80d1-af2e-c4ba00a00020" class="numbered-list" start="7" dir="auto"><li><strong>疏密節奏：</strong> 透過圖片集中、分散與間距變化，使靜態畫面具有動態感。</li></ol><ol type="1" id="4130c1e9-8d99-803f-8cf5-c0e7343fcd5d" class="numbered-list" start="8" dir="auto"><li><strong>空間構成：</strong> 利用人物去背疊合、前後遮擋及圖卡錯位，讓平面產生空間深度。</li></ol><h3 id="4130c1e9-8d99-804b-9fff-d3ab78c0e4e6" class="" dir="auto">最值得實際練習的技巧</h3><p id="4130c1e9-8d99-809e-a02e-dd2bdfc728de" class="" dir="auto">若要將這件作品的設計方法應用到自己的排版練習，建議優先掌握：</p><ul id="4130c1e9-8d99-8068-8175-ecb62164363c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>圖片大小層級：</strong> 練習如何安排主圖、中圖與小圖。</li></ul><ul id="4130c1e9-8d99-80c6-8642-e4ffb09c00de" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>非對稱平衡：</strong> 練習如何讓圖片集中在一側，同時利用文字及留白平衡另一側。</li></ul><ul id="4130c1e9-8d99-8015-840a-f33dae0ef0c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>疏密節奏：</strong> 練習圖片的集中、分散及間距變化。</li></ul><ul id="4130c1e9-8d99-80b5-b9ed-c9f9043cc76c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>人物去背疊合：</strong> 練習建立前景、中景與背景。</li></ul><ul id="4130c1e9-8d99-800e-918b-fcc3ebcfe9fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>透視圖卡排列：</strong> 練習旋轉、錯位、遮擋與側面厚度。</li></ul><p id="4130c1e9-8d99-8016-8d2b-e22a37eebd99" class="" dir="auto"><strong>最核心的設計觀念：</strong></p><p id="4130c1e9-8d99-8071-acf2-cf46a337c03c" class="" dir="auto">好的平面設計不只是將元素放進版面，而是控制元素之間的關係。</p><p id="4130c1e9-8d99-80f3-90be-ee2dbbdd7da0" class="" dir="auto">圖片大小決定視覺層級，圖片位置決定視覺重心，疏密變化決定觀看節奏，色彩與字體決定視覺重量，而透視與遮擋則能讓平面產生空間感。</p><p id="4130c1e9-8d99-80ac-b4ea-f7617a52e41d" class="" dir="auto">當這些元素彼此配合時，即使沒有真正建立三維模型，也能讓平面作品呈現豐富的立體層次與動態感。</p><h1 id="4130c1e9-8d99-80fa-bdfd-d584cb9ebef5" class="block-color-pink_background" data-notion-highlight="pink_background" dir="auto">生成圖卡</h1><figure id="4130c1e9-8d99-8027-9c24-ded46f9c8325" class="image" data-notion-image="21e5682f-67e7-430f-87e9-d2f493b3da77.png" dir="ltr"><a href="21e5682f-67e7-430f-87e9-d2f493b3da77.png"><img style="width:703.984375px" src="21e5682f-67e7-430f-87e9-d2f493b3da77.png"/></a></figure><h1 id="4130c1e9-8d99-8096-8572-cca94d66aaff" class="block-color-pink_background" data-notion-highlight="pink_background" dir="auto">AI討論對話連結（對話有上限分成三段）</h1><p id="4130c1e9-8d99-80d2-88c8-fdbf7c98fb75" class="" dir="auto"><a href="https://chatgpt.com/share/6af17968-de10-83ee-bacb-a59086f323bf">https://chatgpt.com/share/6af17968-de10-83ee-bacb-a59086f323bf</a></p><p id="4130c1e9-8d99-801b-9efc-cbe9bb88bc5d" class="" dir="auto"><a href="https://chatgpt.com/share/6af17940-7d70-83e8-abf5-14fe00dce7fb">https://chatgpt.com/share/6af17940-7d70-83e8-abf5-14fe00dce7fb</a></p><p id="4130c1e9-8d99-8038-91b5-cbe99085a122" class="" dir="auto"><a href="https://chatgpt.com/share/6af1791c-7aa0-83ee-a468-38c1ffb80f5c">https://chatgpt.com/share/6af1791c-7aa0-83ee-a468-38c1ffb80f5c</a></p><h1 id="4130c1e9-8d99-8027-bc6d-e2edeee0706b" class="block-color-pink_background" data-notion-highlight="pink_background" dir="auto">AI討論心得</h1><p id="4130c1e9-8d99-8031-b404-f829630c37c4" class="" dir="auto">在這次的討論我選擇了瑞士舞蹈節的視覺呈現作為討論的目標，在看設計作品時他從一眾作品中靠色彩脫穎而出吸引了我的注意，原先單看概念圖時不知道想表現的重點是什麼，經過自己想法的表達與AI的回饋，更加補足了對這個作品的設計與概念理解，並能夠從對話中自己思考排版的用意，像是為什麼要重複將同樣的圖排在一起、設計理念中的五大編舞原則是如何透過平面的設計呈現出來，把自己的思考加上AI的統整，從這個作品中學到不少知識。其中這個作品我最喜歡的是對於立體感的呈現，也有詢問AI如何實際操作達成，但自己嘗試了一下發現Canva在這部分功能不夠完善難以做到，希望未來會學習使用PS或增加Canva功能讓我能實踐學習。</p><h1 id="4130c1e9-8d99-8036-91dd-c9838597e9cc" class="block-color-pink_background" data-notion-highlight="pink_background" dir="auto">設計成果與心得</h1><p id="4130c1e9-8d99-8045-9d88-df07a81d0874" class="" dir="auto">下面兩圖是我先和chatgpt討論生成的成品，因為標題的部分有點跑偏，我使用canva把原本的標題大概遮蓋掉後重新放上預想的標題，再請AI幫我把標題生成成像是貼在地面的設計，使用明顯的紅藍對比創造出夏季清新與慶典熱鬧的感覺。因為canva在修改形體沒有太多功能，本來想要重新照圖設計一張發現有點困難，於是決定採用最上面這張的設計。因為想模仿元作品這種使用空間概念的手法，但使用平面照片堆疊的話好像不太適合夏日祭典的主題，於是從我平常有在聽的歌曲封面做參考，使用色塊做出物體，並像是在看模型一樣建立出俯視的立體感，再用標題放在地上做出特殊的設計以及進一步凸顯空間立體感。美中不足的是我認為生成的圖片還沒有達到我想像中的畫面，應該做出攤販並排一列更符合祭典，但生成圖片的次數沒了便只能從這版做些微的調整。</p><p id="4130c1e9-8d99-803d-8903-ca8f2a250ec6" class="" dir="auto">從這個設計練習中對於取色的使用更有學習，而不是隨意挑好看的顏色就做搭配，更多希望做的是「有意義的設計」而不是只為了美觀。雖然沒有手動設計作品，也從原本的範例和概念的構思中學到細節，像是取用主要色，剩下都交給元圖的明暗關係或黑白色做對比、不同的排版可以達到的效果也不同，甚至同樣的排版只要微調也能得到不一樣的視覺感受。</p><figure id="4130c1e9-8d99-804d-b03d-d76c99c55ae0" class="image" data-notion-image="Gemini_Generated_Image_f963qef963qef963.jpg" dir="ltr"><a href="Gemini_Generated_Image_f963qef963qef963.jpg"><img style="width:432px" src="Gemini_Generated_Image_f963qef963qef963.jpg"/></a></figure><p id="4130c1e9-8d99-8078-a9a6-c3f45f6d8106" class="" dir="auto">
+</p><div id="4130c1e9-8d99-805b-9d27-ea04e504f46a" class="column-list" data-notion-column-list="" dir="auto"><div id="4130c1e9-8d99-80e6-86a7-cc8935f2429c" style="width:43.75%" class="column" data-notion-column-ratio="0.4375" dir="auto"><figure id="4130c1e9-8d99-8080-ac60-de72c6ed9e7c" class="image" data-notion-image="2bbe692f-bd21-48c4-ad0b-3d0361902a99.png" dir="ltr"><a href="2bbe692f-bd21-48c4-ad0b-3d0361902a99.png"><img style="width:288px" src="2bbe692f-bd21-48c4-ad0b-3d0361902a99.png"/></a></figure></div><div id="4130c1e9-8d99-80b7-bd35-cfaec2112c3e" style="width:56.25%" class="column" data-notion-column-ratio="0.5625" dir="auto"><figure id="4130c1e9-8d99-80fa-9a9c-fbdafa52b7d0" class="image" data-notion-image="a1c0a729-5e34-4bf2-9e86-6ac930e6cac9.png" dir="ltr"><a href="a1c0a729-5e34-4bf2-9e86-6ac930e6cac9.png"><img style="width:288px" src="a1c0a729-5e34-4bf2-9e86-6ac930e6cac9.png"/></a></figure></div></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
