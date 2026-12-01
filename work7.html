@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>設計比賽與作品討論</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="41a0c1e9-8d99-80d1-a0ba-ceaaea8b8a4f" class="page sans"><header><h1 class="page-title" dir="auto">設計比賽與作品討論</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-11-16T22:58">2026年11月16日 下午10:58</time></td></tr></tbody></table></header><div class="page-body"><h1 id="41a0c1e9-8d99-8001-812f-f6c09b3d7197" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">AI討論對話</h1><h1 id="41a0c1e9-8d99-809e-8c4f-fc7f8057dc45" class="" dir="auto">TISDC 2026 視覺設計企劃與作品討論紀錄</h1><h2 id="41a0c1e9-8d99-80db-a6d6-c9712b40764a" class="" dir="auto">主題：回收分類人員的隱形勞動</h2><hr id="41a0c1e9-8d99-80f6-881c-ff5be155ea96" dir="auto"/><h1 id="41a0c1e9-8d99-80fc-a485-ced61f98b676" class="" dir="auto">一、競賽背景與設計方向</h1><h2 id="41a0c1e9-8d99-8016-a5b6-f0f1456aa95f" class="" dir="auto">1. TISDC 競賽定位</h2><p id="41a0c1e9-8d99-8093-a07c-cc669892a743" class="" dir="auto">TISDC（Taiwan International Student Design Competition，台灣國際學生創意設計大賽）是以學生為對象的國際設計競賽，透過年度主題鼓勵參賽者以不同設計領域回應當代議題。</p><p id="41a0c1e9-8d99-8089-a3cf-f880a5cb4700" class="" dir="auto">本次討論聚焦於 <strong>2026 年視覺設計類</strong>，年度主題為：</p><p id="41a0c1e9-8d99-8084-a34a-c456e6f0a546" class="" dir="auto"><strong>RESILIENCE｜韌性</strong></p><p id="41a0c1e9-8d99-80f9-a2b7-fbff3ff49a68" class="" dir="auto">韌性不單純代表承受壓力或恢復原狀，也可以延伸為：</p><ul id="41a0c1e9-8d99-80b5-ad03-d36c585ed32b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>適應（Adaptation）：</strong> 面對環境變化時調整自身狀態。</li></ul><ul id="41a0c1e9-8d99-8022-a607-e60016f2e567" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>修復（Recovery）：</strong> 面對破壞後重新建立平衡。</li></ul><ul id="41a0c1e9-8d99-80fb-8a6b-c2c6d1e04c0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>成長（Growth）：</strong> 從困境中產生新的可能。</li></ul><ul id="41a0c1e9-8d99-8033-866a-f9f1c243e58a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>包容（Inclusiveness）：</strong> 讓不同個體與群體能夠共同存在。</li></ul><ul id="41a0c1e9-8d99-80bd-84a9-e5f019d18164" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>永續（Sustainability）：</strong> 建立能夠長期維持的生活與環境系統。</li></ul><p id="41a0c1e9-8d99-8016-bf5d-fa9c52891039" class="" dir="auto">因此，視覺設計不必侷限於直接表現「堅強」、「復原」或「環境保護」，也可以透過社會批判、環境反思、觀點反轉與象徵性構圖，呈現韌性所涉及的結構性問題。</p><h2 id="41a0c1e9-8d99-80d9-8bf2-f6aeec59aa2c" class="" dir="auto">2. 視覺設計類評分方向</h2><p id="41a0c1e9-8d99-801d-9060-d9ec05b38ce0" class="" dir="auto">本次討論所整理的評分比例：</p><table id="41a0c1e9-8d99-80e7-a071-fa326032589d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41a0c1e9-8d99-80f1-a114-ff5099534495" dir="ltr"><th id="lt@z" class="simple-table-header-color simple-table-header">評分項目</th><th id="du:Y" class="simple-table-header-color simple-table-header">比例</th><th id="khBQ" class="simple-table-header-color simple-table-header">設計意義</th></tr></thead><tbody><tr id="41a0c1e9-8d99-809e-ab78-c87cc1d7963c" dir="ltr"><td id="lt@z" class="">創意</td><td id="du:Y" class="">50%</td><td id="khBQ" class="">是否具有獨特的概念切入點，以及有沒有透過設計形成新的觀點</td></tr><tr id="41a0c1e9-8d99-80f1-99e7-f63d887ae93a" dir="ltr"><td id="lt@z" class="">切題性</td><td id="du:Y" class="">30%</td><td id="khBQ" class="">是否能回應年度主題，並讓作品概念與主題產生連結</td></tr><tr id="41a0c1e9-8d99-80af-8d62-ca7143f4a0e8" dir="ltr"><td id="lt@z" class="">構圖與美感</td><td id="du:Y" class="">20%</td><td id="khBQ" class="">視覺組織、版面配置、色彩、形式與整體美感</td></tr></tbody></table><p id="41a0c1e9-8d99-8090-ab74-cf78cd35424a" class="" dir="auto">由於創意占有最高比例，因此作品不必只是提出一個實際可執行的解決方案，也可以透過概念設計讓觀眾重新理解某個議題。</p><p id="41a0c1e9-8d99-8043-ae0d-d7016a9764c8" class="" dir="auto">可採用的設計方向包括：</p><ol type="1" id="41a0c1e9-8d99-80b7-b3a4-e9adf7927b4c" class="numbered-list" start="1" dir="auto"><li><strong>議題倡議：</strong> 透過視覺傳達某個值得關注的社會或環境問題。</li></ol><ol type="1" id="41a0c1e9-8d99-80f5-81e8-c93b46b0078d" class="numbered-list" start="2" dir="auto"><li><strong>批判反思：</strong> 揭露日常生活中被忽略的問題，重新檢視既有觀念。</li></ol><ol type="1" id="41a0c1e9-8d99-80c8-93e3-ef4fd039f97d" class="numbered-list" start="3" dir="auto"><li><strong>觀點反轉：</strong> 改變觀眾原本看待問題的角度，產生新的理解。</li></ol><ol type="1" id="41a0c1e9-8d99-80d5-8cf4-cd4f1f08d39b" class="numbered-list" start="4" dir="auto"><li><strong>推測設計：</strong> 透過假設性情境，呈現某種社會或環境發展的可能。</li></ol><p id="41a0c1e9-8d99-8096-8421-ffd4bf3c9f0f" class="" dir="auto">對本作品而言，最適合採取的是「批判反思」與「觀點轉換」：不只是宣導民眾做好垃圾分類，而是讓觀眾意識到，回收成果背後存在被忽略的人力付出。</p><hr id="41a0c1e9-8d99-805b-8fea-da289f4256ff" dir="auto"/><h1 id="41a0c1e9-8d99-8007-b0a6-e1951a719232" class="" dir="auto">二、得獎作品分析與設計觀念</h1><h2 id="41a0c1e9-8d99-8080-92c4-c84f8154edcc" class="" dir="auto">1. 《最終的完美》：透過觀點反轉建立創意</h2><p id="41a0c1e9-8d99-80f0-9ae0-c6e71b0b49d5" class="" dir="auto">討論中曾以《最終的完美》作為概念型視覺設計的參考案例。</p><p id="41a0c1e9-8d99-80ef-a10c-c7b855a98374" class="" dir="auto">作品運用生物與人造物融合的方式，呈現環境污染可能造成的反轉結果：</p><ul id="41a0c1e9-8d99-8079-b5b5-cc30071dcd85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鳥類的腳與叉子結合。</li></ul><ul id="41a0c1e9-8d99-80ac-90f6-fbc12e3c18bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">水母的觸手與吸管結合。</li></ul><ul id="41a0c1e9-8d99-8018-8a61-d30c60e23f1e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以紅色作為醒目的視覺提示。</li></ul><ul id="41a0c1e9-8d99-8041-8816-e1f31df42a8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過簡潔的平面圖像建立概念，不依賴大量文字說明。</li></ul><h3 id="41a0c1e9-8d99-80f3-be84-ef7160c956eb" class="" dir="auto">核心創意</h3><p id="41a0c1e9-8d99-80ed-ba5d-e10f75a5894a" class="" dir="auto">作品最值得注意的地方，是它將原本的環境污染問題轉換成一個觀點反轉：</p><p id="41a0c1e9-8d99-8056-bc02-ce0e0c53ea41" class="" dir="auto"><strong>當環境逐漸被人造物改變，最後可能無法適應的反而是人類自己。</strong></p><p id="41a0c1e9-8d99-8077-b6e0-eb6c5e3782f7" class="" dir="auto">它並非單純呈現垃圾對動物造成的傷害，而是讓觀眾重新思考人類與環境之間的關係。</p><h3 id="41a0c1e9-8d99-8039-8584-d9a3e05c9e67" class="" dir="auto">值得參考的設計手法</h3><table id="41a0c1e9-8d99-80e8-98f7-e4db9b3e7775" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41a0c1e9-8d99-80a3-9399-e6bfb93d16c6" dir="ltr"><th id="ts|z" class="simple-table-header-color simple-table-header">設計面向</th><th id="iF=m" class="simple-table-header-color simple-table-header">表現方式</th><th id="NNba" class="simple-table-header-color simple-table-header">值得參考的原因</th></tr></thead><tbody><tr id="41a0c1e9-8d99-80d0-96ee-de02a311b0cc" dir="ltr"><td id="ts|z" class="">創意切入</td><td id="iF=m" class="">生物與人造物融合</td><td id="NNba" class="">以視覺轉換建立新的觀點</td></tr><tr id="41a0c1e9-8d99-8012-ba5d-e77dafc6823e" dir="ltr"><td id="ts|z" class="">概念呈現</td><td id="iF=m" class="">鳥腳、叉子、水母、吸管</td><td id="NNba" class="">物件本身就能傳達議題</td></tr><tr id="41a0c1e9-8d99-808c-82e9-f0ff89a3ae28" dir="ltr"><td id="ts|z" class="">色彩</td><td id="iF=m" class="">紅色作為警示</td><td id="NNba" class="">少量醒目色彩即可形成視覺焦點</td></tr><tr id="41a0c1e9-8d99-804d-8789-f146cac0eb02" dir="ltr"><td id="ts|z" class="">構圖</td><td id="iF=m" class="">簡潔、精準</td><td id="NNba" class="">不需要大量裝飾就能傳達概念</td></tr><tr id="41a0c1e9-8d99-80e1-b9b4-c171b39de99b" dir="ltr"><td id="ts|z" class="">系列延伸</td><td id="iF=m" class="">以不同生物呈現同一概念</td><td id="NNba" class="">延伸內容仍服務於共同理念</td></tr></tbody></table><h3 id="41a0c1e9-8d99-80af-bb6a-c811aae215e6" class="" dir="auto">對本作品的啟發</h3><p id="41a0c1e9-8d99-80b0-b313-c3e838f79a28" class="" dir="auto">這個案例帶出的重要設計原則是：</p><p id="41a0c1e9-8d99-80b1-bf4a-cae85ed3114d" class="" dir="auto"><strong>創意不一定來自增加更多視覺元素，而是讓既有元素產生新的意義。</strong></p><p id="41a0c1e9-8d99-80ad-8b8d-c6b52d769249" class="" dir="auto">因此，回收分類人員的作品也應該先建立一個具有辨識度的核心象徵，再透過構圖、色彩與物件關係傳達批判，而不是為了豐富畫面不斷增加插圖或資訊。</p><h2 id="41a0c1e9-8d99-80fc-9409-cf53f38723e4" class="" dir="auto">2. 概念型海報的設計原則</h2><p id="41a0c1e9-8d99-80e7-885d-f5e7ee055a53" class="" dir="auto">綜合案例分析，整理出以下原則：</p><ul id="41a0c1e9-8d99-803e-bf5a-db451cc62f3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">先確立觀點，再決定使用什麼圖像。</li></ul><ul id="41a0c1e9-8d99-80d4-9032-cf8f683dac96" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓主要物件本身具有象徵意義。</li></ul><ul id="41a0c1e9-8d99-806b-a0ab-cc7811e3f0ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免把所有訊息都直接畫出來，保留觀眾理解與思考的空間。</li></ul><ul id="41a0c1e9-8d99-80dc-826c-c4d503e20d38" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺元素應該共同服務於同一個核心概念。</li></ul><ul id="41a0c1e9-8d99-80a0-84e0-f4781743797a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">系列作品或輔助元素必須帶來新的訊息，不能只是為了讓畫面更豐富。</li></ul><ul id="41a0c1e9-8d99-807b-b183-f8b43a496670" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩、構圖、造型與文字應具有一致的設計邏輯。</li></ul><hr id="41a0c1e9-8d99-80e5-8aa6-e139c441483c" dir="auto"/><h1 id="41a0c1e9-8d99-80fb-a5ab-f66dd1f3ef62" class="" dir="auto">三、作品選題：回收分類人員的隱形勞動</h1><h2 id="41a0c1e9-8d99-8032-a48b-e0538c7bd28a" class="" dir="auto">1. 選題背景</h2><p id="41a0c1e9-8d99-80d5-b5f6-c65257cdce91" class="" dir="auto">本作品以回收分類人員的勞動為切入點，探討日常回收行為中經常被忽略的工作。</p><p id="41a0c1e9-8d99-8006-a0ae-e09d652bfb41" class="" dir="auto">選題來自參與回收分工志工服務的經驗。透過實際觀察，發現一般人將垃圾投入回收桶後，並不代表回收工作已經完成。</p><p id="41a0c1e9-8d99-80da-8cb8-ffc2eda9ff35" class="" dir="auto">例如：</p><ul id="41a0c1e9-8d99-8029-80d9-d7d8e1398c06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">寶特瓶可能需要先倒出剩餘液體。</li></ul><ul id="41a0c1e9-8d99-8083-ba3a-e90a2df27eb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">瓶蓋與瓶身可能需要分開處理。</li></ul><ul id="41a0c1e9-8d99-8091-a86b-e196c9c3287f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">回收物中可能混有一般垃圾。</li></ul><ul id="41a0c1e9-8d99-80b5-bcc3-e955334e9b6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">分類人員需要檢查、挑選與整理混雜的物品。</li></ul><ul id="41a0c1e9-8d99-8059-85a3-fb29d6938de9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">原本應由丟棄者完成的部分分類工作，可能轉由後端人員承擔。</li></ul><p id="41a0c1e9-8d99-80ee-bb4c-fb439f17a7ff" class="" dir="auto">這些工作往往不會出現在一般人對回收流程的想像中。</p><h2 id="41a0c1e9-8d99-8016-a091-c2c61bbb49a6" class="" dir="auto">2. 核心問題</h2><p id="41a0c1e9-8d99-804a-8743-e22764e8806b" class="" dir="auto">一般人經常將「把垃圾丟進回收桶」視為回收行為的結束，但實際上，回收物仍然需要經過後續處理，才能成為可回收的成果。</p><p id="41a0c1e9-8d99-8060-8d83-d3bebbd44a81" class="" dir="auto">因此，作品關注的並不是單純的垃圾分類問題，而是：</p><p id="41a0c1e9-8d99-80b2-9cd9-db7a4112190a" class="" dir="auto"><strong>當個人為了方便而省略分類步驟，這些尚未完成的工作會由誰承擔？</strong></p><h2 id="41a0c1e9-8d99-80ce-bbec-cabe96fbda0f" class="" dir="auto">3. 核心批判</h2><p id="41a0c1e9-8d99-80b6-bc8b-d0987361c9a2" class="" dir="auto">作品的批判重心是：</p><p id="41a0c1e9-8d99-80d1-8efa-de7ed0868e06" class="" dir="auto"><strong>個人方便與責任轉移。</strong></p><p id="41a0c1e9-8d99-80fb-b06d-e536cceb60a1" class="" dir="auto">一般人在丟棄垃圾時，可能只需要花費幾秒鐘，就能完成自己的丟棄動作；然而，當垃圾沒有經過適當處理，後續的檢查、挑選與分類工作便可能轉移到回收分類人員身上。</p><p id="41a0c1e9-8d99-80d1-857b-e022fac3fac9" class="" dir="auto">這形成一種不對等的勞動關係：</p><ul id="41a0c1e9-8d99-80ed-98fc-eff036e07782" class="bulleted-list" dir="auto"><li style="list-style-type:disc">丟棄者獲得便利，並認為自己的回收行為已經結束。</li></ul><ul id="41a0c1e9-8d99-80b5-a349-e639777e7381" class="bulleted-list" dir="auto"><li style="list-style-type:disc">分類人員承接尚未完成的工作。</li></ul><ul id="41a0c1e9-8d99-8091-97bf-e8ae6715b98c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">最終呈現給社會的是乾淨、整齊的回收成果。</li></ul><ul id="41a0c1e9-8d99-808d-86a4-e4a680d1dc71" class="bulleted-list" dir="auto"><li style="list-style-type:disc">但完成這些成果所耗費的時間與勞動，往往沒有被看見。</li></ul><h3 id="41a0c1e9-8d99-80f8-b168-cb5c6c130803" class="" dir="auto">核心概念</h3><p id="41a0c1e9-8d99-806a-9588-d6cfa4ebceab" class="" dir="auto"><strong>一個人省略的分類時間，透過回收物的流動，轉移成另一個人必須付出的勞動時間。</strong></p><p id="41a0c1e9-8d99-8021-b51b-c057d1c793c9" class="" dir="auto">這個概念包含三個層次：</p><table id="41a0c1e9-8d99-80f0-a3cd-e43db735d596" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41a0c1e9-8d99-808a-86ba-fae9de57b80a" dir="ltr"><th id="hjYL" class="simple-table-header-color simple-table-header">層次</th><th id="yuWD" class="simple-table-header-color simple-table-header">內容</th><th id="p}tU" class="simple-table-header-color simple-table-header">在作品中的角色</th></tr></thead><tbody><tr id="41a0c1e9-8d99-80de-a0d4-ee5d80fbbc2c" dir="ltr"><td id="hjYL" class="">事件起點</td><td id="yuWD" class="">垃圾沒有被妥善分類</td><td id="p}tU" class="">個人隨手丟棄</td></tr><tr id="41a0c1e9-8d99-80af-a144-dff6a321d5b6" dir="ltr"><td id="hjYL" class="">批判核心</td><td id="yuWD" class="">個人便利建立在他人額外付出之上</td><td id="p}tU" class="">分類責任轉移</td></tr><tr id="41a0c1e9-8d99-8064-9c3e-c1f396cc8a0f" dir="ltr"><td id="hjYL" class="">最終結果</td><td id="yuWD" class="">分類人員的勞動沒有被看見</td><td id="p}tU" class="">隱形勞動</td></tr></tbody></table><h2 id="41a0c1e9-8d99-8099-8044-d499be6bab3e" class="" dir="auto">4. 核心訊息與文案方向</h2><p id="41a0c1e9-8d99-8061-9fa5-dadd5e63d5db" class="" dir="auto">討論中曾提出以下文案：</p><h3 id="41a0c1e9-8d99-80af-afde-e66ca62a9fd1" class="" dir="auto">主要概念句</h3><ul id="41a0c1e9-8d99-8052-9806-f5514c139cfc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「你省下的時間，正在消耗別人的時間。」</li></ul><ul id="41a0c1e9-8d99-809a-85c6-ce9d2ebfb958" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「你省下的分類時間，成了別人的額外工作。」</li></ul><ul id="41a0c1e9-8d99-80d1-9a6f-d13555bd29e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「你的回收結束了，別人的工作才開始。」</li></ul><h3 id="41a0c1e9-8d99-808a-9df0-e3dd34f2facb" class="" dir="auto">延伸文案</h3><ul id="41a0c1e9-8d99-8019-a64e-cd6337b23ed1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「你丟下的，不只是垃圾，還有尚未完成的工作。」</li></ul><ul id="41a0c1e9-8d99-8025-b9c1-dac7e32fe40e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「回收的時間，從來不只屬於丟棄的那一刻。」</li></ul><ul id="41a0c1e9-8d99-80e2-9d5e-ff8a7f738be6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「你丟掉的方便，誰來收拾？」</li></ul><p id="41a0c1e9-8d99-8093-83aa-ec3fd5a6a816" class="" dir="auto">其中，「你省下的時間，正在消耗別人的時間」與沙漏主視覺的連結最直接，可以作為主要標題或核心文案。</p><hr id="41a0c1e9-8d99-8098-924b-e0769dba39c8" dir="auto"/><h1 id="41a0c1e9-8d99-80df-82dd-ec94344d46d3" class="" dir="auto">四、主視覺發想：寶特瓶沙漏</h1><h2 id="41a0c1e9-8d99-80db-bfcc-e5a32f7fb177" class="" dir="auto">1. 創意切入點</h2><p id="41a0c1e9-8d99-8079-b54c-de5cd620168a" class="" dir="auto">為了將「時間轉移」與「責任轉嫁」結合，作品選擇以沙漏作為主要象徵。</p><p id="41a0c1e9-8d99-8063-a1be-e6e77e421592" class="" dir="auto">沙漏本身具有時間流動的意義，而寶特瓶造型則能直接連結回收議題。</p><p id="41a0c1e9-8d99-8021-a117-c85535369292" class="" dir="auto">因此，將兩者結合成一個<strong>寶特瓶造型的沙漏</strong>，使回收物的流動同時象徵時間與勞動的轉移。</p><p id="41a0c1e9-8d99-80c4-a883-f97cf17688bc" class="" dir="auto">這個設計不是單純表達分類需要時間，而是希望呈現：</p><p id="41a0c1e9-8d99-80f0-896d-ec645eef370c" class="" dir="auto"><strong>一個人完成丟棄的那一刻，另一個人的工作才開始。</strong></p><h2 id="41a0c1e9-8d99-80f5-9218-f4a3e427312f" class="" dir="auto">2. 沙漏的象徵意義</h2><table id="41a0c1e9-8d99-80f3-99cc-d886434a50fc" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41a0c1e9-8d99-8075-8c76-d9f34e91d357" dir="ltr"><th id="G&gt;iY" class="simple-table-header-color simple-table-header">視覺元素</th><th id="raQx" class="simple-table-header-color simple-table-header">象徵意義</th></tr></thead><tbody><tr id="41a0c1e9-8d99-80fc-97a8-e3bbfa8ceab7" dir="ltr"><td id="G&gt;iY" class="">寶特瓶造型沙漏</td><td id="raQx" class="">回收流程與時間轉移</td></tr><tr id="41a0c1e9-8d99-8055-bf8e-d3d7978ce495" dir="ltr"><td id="G&gt;iY" class="">上方混雜垃圾</td><td id="raQx" class="">尚未完成分類的回收物</td></tr><tr id="41a0c1e9-8d99-8054-9763-d1829d9c3bbb" dir="ltr"><td id="G&gt;iY" class="">上方丟棄者的手</td><td id="raQx" class="">個人隨手丟棄、完成自己的動作</td></tr><tr id="41a0c1e9-8d99-801f-a39a-c8332216410f" dir="ltr"><td id="G&gt;iY" class="">沙漏瓶頸</td><td id="raQx" class="">分類與責任轉換的關鍵位置</td></tr><tr id="41a0c1e9-8d99-807b-ba08-e123f53c3637" dir="ltr"><td id="G&gt;iY" class="">下方戴手套的手</td><td id="raQx" class="">回收分類人員的實際勞動</td></tr><tr id="41a0c1e9-8d99-807f-8ed0-d57a94cf5b87" dir="ltr"><td id="G&gt;iY" class="">下方乾淨的回收物</td><td id="raQx" class="">經過整理後的成果</td></tr></tbody></table><p id="41a0c1e9-8d99-80ad-9bc2-c330e57e36fa" class="" dir="auto">沙漏不需要另外搭配時鐘、時間刻度或工作清單，因為沙漏本身就已經具有時間象徵。</p><h2 id="41a0c1e9-8d99-8095-8cf8-df12b5e70103" class="" dir="auto">3. 主視覺構圖</h2><h3 id="41a0c1e9-8d99-809f-b8b3-f801a23473e3" class="" dir="auto">上方：丟棄者</h3><p id="41a0c1e9-8d99-80b3-b00f-cc554f58d359" class="" dir="auto">原先曾考慮讓上方的人直接握住沙漏，但後續改為：</p><p id="41a0c1e9-8d99-809e-89c2-dedc1dc38c60" class="" dir="auto"><strong>上方的人做出拋垃圾的動作，將新的垃圾丟進沙漏。</strong></p><p id="41a0c1e9-8d99-805e-9aa4-eae02b76d916" class="" dir="auto">這個改動能更清楚地建立丟棄者的角色。</p><ul id="41a0c1e9-8d99-8015-9018-cda6a23c59c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手從畫面上方伸入。</li></ul><ul id="41a0c1e9-8d99-800b-bb84-c70c416a4286" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現垃圾剛脫離手掌、向下拋出的動作。</li></ul><ul id="41a0c1e9-8d99-8087-a142-d6200255a9f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">垃圾朝沙漏上方入口移動。</li></ul><ul id="41a0c1e9-8d99-805f-a63d-db369f65a1d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手勢應自然、輕鬆，呈現隨手丟棄的感覺。</li></ul><p id="41a0c1e9-8d99-80fd-afda-e1ebd96882c2" class="" dir="auto">這樣可以避免觀眾將上方的人理解成沙漏的操作者，而是明確看出他正在把垃圾交給後續流程。</p><h3 id="41a0c1e9-8d99-800a-99ed-cbe0ed7161df" class="" dir="auto">中間：沙漏與分類過程</h3><p id="41a0c1e9-8d99-809d-aba8-e71247eb1f0a" class="" dir="auto">沙漏本身採用寶特瓶造型，內部上半部堆滿未分類垃圾。</p><p id="41a0c1e9-8d99-8021-978e-f4eca91ec3c7" class="" dir="auto">中間瓶頸是整張海報的重要轉換位置：</p><ul id="41a0c1e9-8d99-8078-9030-c85b3f34884f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">混雜垃圾逐漸通過瓶頸。</li></ul><ul id="41a0c1e9-8d99-80a9-a57d-d42f068e4afa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">戴手套的手在瓶頸附近介入。</li></ul><ul id="41a0c1e9-8d99-803f-b8b5-df1569a0ff54" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過手套與垃圾的互動，暗示分類需要人工處理。</li></ul><ul id="41a0c1e9-8d99-8046-becc-f921f2fe2ce6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不必完整描繪倒液體、拆瓶蓋或逐項篩選的流程。</li></ul><p id="41a0c1e9-8d99-8030-9d18-e35f6293828f" class="" dir="auto">分類人員的手不應只像是在控制沙漏流量，而應透過姿態呈現正在處理回收物的感覺。</p><h3 id="41a0c1e9-8d99-80c6-b11a-f5f10da03f84" class="" dir="auto">下方：分類成果</h3><p id="41a0c1e9-8d99-80b2-a87d-d14d50e945bb" class="" dir="auto">下方流出的物件以整理後的寶特瓶為主。</p><ul id="41a0c1e9-8d99-80c1-8bf9-f7806330626d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">物件使用統一色彩。</li></ul><ul id="41a0c1e9-8d99-8027-9f78-e50becfdabf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">排列相對整齊。</li></ul><ul id="41a0c1e9-8d99-80fd-a2d3-c4893506220a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留寶特瓶的具體輪廓。</li></ul><ul id="41a0c1e9-8d99-80f5-96f8-ed659234f556" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要加入複雜的加工或分類機制。</li></ul><p id="41a0c1e9-8d99-802e-98fa-e1857bc87f8e" class="" dir="auto">下方乾淨的瓶子代表社會最終看見的回收成果，也反襯出成果背後存在的人工勞動。</p><h2 id="41a0c1e9-8d99-80df-8a0c-d7f11e01c436" class="" dir="auto">4. 上下兩隻手的對比</h2><p id="41a0c1e9-8d99-80c2-a8cb-ea764a8b0c7d" class="" dir="auto">兩隻手的動作差異是構圖中很重要的敘事元素。</p><table id="41a0c1e9-8d99-8062-8fe9-f6883771a3e4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41a0c1e9-8d99-807d-b138-d049881b2af8" dir="ltr"><th id="ROQD" class="simple-table-header-color simple-table-header">上方的手</th><th id="QCuD" class="simple-table-header-color simple-table-header">下方的手</th></tr></thead><tbody><tr id="41a0c1e9-8d99-8055-b660-c0362129dc58" dir="ltr"><td id="ROQD" class="">裸手</td><td id="QCuD" class="">戴工作手套</td></tr><tr id="41a0c1e9-8d99-805e-9633-ffc5c602ca02" dir="ltr"><td id="ROQD" class="">做出拋擲動作</td><td id="QCuD" class="">介入瓶頸處理垃圾</td></tr><tr id="41a0c1e9-8d99-80df-884b-f206e7545703" dir="ltr"><td id="ROQD" class="">動作短暫、輕鬆</td><td id="QCuD" class="">需要實際接觸與處理</td></tr><tr id="41a0c1e9-8d99-80e4-869f-ff0f6990d69c" dir="ltr"><td id="ROQD" class="">將垃圾交給後續流程</td><td id="QCuD" class="">承擔後續分類工作</td></tr></tbody></table><p id="41a0c1e9-8d99-804e-b3ce-f111a2373ce1" class="" dir="auto">這種對比不需要透過人物表情或大量文字，就能呈現兩者在勞動付出上的不對等。</p><hr id="41a0c1e9-8d99-80c9-bf81-e58872373904" dir="auto"/><h1 id="41a0c1e9-8d99-8097-9eda-ebc2e386de72" class="" dir="auto">五、垃圾物件的視覺表現</h1><h2 id="41a0c1e9-8d99-806e-b0dd-ef27b4c76ed0" class="" dir="auto">1. 物件具象化，不採用抽象幾何色塊</h2><p id="41a0c1e9-8d99-8005-94a5-f0205b09e957" class="" dir="auto">討論中曾釐清垃圾的形體表現：</p><p id="41a0c1e9-8d99-8088-b862-c1e8c9bd4de2" class="" dir="auto">作品並不是要將垃圾全部變成抽象幾何圖形，而是希望保留垃圾本身的辨識度。</p><p id="41a0c1e9-8d99-809a-ad40-d41417cc09e4" class="" dir="auto">可以出現的物件包括：</p><ul id="41a0c1e9-8d99-809c-93bd-cebf281fd6c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">寶特瓶</li></ul><ul id="41a0c1e9-8d99-801b-9871-f74727891ff7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鋁罐</li></ul><ul id="41a0c1e9-8d99-8036-b616-c4125ea60fe1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙團</li></ul><ul id="41a0c1e9-8d99-80f4-8102-f5e084bacf75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料杯</li></ul><ul id="41a0c1e9-8d99-80a7-bee2-e162d3c9f19f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他日常回收物</li></ul><p id="41a0c1e9-8d99-80eb-883b-c4199c04ce85" class="" dir="auto">但不需要細緻描繪每個物件的材質與表面資訊。</p><h2 id="41a0c1e9-8d99-80ec-937b-de510c181cf7" class="" dir="auto">2. 單一物件採用單一色塊</h2><p id="41a0c1e9-8d99-80ec-aa02-d008a1886371" class="" dir="auto">最新確立的視覺原則是：</p><p id="41a0c1e9-8d99-8045-b224-ce89a0e5eb24" class="" dir="auto"><strong>一個物件就是一個單色色塊。</strong></p><p id="41a0c1e9-8d99-8088-a3b3-e4d564f7d832" class="" dir="auto">例如：</p><ul id="41a0c1e9-8d99-80d8-9caf-c2f945124e94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一個寶特瓶可以是紅色。</li></ul><ul id="41a0c1e9-8d99-8041-b2da-e537b0a797fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">另一個寶特瓶可以是綠色。</li></ul><ul id="41a0c1e9-8d99-8001-b6a0-c89394e6c9ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">也可以使用米白色或其他低彩度顏色。</li></ul><ul id="41a0c1e9-8d99-8097-8d19-d07f5e116cb8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鋁罐、紙團也各自以單一色塊呈現。</li></ul><p id="41a0c1e9-8d99-80f7-8779-ed83389d3333" class="" dir="auto">顏色不需要與垃圾種類形成固定對應，也不是用顏色表示材質，而是藉由多種顏色共同建立上方的混雜感。</p><h3 id="41a0c1e9-8d99-8081-9d60-ebd32b383069" class="" dir="auto">物件表現原則</h3><ul id="41a0c1e9-8d99-80d5-9c66-ffa09b2a70e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留寶特瓶、鋁罐、紙團等具體輪廓。</li></ul><ul id="41a0c1e9-8d99-8013-96fc-c9551b48ae77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">單一物件只使用一種顏色。</li></ul><ul id="41a0c1e9-8d99-8007-a6ca-fa799ae97a92" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不增加瓶身標籤、文字、凹槽等內部細節。</li></ul><ul id="41a0c1e9-8d99-80f0-8fda-f925c496af44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用漸層或複雜陰影。</li></ul><ul id="41a0c1e9-8d99-805c-b115-d8aff4bb0c0f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用黑色描邊。</li></ul><ul id="41a0c1e9-8d99-809c-82e1-f978e7d2bc8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過物件形狀與色塊邊界辨識物體。</li></ul><h2 id="41a0c1e9-8d99-80b2-990f-cd618423cbdc" class="" dir="auto">3. 上下垃圾的差異</h2><p id="41a0c1e9-8d99-8076-ac2c-fa4a8030aa7d" class="" dir="auto">上方與下方不應只呈現顏色不同，也應透過排列方式形成對比。</p><table id="41a0c1e9-8d99-800b-a945-d89912776f2f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41a0c1e9-8d99-8075-83d8-e3374212ad73" dir="ltr"><th id="gWOG" class="simple-table-header-color simple-table-header">視覺元素</th><th id="InbB" class="simple-table-header-color simple-table-header">上方：未分類</th><th id="`Puk" class="simple-table-header-color simple-table-header">下方：分類後</th></tr></thead><tbody><tr id="41a0c1e9-8d99-8082-b365-d09b8312f6d6" dir="ltr"><td id="gWOG" class="">物件種類</td><td id="InbB" class="">多種回收物混雜</td><td id="`Puk" class="">以整理後的寶特瓶為主</td></tr><tr id="41a0c1e9-8d99-80fd-a84b-f35ec8131493" dir="ltr"><td id="gWOG" class="">色彩</td><td id="InbB" class="">約 3～4 種主色</td><td id="`Puk" class="">統一使用單一色彩</td></tr><tr id="41a0c1e9-8d99-80e5-889d-c7eecd53b4b7" dir="ltr"><td id="gWOG" class="">物件形體</td><td id="InbB" class="">具體輪廓、大小不一</td><td id="`Puk" class="">具體輪廓、較一致</td></tr><tr id="41a0c1e9-8d99-808e-bd5f-e67f5ae70e41" dir="ltr"><td id="gWOG" class="">排列</td><td id="InbB" class="">密集、交疊、方向不一</td><td id="`Puk" class="">較整齊、有秩序</td></tr><tr id="41a0c1e9-8d99-80c8-bc20-edce08f1a22c" dir="ltr"><td id="gWOG" class="">視覺感受</td><td id="InbB" class="">混雜、尚未整理</td><td id="`Puk" class="">經過整理、形成秩序</td></tr></tbody></table><h3 id="41a0c1e9-8d99-8033-bc23-d18430c23a6e" class="" dir="auto">上方垃圾的處理</h3><p id="41a0c1e9-8d99-809b-812b-fde3e36cd25c" class="" dir="auto">上方垃圾的複雜度應該來自物件數量、重疊與排列，而不是增加每個物件的細節。</p><p id="41a0c1e9-8d99-8059-8779-f4ac3554bdf7" class="" dir="auto">使用 3～4 種顏色，就能形成足夠的視覺豐富度。</p><p id="41a0c1e9-8d99-80f2-bcea-fb20fccf71ad" class="" dir="auto">如果每個物件都加入瓶身反光、材質紋理、標籤或皺褶，畫面容易過度繁雜，也會削弱沙漏本身的視覺焦點。</p><h3 id="41a0c1e9-8d99-807d-b175-cdeef48ee137" class="" dir="auto">下方垃圾的處理</h3><p id="41a0c1e9-8d99-8075-ae70-d5dd741012cb" class="" dir="auto">下方以統一色彩呈現分類成果，但仍然保留寶特瓶的物件輪廓。</p><p id="41a0c1e9-8d99-80bf-b60e-c1332830078f" class="" dir="auto">物件可以有大小與角度差異，不必完全複製成相同形狀，但整體排列應比上方更有秩序。</p><hr id="41a0c1e9-8d99-80da-8b46-e7ac08b2dd55" dir="auto"/><h1 id="41a0c1e9-8d99-802a-8cb6-ea24ccb039c0" class="" dir="auto">六、整體視覺風格：文藝簡約、無描邊色塊</h1><h2 id="41a0c1e9-8d99-8030-8902-fb15b3063f1f" class="" dir="auto">1. 風格定位</h2><p id="41a0c1e9-8d99-801d-851a-c0079b51885f" class="" dir="auto">目前確立的方向：</p><p id="41a0c1e9-8d99-8012-a729-e5fcc377b3a9" class="" dir="auto"><strong>具象物件的無描邊色塊插畫 × 概念型海報 × 編輯設計構成</strong></p><p id="41a0c1e9-8d99-8094-a3af-e384ac01d450" class="" dir="auto">視覺上希望呈現細緻、文藝、簡約的感覺，避免過度活潑、童趣或一般環保宣導插畫的風格。</p><h2 id="41a0c1e9-8d99-8069-9d9a-c973d5820031" class="" dir="auto">2. 無描邊設計</h2><p id="41a0c1e9-8d99-803a-a761-f85f91d58fcb" class="" dir="auto">垃圾、手部與沙漏都不使用傳統黑色輪廓線。</p><p id="41a0c1e9-8d99-80e0-a02e-cd24100a7f9e" class="" dir="auto">物件之間的界線透過以下方式建立：</p><ul id="41a0c1e9-8d99-80a0-85ad-ff56bd0ce88d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同色塊之間的交界。</li></ul><ul id="41a0c1e9-8d99-805f-afc1-d2b2bd64b985" class="bulleted-list" dir="auto"><li style="list-style-type:disc">物件與背景的明度差異。</li></ul><ul id="41a0c1e9-8d99-8082-81ec-e761385ad746" class="bulleted-list" dir="auto"><li style="list-style-type:disc">局部背景色的留白。</li></ul><ul id="41a0c1e9-8d99-8052-ac6b-df4c2f159734" class="bulleted-list" dir="auto"><li style="list-style-type:disc">必要時使用相近色的細微差異。</li></ul><p id="41a0c1e9-8d99-80b3-aed2-d60dff85774c" class="" dir="auto">如果需要用線條區分物件，優先考慮使用背景色或相近色，而不是突兀的黑色外框。</p><h2 id="41a0c1e9-8d99-80e4-b652-ed0bc39d46b9" class="" dir="auto">3. 沙漏的無邊框處理</h2><p id="41a0c1e9-8d99-8098-a61c-f25488f5342e" class="" dir="auto">沙漏也採用無邊框設計，避免它與垃圾物件形成不同的視覺語言。</p><p id="41a0c1e9-8d99-8059-9acb-e00ea322a455" class="" dir="auto">建議透過：</p><ul id="41a0c1e9-8d99-8076-aaef-e3541d4c575a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沙漏內部色塊與背景之間的明度差異，形成瓶身輪廓。</li></ul><ul id="41a0c1e9-8d99-8065-85cb-c30ba577baf5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">瓶身兩側的弧線與中間收窄的瓶頸，維持寶特瓶沙漏的辨識度。</li></ul><ul id="41a0c1e9-8d99-8005-9f4e-dc69b3b0056e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">局部淡色反光暗示容器存在。</li></ul><ul id="41a0c1e9-8d99-805c-826a-e4dad6a86946" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用明顯黑色輪廓。</li></ul><ul id="41a0c1e9-8d99-807c-b8c7-f150522f73dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不必將沙漏處理成寫實玻璃材質。</li></ul><p id="41a0c1e9-8d99-802e-9279-f2acbe812296" class="" dir="auto">其中，瓶身外輪廓與瓶頸仍然必須清楚，避免抽象化過度而失去沙漏的象徵性。</p><h2 id="41a0c1e9-8d99-80bd-95e4-de8a9421474a" class="" dir="auto">4. 色彩方向</h2><p id="41a0c1e9-8d99-8000-a6c5-d4f744e6c2d4" class="" dir="auto">整體避免高彩度、多色混搭所造成的童趣插畫感。</p><h3 id="41a0c1e9-8d99-8058-b675-ee723de067a9" class="" dir="auto">上方垃圾</h3><ul id="41a0c1e9-8d99-80af-828a-d7237e8f2c39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用約 3～4 種主色。</li></ul><ul id="41a0c1e9-8d99-80ae-b2cf-e311c108d9b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以選擇低彩度的紅、黃、綠、藍等顏色。</li></ul><ul id="41a0c1e9-8d99-808f-a66e-ded15167a2e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每個物件只使用一種顏色。</li></ul><ul id="41a0c1e9-8d99-8027-822d-e888474e725c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要為每個物件增加明暗層次。</li></ul><h3 id="41a0c1e9-8d99-80a7-8e6c-d005a2467e53" class="" dir="auto">下方回收物</h3><ul id="41a0c1e9-8d99-805e-954c-d87d16281827" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用統一色彩。</li></ul><ul id="41a0c1e9-8d99-8053-8b20-eee729c7c0c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可考慮米白、灰白、淡藍灰等低彩度色系。</li></ul><ul id="41a0c1e9-8d99-8035-8134-edda4da0c565" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與上方形成明確對比。</li></ul><h3 id="41a0c1e9-8d99-80e5-b6a9-f064602ada6a" class="" dir="auto">背景</h3><ul id="41a0c1e9-8d99-8027-8487-e8eeecf5aec0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以暖米白、淡灰白等柔和背景為主。</li></ul><ul id="41a0c1e9-8d99-802c-96f6-f9ebf492b651" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免背景色與物件顏色過度競爭。</li></ul><ul id="41a0c1e9-8d99-8053-b2e9-fca5bb135b19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留足夠留白，使主視覺具有呼吸感。</li></ul><h2 id="41a0c1e9-8d99-8060-8e6c-d8dc49affc21" class="" dir="auto">5. 手部表現</h2><p id="41a0c1e9-8d99-806c-b6d6-c5b8014d8964" class="" dir="auto">手部是畫面中少數具有明確動作的元素，可以比垃圾物件稍微具象，但仍然維持無描邊的色塊風格。</p><h3 id="41a0c1e9-8d99-809b-8940-ff5d59f7625b" class="" dir="auto">上方裸手</h3><ul id="41a0c1e9-8d99-8038-a67d-f1d5407ecb75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用偏暖的淺膚色。</li></ul><ul id="41a0c1e9-8d99-806a-baa4-f54f5f5a70ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留手指張開、垃圾離手的動作。</li></ul><ul id="41a0c1e9-8d99-800b-9a24-c9329738db40" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要畫出過多皮膚紋理。</li></ul><h3 id="41a0c1e9-8d99-80b5-9356-ee08bbccb2cc" class="" dir="auto">下方工作手套</h3><ul id="41a0c1e9-8d99-808e-b9df-c44a8be24ea5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用低彩度藍灰色或其他能與膚色區隔的顏色。</li></ul><ul id="41a0c1e9-8d99-8002-8c87-d9cc86aed0ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過手指姿態呈現介入分類的動作。</li></ul><ul id="41a0c1e9-8d99-802a-9549-efb909cf5848" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用黑色外框。</li></ul><hr id="41a0c1e9-8d99-8032-acd5-fc8111e98db6" dir="auto"/><h1 id="41a0c1e9-8d99-80a5-9be9-c10b530f51aa" class="" dir="auto">七、目前確立的設計決策</h1><table id="41a0c1e9-8d99-803b-aff8-c9e5e29b57a3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41a0c1e9-8d99-80ba-934f-c91f953f77f7" dir="ltr"><th id="cC@Z" class="simple-table-header-color simple-table-header">設計項目</th><th id="TudS" class="simple-table-header-color simple-table-header">目前決定</th></tr></thead><tbody><tr id="41a0c1e9-8d99-807c-a3d1-c2336003d308" dir="ltr"><td id="cC@Z" class="">競賽方向</td><td id="TudS" class="">TISDC 2026 視覺設計類，回應 RESILIENCE</td></tr><tr id="41a0c1e9-8d99-802b-9efd-c6b102b3bfd7" dir="ltr"><td id="cC@Z" class="">作品主題</td><td id="TudS" class="">回收分類人員的隱形勞動</td></tr><tr id="41a0c1e9-8d99-8087-857e-e8c156c6bd12" dir="ltr"><td id="cC@Z" class="">核心批判</td><td id="TudS" class="">個人方便與責任轉移</td></tr><tr id="41a0c1e9-8d99-8000-a324-f405bba6da18" dir="ltr"><td id="cC@Z" class="">主要概念</td><td id="TudS" class="">一個人省略的分類時間，轉移成另一個人必須付出的勞動時間</td></tr><tr id="41a0c1e9-8d99-80cf-b8e9-ec3f6f02a923" dir="ltr"><td id="cC@Z" class="">主視覺</td><td id="TudS" class="">寶特瓶造型沙漏</td></tr><tr id="41a0c1e9-8d99-8013-8d61-e2964010b550" dir="ltr"><td id="cC@Z" class="">上方人物</td><td id="TudS" class="">以拋垃圾動作取代握住沙漏</td></tr><tr id="41a0c1e9-8d99-80cb-9772-edc875941477" dir="ltr"><td id="cC@Z" class="">上方垃圾</td><td id="TudS" class="">多種具體垃圾物件混雜</td></tr><tr id="41a0c1e9-8d99-804a-952e-dec131d9ba9d" dir="ltr"><td id="cC@Z" class="">垃圾造型</td><td id="TudS" class="">保留物件輪廓，但不增加內部細節</td></tr><tr id="41a0c1e9-8d99-80a1-b7cc-e7210e5724e3" dir="ltr"><td id="cC@Z" class="">單一物件</td><td id="TudS" class="">一個物件只使用一種顏色</td></tr><tr id="41a0c1e9-8d99-8077-94a8-f48d6aff9389" dir="ltr"><td id="cC@Z" class="">上方色彩</td><td id="TudS" class="">約 3～4 種主色，不固定對應垃圾種類</td></tr><tr id="41a0c1e9-8d99-8096-93a9-d88a276e7cd6" dir="ltr"><td id="cC@Z" class="">中間</td><td id="TudS" class="">戴手套的手介入瓶頸，暗示人工分類</td></tr><tr id="41a0c1e9-8d99-8087-8357-e83fecd083dc" dir="ltr"><td id="cC@Z" class="">下方垃圾</td><td id="TudS" class="">以整理後的寶特瓶為主</td></tr><tr id="41a0c1e9-8d99-805d-be28-c1db4ea5fadc" dir="ltr"><td id="cC@Z" class="">下方色彩</td><td id="TudS" class="">統一單色或單一色系</td></tr><tr id="41a0c1e9-8d99-8071-a23f-d8f4a744ee3f" dir="ltr"><td id="cC@Z" class="">上下差異</td><td id="TudS" class="">色彩混雜與統一、排列混亂與有秩序</td></tr><tr id="41a0c1e9-8d99-8081-8c86-f15ffea8f8f7" dir="ltr"><td id="cC@Z" class="">插畫風格</td><td id="TudS" class="">無描邊、單色色塊</td></tr><tr id="41a0c1e9-8d99-801d-8143-cefd84db65c7" dir="ltr"><td id="cC@Z" class="">整體風格</td><td id="TudS" class="">文藝、簡約、概念型平面設計</td></tr><tr id="41a0c1e9-8d99-80d9-83ca-cde09e6eeaf4" dir="ltr"><td id="cC@Z" class="">背景</td><td id="TudS" class="">暖米白或柔和低彩度背景</td></tr><tr id="41a0c1e9-8d99-80b4-b5ee-fce3d14dbeef" dir="ltr"><td id="cC@Z" class="">避免方向</td><td id="TudS" class="">童趣插畫、黑色粗描邊、過度寫實、過多內部細節</td></tr><tr id="41a0c1e9-8d99-80c8-8be3-f9d1b8a40473" dir="ltr"><td id="cC@Z" class="">不採用的元素</td><td id="TudS" class="">工作清單、時鐘、時間刻度等重複象徵時間的元素</td></tr></tbody></table><hr id="41a0c1e9-8d99-80a4-9b78-d7cfa76abd2f" dir="auto"/><h1 id="41a0c1e9-8d99-80bd-adfb-ca1487ae24d1" class="" dir="auto">八、尚待調整與後續設計重點</h1><h2 id="41a0c1e9-8d99-8001-93af-cd433c8dddfd" class="" dir="auto">1. 沙漏與分類人員的互動</h2><p id="41a0c1e9-8d99-80c5-83be-e36ef7bde75d" class="" dir="auto">目前下方戴手套的手容易被理解成單純握住或控制沙漏。</p><p id="41a0c1e9-8d99-8084-b04e-f7dc11981b2e" class="" dir="auto">後續需要調整手部姿態，使其更像正在處理垃圾，而不是只是在固定容器。</p><p id="41a0c1e9-8d99-806a-af4a-f5ae18c84df6" class="" dir="auto">可透過手指與瓶頸的相對位置、接觸方式，以及垃圾通過瓶頸時的狀態，讓人工介入更明確。</p><p id="41a0c1e9-8d99-8018-a8c2-d4a0de08dcf1" class="" dir="auto">但不需要加入大量篩選流程或複雜機械結構。</p><h2 id="41a0c1e9-8d99-8061-95fc-e6af6c401814" class="" dir="auto">2. 上方垃圾的密度與辨識度</h2><p id="41a0c1e9-8d99-8085-bc53-c9db02b7585e" class="" dir="auto">上方垃圾需要呈現混雜，但不能全部重疊到失去物件辨識度。</p><p id="41a0c1e9-8d99-8017-8623-ddcba3f16ebb" class="" dir="auto">應保留部分完整的寶特瓶、鋁罐與紙團輪廓，其他物件則可透過局部重疊增加密度。</p><p id="41a0c1e9-8d99-809d-bf66-c51ef11982bb" class="" dir="auto">視覺複雜度應來自數量與排列，而不是物件細節。</p><h2 id="41a0c1e9-8d99-802e-bbce-cad27a15bcf1" class="" dir="auto">3. 沙漏的輪廓辨識</h2><p id="41a0c1e9-8d99-80da-a99b-e08b0b330b43" class="" dir="auto">無描邊設計雖然能讓畫面更細緻，但沙漏的瓶身與瓶頸必須維持足夠清楚。</p><p id="41a0c1e9-8d99-80af-b5cb-eed770e8de71" class="" dir="auto">需要避免背景色、垃圾色塊與沙漏外形過度接近，導致容器輪廓不明確。</p><h2 id="41a0c1e9-8d99-807f-824a-de512769850d" class="" dir="auto">4. 上下轉換的合理性</h2><p id="41a0c1e9-8d99-803d-b55f-e65db1682c3d" class="" dir="auto">上方是多種混雜垃圾，下方是統一色彩的寶特瓶，能建立明確的視覺轉換。</p><p id="41a0c1e9-8d99-80e0-ad32-df11fdc6a34b" class="" dir="auto">但需要注意，這不應讓觀眾誤以為所有種類的垃圾都會自然變成寶特瓶。</p><p id="41a0c1e9-8d99-80f3-8468-c77853e7dd34" class="" dir="auto">因此，下方應被理解為分類後的回收成果象徵，而不是具體的垃圾加工流程。</p><h2 id="41a0c1e9-8d99-8059-9af3-cdcd07e2462a" class="" dir="auto">5. 正式海報排版</h2><p id="41a0c1e9-8d99-80f2-8c10-f50258f0c9a1" class="" dir="auto">目前主要討論集中於主視覺，文字排版尚未定稿。</p><p id="41a0c1e9-8d99-80eb-b530-c52d97c0756c" class="" dir="auto">後續可保留主視覺周圍的留白，讓標題、核心文案與圖像形成清楚的觀看順序。</p><p id="41a0c1e9-8d99-804c-a657-f01f3eae877a" class="" dir="auto">文字不應過度解釋圖像，而是補足作品的批判觀點。</p><hr id="41a0c1e9-8d99-8049-885b-e12570129242" dir="auto"/><h1 id="41a0c1e9-8d99-809d-9409-c3a902acf1f6" class="" dir="auto">九、目前作品的完整概念整理</h1><h2 id="41a0c1e9-8d99-803f-a008-df35704c30eb" class="" dir="auto">作品核心</h2><p id="41a0c1e9-8d99-8017-8fb4-d7b6a7bf0fe6" class="" dir="auto">一般人將垃圾投入回收桶後，往往認為自己的回收行為已經完成。然而，當回收物沒有經過適當分類，後續的整理與處理工作便可能轉移到回收分類人員身上。</p><p id="41a0c1e9-8d99-8022-afaa-eaa0d4e49d67" class="" dir="auto">作品以寶特瓶造型沙漏象徵回收流程中的時間轉移：上方的人隨手將混雜垃圾丟入沙漏，完成自己的丟棄動作；下方的分類人員則必須介入瓶頸，處理尚未完成的分類工作，讓混雜的回收物逐漸成為整齊的回收成果。</p><p id="41a0c1e9-8d99-8036-a383-edcb28300203" class="" dir="auto">透過上下兩隻手的動作差異，以及垃圾從多色混雜到單色有序的視覺轉變，呈現個人便利如何轉化成他人的勞動。</p><p id="41a0c1e9-8d99-80b0-b04f-cc442ad6a978" class="" dir="auto">作品希望觀眾重新思考：當我們認為回收已經結束時，是否只是把尚未完成的工作交給了別人？</p><h2 id="41a0c1e9-8d99-8089-829a-c2250aee3b12" class="" dir="auto">核心文案方向</h2><p id="41a0c1e9-8d99-80d0-a130-c1bdecded507" class="" dir="auto"><strong>你省下的時間，正在消耗別人的時間。</strong></p><h2 id="41a0c1e9-8d99-80d4-8540-cee094c003d3" class="" dir="auto">視覺概念關鍵詞</h2><ul id="41a0c1e9-8d99-8040-83be-f3a159f52fa7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">時間轉移</li></ul><ul id="41a0c1e9-8d99-8011-81ae-fd7716311e35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">責任轉嫁</li></ul><ul id="41a0c1e9-8d99-80fe-91f4-f10e5ce1020d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">隱形勞動</li></ul><ul id="41a0c1e9-8d99-8011-a7d1-cdf9d1ea7bbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">回收分類</li></ul><ul id="41a0c1e9-8d99-8005-9cef-e8088788d63a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人便利</li></ul><ul id="41a0c1e9-8d99-805c-8ebb-f46a9c2b7df1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">勞動不對等</li></ul><ul id="41a0c1e9-8d99-80cf-b277-dd610ced4174" class="bulleted-list" dir="auto"><li style="list-style-type:disc">寶特瓶沙漏</li></ul><ul id="41a0c1e9-8d99-8091-871b-d32a0b60c6c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩轉換</li></ul><ul id="41a0c1e9-8d99-80fa-b600-d842f6ec35d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">無描邊色塊</li></ul><ul id="41a0c1e9-8d99-80ab-ab40-f680e3d4d4e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文藝簡約</li></ul><ul id="41a0c1e9-8d99-80d4-8bee-dce383b0bbfc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">概念型海報</li></ul><h2 id="41a0c1e9-8d99-8088-8b98-ca50b31a02ab" class="" dir="auto">最終設計方向</h2><p id="41a0c1e9-8d99-8008-9cdc-f8fa89dafefd" class="" dir="auto">以寶特瓶造型沙漏作為整張海報的核心象徵，透過上方拋垃圾的手、沙漏中混雜的回收物、瓶頸處介入的手套，以及下方統一色彩的回收成果，建立完整的視覺敘事。</p><p id="41a0c1e9-8d99-802a-b38a-dec59c1c4b17" class="" dir="auto">垃圾採用具象物件輪廓與單色色塊，不增加內部細節；上方使用 3～4 種低彩度顏色呈現混雜，下方則以統一色彩與較有秩序的排列呈現分類成果。</p><p id="41a0c1e9-8d99-80a6-95b9-f7d970d87440" class="" dir="auto">整體採用無描邊、低彩度、暖色背景與適度留白的文藝簡約風格，避免童趣插畫感與過度寫實的處理。</p><p id="41a0c1e9-8d99-80ad-9f23-f580b237b655" class="" dir="auto"><strong>作品最重要的不是告訴觀眾垃圾應該如何分類，而是讓觀眾意識到：自己省下的便利，可能正是別人必須承擔的勞動。</strong></p><h1 id="41a0c1e9-8d99-805f-b4f1-d90db5605376" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">生成圖卡</h1><figure id="41a0c1e9-8d99-8034-aa06-eb9d0d02a099" class="image" data-notion-image="%E5%9B%9E%E6%94%B6%E6%99%82%E9%96%93%E7%9A%84%E9%9A%B1%E5%BD%A2%E5%8B%9E%E5%8B%95.png" dir="ltr"><a href="%E5%9B%9E%E6%94%B6%E6%99%82%E9%96%93%E7%9A%84%E9%9A%B1%E5%BD%A2%E5%8B%9E%E5%8B%95.png"><img style="width:704px" src="%E5%9B%9E%E6%94%B6%E6%99%82%E9%96%93%E7%9A%84%E9%9A%B1%E5%BD%A2%E5%8B%9E%E5%8B%95.png"/></a></figure><h1 id="41a0c1e9-8d99-805a-ab59-d34a6f00d4e8" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">AI討論連結</h1><p id="41a0c1e9-8d99-80df-a694-d17b013d5835" class="" dir="auto"><a href="https://chatgpt.com/share/6afb1ad2-efa4-83ee-a38b-9cc96d3530c0">https://chatgpt.com/share/6afb1ad2-efa4-83ee-a38b-9cc96d3530c0</a></p><p id="41a0c1e9-8d99-80c0-a1c5-c91c27d47da4" class="" dir="auto"><a href="https://chatgpt.com/share/6afb1b17-c2fc-83e8-9132-5f9d454a41c1">https://chatgpt.com/share/6afb1b17-c2fc-83e8-9132-5f9d454a41c1</a></p><p id="41a0c1e9-8d99-80b1-88b8-d8a4b6234ae4" class="" dir="auto"><a href="https://chatgpt.com/share/6afb1bd5-1af4-83ee-99a0-baaecf0fd40f">https://chatgpt.com/share/6afb1bd5-1af4-83ee-99a0-baaecf0fd40f</a></p><h1 id="41a0c1e9-8d99-8059-9df4-c5bbf28882c4" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">心得</h1><p id="41a0c1e9-8d99-80e1-bcc2-d15faa9418aa" class="" dir="auto">　　在構思設計作品的時候，因為容易被前面所分析的作品影響，我直接讓AI列出可以嘗試的提案再從其中尋找有沒有能採用的創意，到了這個勞動人員的想法，讓我想起自己做志工的經驗與身邊親戚有做回收工作的經驗，才想從這個角度切入，並且從AI給出的沙漏建議中自己思考該如何製作有意義的設計，想從沙漏扣題時間耗費的轉移與人缺乏回收分類的正確知識，想跟前面分析的「最終的完美」作品一樣，使用簡單的設計就能達到呼籲的效果。AI在這個作品設計的構想層面提供我很大的幫助，逐漸完善設計理念時會問該怎麼將抽象的想法融入圖像中，而AI會提供我幾種解決方案，我認為不可行或不喜歡的部分也會直接提出跟他討論，因為有時候方案會過於直白而缺乏創意。</p><p id="41a0c1e9-8d99-80e0-ab26-e8efbc0c298c" class="" dir="auto">　　執行AI到目前最大的問題就是免費版的次數有限，因此我在生圖之前都要盡量確保自己的想法與要求已經足夠明確，以免需要修改太多次，這次也有先使用軟體自己畫草圖給AI確認具體的樣子，再來做細節的調整和描述，最終生成的成品也大致符合我預想的樣子。</p><h1 id="41a0c1e9-8d99-80ae-a01f-de149f3e4113" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">作品呈現</h1><figure id="41a0c1e9-8d99-806d-b5da-c1b2fcda1fea" class="image" data-notion-image="%E5%A1%91%E8%86%A0%E7%93%B6%E6%B2%99%E6%BC%8F%E8%88%87%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E.png" dir="ltr"><a href="%E5%A1%91%E8%86%A0%E7%93%B6%E6%B2%99%E6%BC%8F%E8%88%87%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E.png"><img style="width:432px" src="%E5%A1%91%E8%86%A0%E7%93%B6%E6%B2%99%E6%BC%8F%E8%88%87%E5%9B%9E%E6%94%B6%E5%88%86%E9%A1%9E.png"/></a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
