@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>桃園流設計展討論</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3f40c1e9-8d99-8078-b938-e6bca5915349" class="page sans"><header><h1 class="page-title" dir="auto">桃園流設計展討論</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-10-09T12:51">2026年10月9日 下午12:51</time></td></tr></tbody></table></header><div class="page-body"><figure id="3f60c1e9-8d99-805d-9f74-eced24e905aa" class="image" data-notion-image="image_e90351.png" dir="ltr"><a href="image_e90351.png"><img style="width:703.984375px" src="image_e90351.png"/></a></figure><h1 id="3f60c1e9-8d99-8038-9c0c-e51e121f64ef" class="block-color-pink_background" data-notion-highlight="pink_background" dir="auto">2026 台灣設計展《桃園流》與《好市有戲》展場設計分析</h1><p id="3f60c1e9-8d99-8023-ac8b-f9ca272aba93" class="" dir="auto"><strong>研究主軸：策展概念、視覺語言、空間敘事、互動設計、資訊傳達與展示策略</strong></p><hr id="3f60c1e9-8d99-8015-bbeb-d721bcb801e8" dir="auto"/><h1 id="3f60c1e9-8d99-80ce-8688-c9e6ea8e8b69" class="" dir="auto">一、2026 台灣設計展《桃園流》</h1><h2 id="3f60c1e9-8d99-80c8-81be-d511eda6f073" class="" dir="auto">1. 展覽基本介紹</h2><table id="3f60c1e9-8d99-8022-9445-c4b33406fb31" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-804b-9b63-f490906d86b1" dir="ltr"><th id="VyBp" class="simple-table-header-color simple-table-header">項目</th><th id="o{_q" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="3f60c1e9-8d99-80af-bd89-dd88c5841fe7" dir="ltr"><td id="VyBp" class="">展覽名稱</td><td id="o{_q" class="">2026 台灣設計展《桃園流》</td></tr><tr id="3f60c1e9-8d99-808d-8e1f-d9cad8cdefe4" dir="ltr"><td id="VyBp" class="">英文主題</td><td id="o{_q" class="">TAOYUAN in FLOW</td></tr><tr id="3f60c1e9-8d99-80ba-8c66-e175b601570a" dir="ltr"><td id="VyBp" class="">展覽日期</td><td id="o{_q" class="">2026 年 9 月 24 日至 10 月 11 日</td></tr><tr id="3f60c1e9-8d99-8098-b87c-d2fe0e7fdd06" dir="ltr"><td id="VyBp" class="">主展區</td><td id="o{_q" class="">青埔、中壢</td></tr><tr id="3f60c1e9-8d99-8042-974d-dd4925f5b181" dir="ltr"><td id="VyBp" class="">主要場館</td><td id="o{_q" class="">桃園會展中心、桃園市立圖書館青埔智慧科技分館、中原文創園區</td></tr><tr id="3f60c1e9-8d99-8003-89e2-c2e39da94545" dir="ltr"><td id="VyBp" class="">展覽規模</td><td id="o{_q" class="">16 個主題展，另設衛星展區與城市設計響應活動</td></tr><tr id="3f60c1e9-8d99-801b-b07c-c080140684c4" dir="ltr"><td id="VyBp" class="">核心概念</td><td id="o{_q" class="">以流動、匯流、流通與潮流，呈現桃園的城市特質</td></tr></tbody></table><p id="3f60c1e9-8d99-8025-ba8c-caa86ec67d65" class="" dir="auto">《桃園流》以「流」作為整體策展概念，從桃園的水文地景出發，延伸至人口遷移、族群文化、產業製造、交通物流與城市發展。</p><p id="3f60c1e9-8d99-8065-89f2-c32fd7028d8f" class="" dir="auto">桃園具有埤塘、台地及水圳等地理特色，也是台灣重要的交通樞紐與產業基地。隨著不同時期的人口遷移，原住民族、閩南、客家、眷村及新住民等不同文化背景的人們在此生活，逐漸形成具有多元文化特色的城市。</p><p id="3f60c1e9-8d99-802d-8418-da701f1f82b8" class="" dir="auto">因此，「流」不只是水的移動，也代表人、商品、技術、文化與生活方式的持續交流。</p><h3 id="3f60c1e9-8d99-8099-8b22-f845422c0630" class="" dir="auto">四個核心概念</h3><table id="3f60c1e9-8d99-8003-8508-dae43787aeb8" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-8014-8dcd-f87de6f72135" dir="ltr"><th id="PS]i" class="simple-table-header-color simple-table-header">概念</th><th id="Mqra" class="simple-table-header-color simple-table-header">對應內容</th><th id="FI\R" class="simple-table-header-color simple-table-header">城市意義</th></tr></thead><tbody><tr id="3f60c1e9-8d99-8043-8dcc-ccbdbbf8eb16" dir="ltr"><td id="PS]i" class="">流動</td><td id="Mqra" class="">水文、埤塘、台地</td><td id="FI\R" class="">自然地景與城市形成的基礎</td></tr><tr id="3f60c1e9-8d99-80a2-880e-efe6977a246e" dir="ltr"><td id="PS]i" class="">匯流</td><td id="Mqra" class="">人口遷移、族群、飲食文化</td><td id="FI\R" class="">不同文化在桃園相遇並共同生活</td></tr><tr id="3f60c1e9-8d99-80d1-9e0d-d5966820a759" dir="ltr"><td id="PS]i" class="">流通</td><td id="Mqra" class="">產業、交通、製造、物流</td><td id="FI\R" class="">桃園與台灣及全球的連結</td></tr><tr id="3f60c1e9-8d99-8054-b694-e7450f7ea70b" dir="ltr"><td id="PS]i" class="">潮流</td><td id="Mqra" class="">設計創新、科技、城市未來</td><td id="FI\R" class="">持續發展與變動的城市樣貌</td></tr></tbody></table><p id="3f60c1e9-8d99-8080-b92f-e47c7d35a994" class="" dir="auto">除了「流動」，策展團隊也提出「引力」的概念。</p><p id="3f60c1e9-8d99-803e-b931-de982840db7a" class="" dir="auto">流動代表不同人群與資源進入桃園，而引力則強調這些人事物如何停留、累積，最終形成具有地方特色的生活與文化。</p><p id="3f60c1e9-8d99-8045-afe2-d26baed5c747" class="" dir="auto">換言之，《桃園流》不只是介紹桃園有哪些資源，更試圖呈現不同元素如何在長期交流中共同建構一座城市。</p><h2 id="3f60c1e9-8d99-80ec-a6dd-f6fcb6d55950" class="" dir="auto">2. 「一碗桃園流」：以料理表現文化匯流</h2><p id="3f60c1e9-8d99-8020-bac7-f9e7e24d9e1e" class="" dir="auto">展覽邀請 TU PANG 地坊主廚張皓福創作同名料理「桃園流」，以飲食作為多元文化交流的象徵。</p><p id="3f60c1e9-8d99-8057-b8e8-ed4b70bee395" class="" dir="auto">料理以水與米為核心，參考不同族群的飲食特色，透過食材、調味與料理技術，呈現文化相遇與融合的過程。</p><h3 id="3f60c1e9-8d99-80e9-93f0-e36fe048528d" class="" dir="auto">料理的設計元素</h3><table id="3f60c1e9-8d99-80ce-b73c-ef30b204a338" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-8083-a783-df374e69588f" dir="ltr"><th id="XPyQ" class="simple-table-header-color simple-table-header">料理元素</th><th id="zcsq" class="simple-table-header-color simple-table-header">文化或地方意象</th></tr></thead><tbody><tr id="3f60c1e9-8d99-800e-8835-df64478466f5" dir="ltr"><td id="XPyQ" class="">大溪紅茶與昆布沖煮的湯汁</td><td id="zcsq" class="">水文、流動與味覺路徑</td></tr><tr id="3f60c1e9-8d99-8036-a82b-f6200a952aab" dir="ltr"><td id="XPyQ" class="">客家福菜蔬菜凍</td><td id="zcsq" class="">客家飲食中的發酵與酸鹹風味</td></tr><tr id="3f60c1e9-8d99-8043-90b8-c875fabeaa0d" dir="ltr"><td id="XPyQ" class="">滇緬草果油、辣油</td><td id="zcsq" class="">滇緬飲食文化</td></tr><tr id="3f60c1e9-8d99-80d8-be84-e7a5db7d32a0" dir="ltr"><td id="XPyQ" class="">煙燻拉拉山水蜜桃</td><td id="zcsq" class="">原住民族飲食意象與桃園在地農產</td></tr><tr id="3f60c1e9-8d99-803b-a1c3-f6d15e4af57e" dir="ltr"><td id="XPyQ" class="">眷村滷味焦糖醬</td><td id="zcsq" class="">眷村飲食文化</td></tr><tr id="3f60c1e9-8d99-80d2-8820-ecef9fbbf24b" dir="ltr"><td id="XPyQ" class="">桃園漁港蝦製作的蝦味慕斯</td><td id="zcsq" class="">閩南飲食與海洋資源</td></tr><tr id="3f60c1e9-8d99-8064-8b5c-c00bc18d9d43" dir="ltr"><td id="XPyQ" class="">不同形式的米食</td><td id="zcsq" class="">多元族群共同使用米食，卻發展出不同的料理方法</td></tr></tbody></table><p id="3f60c1e9-8d99-80df-b762-d0eee7428019" class="" dir="auto">料理中的米食也透過蒸、脆、透、發、膨等不同處理方式，展現相同食材的多種變化。</p><p id="3f60c1e9-8d99-80d0-b5a5-efd840f49dfb" class="" dir="auto">此外，盤器以桃園埤塘地景為靈感，使不同風味沿著水道移動、停留，最後匯聚於同一個空間。</p><h3 id="3f60c1e9-8d99-803e-a42c-cef66544d2d6" class="" dir="auto">設計概念</h3><ul id="3f60c1e9-8d99-8099-bdee-c3b7d1371ae1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>文化具象化：</strong> 將抽象的族群交流轉化為可以觀看與感受的料理。</li></ul><ul id="3f60c1e9-8d99-80cb-adf5-eb3ca3194044" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>共同性與差異性：</strong> 不同文化可能使用相似食材，卻有不同料理方式。</li></ul><ul id="3f60c1e9-8d99-806c-be44-e082cb25f3ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>流動與累積：</strong> 文化不只是短暫經過，而是在共同生活中逐漸形成新的日常。</li></ul><ul id="3f60c1e9-8d99-8046-a69b-c77c15dabdcf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>容器的象徵：</strong> 碗與埤塘都具有承接、容納與匯聚的意義。</li></ul><p id="3f60c1e9-8d99-80d7-ab31-cc2efa62a4b1" class="" dir="auto">這項設計的重要性，在於不將文化簡化為彼此獨立的分類，而是透過料理表達不同文化之間持續交流的關係。</p><h2 id="3f60c1e9-8d99-801f-b683-fdd85755c338" class="" dir="auto">3. 整體視覺與展場特色</h2><h3 id="3f60c1e9-8d99-8073-bc9b-df926502fb01" class="" dir="auto">（1）視覺識別</h3><ul id="3f60c1e9-8d99-807f-896e-f8eac404fed4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以藍色與桃粉色作為重要主視覺色彩。</li></ul><ul id="3f60c1e9-8d99-80a4-887c-e8fcd7bff727" class="bulleted-list" dir="auto"><li style="list-style-type:disc">藍色呼應桃園的產業基礎。</li></ul><ul id="3f60c1e9-8d99-803e-9f39-f7b4fc9d817b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桃粉色象徵人文文化與創意的可能性。</li></ul><ul id="3f60c1e9-8d99-8072-bbe4-e5f790dee9d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過交通軌跡、動態圖形與流動意象，呈現城市的連結與變化。</li></ul><h3 id="3f60c1e9-8d99-8015-9919-ce76eda44f31" class="" dir="auto">（2）空間敘事</h3><ul id="3f60c1e9-8d99-8037-8cb1-ff637e586932" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用埤塘、台地與水流等地景意象發展展場形式。</li></ul><ul id="3f60c1e9-8d99-801a-981a-c4fac75710b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以不同展區呈現水文、文化、產業與未來。</li></ul><ul id="3f60c1e9-8d99-8009-a826-d43c95fbcfca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將抽象的城市特質轉化為視覺、空間、聲音與互動體驗。</li></ul><h3 id="3f60c1e9-8d99-8086-826b-d3aed5e6ff3a" class="" dir="auto">（3）策展特色與分析重點</h3><p id="3f60c1e9-8d99-807d-ad1f-cf4f4560945a" class="" dir="auto"><strong>優點：</strong></p><ul id="3f60c1e9-8d99-801c-8824-e28b02b1556a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以「流」串聯多元的城市議題，建立共同的策展語言。</li></ul><ul id="3f60c1e9-8d99-80a2-aa75-e43e9f044e78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">運用日常物件與感官媒介，使抽象概念更容易被理解。</li></ul><ul id="3f60c1e9-8d99-80f4-8300-e7f50dfa554a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">同時呈現自然環境、生活文化、產業發展與未來願景。</li></ul><p id="3f60c1e9-8d99-80fd-8383-eae9715d1017" class="" dir="auto"><strong>值得檢視之處：</strong></p><ul id="3f60c1e9-8d99-806a-adf0-edf495402d3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「流」具有高度包容性，但也可能因涵蓋範圍過廣而顯得抽象。</li></ul><ul id="3f60c1e9-8d99-8041-850e-d32d5e113646" class="bulleted-list" dir="auto"><li style="list-style-type:disc">各展區如何建立與整體主題的連結，是影響策展完整性的重要因素。</li></ul><ul id="3f60c1e9-8d99-80ef-b8da-c6f17153d8a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">感官體驗是否有足夠的資訊說明支撐，決定觀眾能否進一步理解展示概念。</li></ul><hr id="3f60c1e9-8d99-8060-929a-cf60305b7972" dir="auto"/><h1 id="3f60c1e9-8d99-8007-857c-cd50957da579" class="" dir="auto">二、《好市有戲》展覽基本介紹</h1><h2 id="3f60c1e9-8d99-8092-98b3-cfe391845e41" class="" dir="auto">1. 展覽資訊</h2><table id="3f60c1e9-8d99-80e9-a716-df31d6a4468a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-8028-8e8e-f20449eb1232" dir="ltr"><th id="ikpp" class="simple-table-header-color simple-table-header">項目</th><th id="Ep`v" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="3f60c1e9-8d99-80c9-85ff-da7a724f444c" dir="ltr"><td id="ikpp" class="">展覽名稱</td><td id="Ep`v" class="">《好市有戲》</td></tr><tr id="3f60c1e9-8d99-80bb-9040-e76b534c864a" dir="ltr"><td id="ikpp" class="">所屬主題</td><td id="Ep`v" class="">A7 賣動流</td></tr><tr id="3f60c1e9-8d99-8095-8982-f87912d47807" dir="ltr"><td id="ikpp" class="">展覽地點</td><td id="Ep`v" class="">桃園會展中心</td></tr><tr id="3f60c1e9-8d99-80c7-8479-e0cbcade2b40" dir="ltr"><td id="ikpp" class="">展覽日期</td><td id="Ep`v" class="">2026 年 9 月 24 日至 10 月 11 日</td></tr><tr id="3f60c1e9-8d99-8009-a68a-dafac4b88cf0" dir="ltr"><td id="ikpp" class="">策展單位</td><td id="Ep`v" class="">平凡製作 studio ordinary</td></tr><tr id="3f60c1e9-8d99-80ed-be43-cc3eb396a696" dir="ltr"><td id="ikpp" class="">策展人</td><td id="Ep`v" class="">黃銘彰</td></tr><tr id="3f60c1e9-8d99-80b8-b17b-f792c32027f8" dir="ltr"><td id="ikpp" class="">展場設計</td><td id="Ep`v" class="">草原市務所 UMEADOW</td></tr><tr id="3f60c1e9-8d99-80b7-ad1d-e55dc83df56d" dir="ltr"><td id="ikpp" class="">主視覺與展場視覺設計</td><td id="Ep`v" class="">童園婷</td></tr><tr id="3f60c1e9-8d99-80b7-b681-d3f73b44c214" dir="ltr"><td id="ikpp" class="">人物插畫</td><td id="Ep`v" class="">陳宏蕓</td></tr><tr id="3f60c1e9-8d99-80de-a5a6-c5d1e1f7807a" dir="ltr"><td id="ikpp" class="">音訊剪輯</td><td id="Ep`v" class="">9m</td></tr><tr id="3f60c1e9-8d99-8036-8ab5-e95063aba171" dir="ltr"><td id="ikpp" class="">指導單位</td><td id="Ep`v" class="">經濟部</td></tr><tr id="3f60c1e9-8d99-8006-8ecc-c9be732da424" dir="ltr"><td id="ikpp" class="">計畫單位</td><td id="Ep`v" class="">經濟部商業發展署</td></tr><tr id="3f60c1e9-8d99-80b0-b8bb-d980a32fbc40" dir="ltr"><td id="ikpp" class="">執行單位</td><td id="Ep`v" class="">台灣設計研究院</td></tr></tbody></table><h2 id="3f60c1e9-8d99-80bb-ade5-ea85e754dd79" class="" dir="auto">2. 展覽核心概念：市場是一座舞台</h2><p id="3f60c1e9-8d99-8041-a4fa-eead3c8e8619" class="" dir="auto">《好市有戲》以傳統市場與商圈為主題，將市場比喻為一座每天持續上演不同故事的城市舞台。</p><p id="3f60c1e9-8d99-8031-8298-f1cfbe5c53dd" class="" dir="auto">市場不只是商品買賣的場所，也承載著地方居民的生活習慣、商業活動、人際關係與文化記憶。</p><p id="3f60c1e9-8d99-8067-97e9-c49f4dc41f57" class="" dir="auto">每天清晨的進貨、攤商開門營業、顧客採買、熟客交流，以及新店家進駐，都構成市場日常生活的一部分。</p><p id="3f60c1e9-8d99-80a4-9215-cb21d8db7fde" class="" dir="auto">展覽因此將市場中的不同參與者視為舞台上的角色，透過經營者、消費者與設計師等不同視角，呈現市場的生活文化及設計介入的過程。</p><h3 id="3f60c1e9-8d99-803f-926e-eb9e2306af60" class="" dir="auto">核心敘事</h3><p id="3f60c1e9-8d99-801b-9a18-d94c50fc484d" class="" dir="auto"><strong>市場不是單純等待被改造的空間，而是由不同使用者共同形塑的生活場域。</strong></p><p id="3f60c1e9-8d99-8099-8a50-f324cb9d30cb" class="" dir="auto">展覽希望透過不同角色的故事，讓市場改造不只被理解為招牌、裝潢或視覺識別的更新，也包含人、空間、服務與地方關係的重新整理。</p><h2 id="3f60c1e9-8d99-8016-93a0-cade05c65722" class="" dir="auto">3. 「好市有戲」的命名分析</h2><p id="3f60c1e9-8d99-80d5-b6a2-e550d6747b39" class="" dir="auto">展名具有多重語意，可從「好市」與「有戲」兩部分理解。</p><h3 id="3f60c1e9-8d99-8070-94ee-d1c5227db210" class="" dir="auto">（1）「好市」</h3><p id="3f60c1e9-8d99-80ba-af4b-d35375a02830" class="" dir="auto">可能聯想到：</p><ul id="3f60c1e9-8d99-80f5-bb70-dfdacea70360" class="bulleted-list" dir="auto"><li style="list-style-type:disc">好的市場：具有良好環境、服務與地方特色的市場。</li></ul><ul id="3f60c1e9-8d99-80f7-ab7c-e2ebffa3166c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">好事：市場改善所帶來的正面改變。</li></ul><ul id="3f60c1e9-8d99-80cc-9daf-df815f8c4e43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">好生意：商業活動與地方經濟的發展。</li></ul><ul id="3f60c1e9-8d99-80b0-8b1b-e493862e9490" class="bulleted-list" dir="auto"><li style="list-style-type:disc">好市集：兼具文化特色與生活機能的商業空間。</li></ul><h3 id="3f60c1e9-8d99-801a-8dda-f53ae6a7c696" class="" dir="auto">（2）「有戲」</h3><p id="3f60c1e9-8d99-80ea-8e5f-d428721f4176" class="" dir="auto">可能包含：</p><ul id="3f60c1e9-8d99-8019-8c8e-cf06496f80fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">市場如戲：市場日常生活如同不斷上演的戲劇。</li></ul><ul id="3f60c1e9-8d99-808c-aeb3-fed6ee3623aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人人都是角色：攤商、顧客與設計師各自參與市場的運作。</li></ul><ul id="3f60c1e9-8d99-809a-9f73-dbe264fa786d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">有發展可能：透過設計與合作，讓市場產生新的可能性。</li></ul><p id="3f60c1e9-8d99-802b-a23b-e6a1c9bbaa4d" class="" dir="auto">以上屬於展名的語意分析，不能直接視為官方已確認的全部命名理由。</p><h2 id="3f60c1e9-8d99-8035-a7f9-f550e960316f" class="" dir="auto">4. 「好市場」應該如何定義？</h2><p id="3f60c1e9-8d99-80ca-b0c5-f85256b67685" class="" dir="auto">展名中的「好市」也延伸出一個重要問題：</p><p id="3f60c1e9-8d99-8034-9882-cd9dbdc0415b" class="" dir="auto"><strong>不同角色對於「好的市場」，是否具有相同的標準？</strong></p><table id="3f60c1e9-8d99-80da-ab0f-fa51442ce820" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-80eb-a839-ccf36c7ffb31" dir="ltr"><th id="_aKl" class="simple-table-header-color simple-table-header">角色</th><th id="FUkA" class="simple-table-header-color simple-table-header">可能重視的市場條件</th></tr></thead><tbody><tr id="3f60c1e9-8d99-80cf-a4d8-dfa3c0f32b1a" dir="ltr"><td id="_aKl" class="">攤商</td><td id="FUkA" class="">營業便利、顧客穩定、設備實用、租金與成本合理</td></tr><tr id="3f60c1e9-8d99-8037-9932-eadd6129538a" dir="ltr"><td id="_aKl" class="">消費者</td><td id="FUkA" class="">動線清楚、商品品質、價格、環境舒適、購物便利</td></tr><tr id="3f60c1e9-8d99-80fb-a8fa-f3f1bed66898" dir="ltr"><td id="_aKl" class="">地方居民</td><td id="FUkA" class="">生活機能、社區文化、交通與環境品質</td></tr><tr id="3f60c1e9-8d99-8085-919b-c66c0e919e0e" dir="ltr"><td id="_aKl" class="">設計師</td><td id="FUkA" class="">資訊清晰、空間機能、地方識別、使用者體驗</td></tr><tr id="3f60c1e9-8d99-8037-ba53-fbce0789f569" dir="ltr"><td id="_aKl" class="">政府與管理單位</td><td id="FUkA" class="">公共安全、環境管理、商業發展、服務品質</td></tr></tbody></table><p id="3f60c1e9-8d99-80e2-9f16-e37c2f714f16" class="" dir="auto">因此，市場改造並非單純追求美觀，而是需要在不同使用者的需求之間取得平衡。</p><p id="3f60c1e9-8d99-8003-8601-e78d9e792b77" class="" dir="auto">這也是《好市有戲》選擇從不同角色出發的重要意義。</p><hr id="3f60c1e9-8d99-8048-ba70-f65b943d3633" dir="auto"/><h1 id="3f60c1e9-8d99-8014-abc4-ea5e5c46decb" class="" dir="auto">三、市場改造的背景與案例選擇</h1><h2 id="3f60c1e9-8d99-80fa-852f-cbba9e7f3a46" class="" dir="auto">1. 展覽與商圈美學設計加值計畫的關係</h2><p id="3f60c1e9-8d99-8020-9c18-c7cc43ba9361" class="" dir="auto">《好市有戲》所展示的案例，與經濟部商業發展署及台灣設計研究院推動的商圈美學設計加值等計畫有關。</p><p id="3f60c1e9-8d99-8025-a7d2-d130070e1776" class="" dir="auto">這類計畫透過設計團隊與地方商圈合作，將設計導入既有商業環境。</p><h3 id="3f60c1e9-8d99-80a7-b494-d881434309a9" class="" dir="auto">常見的設計介入方向</h3><table id="3f60c1e9-8d99-806d-bbe4-df624ff1c53b" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-8008-9b7c-fe50f48994bc" dir="ltr"><th id="PfoT" class="simple-table-header-color simple-table-header">設計面向</th><th id="@Gsr" class="simple-table-header-color simple-table-header">可能的改善內容</th></tr></thead><tbody><tr id="3f60c1e9-8d99-809b-8a72-cd61f12da02e" dir="ltr"><td id="PfoT" class="">品牌識別</td><td id="@Gsr" class="">商圈標誌、字體、色彩、視覺系統</td></tr><tr id="3f60c1e9-8d99-801d-bde4-fd8f1fc4b9af" dir="ltr"><td id="PfoT" class="">招牌設計</td><td id="@Gsr" class="">攤位招牌、店面識別、資訊排列</td></tr><tr id="3f60c1e9-8d99-8063-b161-dc41e4496ce8" dir="ltr"><td id="PfoT" class="">空間環境</td><td id="@Gsr" class="">公共區域、展示設施、休憩空間</td></tr><tr id="3f60c1e9-8d99-8022-b77f-ee8de91de6fc" dir="ltr"><td id="PfoT" class="">導覽系統</td><td id="@Gsr" class="">地圖、指標、方向標示、動線</td></tr><tr id="3f60c1e9-8d99-8063-b52d-c1c270661413" dir="ltr"><td id="PfoT" class="">服務設計</td><td id="@Gsr" class="">購物體驗、資訊取得、使用流程</td></tr><tr id="3f60c1e9-8d99-806e-a8de-d89831c53faa" dir="ltr"><td id="PfoT" class="">地方文化</td><td id="@Gsr" class="">歷史故事、產業特色、地方記憶</td></tr><tr id="3f60c1e9-8d99-80ee-94f5-d40e9c0431ff" dir="ltr"><td id="PfoT" class="">溝通協作</td><td id="@Gsr" class="">攤商訪談、地方討論、需求整合</td></tr></tbody></table><h3 id="3f60c1e9-8d99-80f5-a261-fdfcc7c3a9d0" class="" dir="auto">設計介入的基本流程</h3><ol type="1" id="3f60c1e9-8d99-804a-a9d9-d5cd29196a8a" class="numbered-list" start="1" dir="auto"><li>認識地方背景與市場特色。</li></ol><ol type="1" id="3f60c1e9-8d99-80f7-b6d5-fd2ae30b5924" class="numbered-list" start="2" dir="auto"><li>進行田野調查、觀察與訪談。</li></ol><ol type="1" id="3f60c1e9-8d99-801e-a864-e1b0e9063d2a" class="numbered-list" start="3" dir="auto"><li>整理不同使用者的需求。</li></ol><ol type="1" id="3f60c1e9-8d99-8015-b3a0-c59b847a88c5" class="numbered-list" start="4" dir="auto"><li>與攤商、管理單位及相關人員討論。</li></ol><ol type="1" id="3f60c1e9-8d99-8008-adfb-cd89cc5cf0e5" class="numbered-list" start="5" dir="auto"><li>提出符合地方條件的設計方案。</li></ol><ol type="1" id="3f60c1e9-8d99-802e-b30a-c723018f2bb3" class="numbered-list" start="6" dir="auto"><li>進行設計製作、調整與實際導入。</li></ol><p id="3f60c1e9-8d99-807d-abf9-def759583da8" class="" dir="auto">上述為地方設計計畫常見的工作流程，並非表示所有參展市場都依照完全相同的程序執行。</p><h2 id="3f60c1e9-8d99-80f0-bbed-e7add93cd0fd" class="" dir="auto">2. 為什麼市場需要重新設計？</h2><p id="3f60c1e9-8d99-80a3-b998-eb424c5de86c" class="" dir="auto">市場改造的原因不一定是市場衰退，也不代表原有市場缺乏價值。</p><p id="3f60c1e9-8d99-80c0-bb87-e63aa77773d7" class="" dir="auto">不同地方可能有不同的設計需求。</p><h3 id="3f60c1e9-8d99-80a5-ab71-e3382b96ff61" class="" dir="auto">常見需求</h3><p id="3f60c1e9-8d99-80fd-abef-ed7063ba81d7" class="" dir="auto"><strong>（1）資訊辨識</strong></p><ul id="3f60c1e9-8d99-80f8-8a03-fc0b530ad77a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">招牌資訊不一致。</li></ul><ul id="3f60c1e9-8d99-80d1-bb23-ccea55808a4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">初次到訪者不容易辨認攤位。</li></ul><ul id="3f60c1e9-8d99-80df-bfb6-c0ae548f7524" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導覽或方向標示不足。</li></ul><p id="3f60c1e9-8d99-804c-bd2e-feb63ef50ea9" class="" dir="auto"><strong>（2）空間與服務</strong></p><ul id="3f60c1e9-8d99-808e-8287-d1c52141e5dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用動線需要改善。</li></ul><ul id="3f60c1e9-8d99-802a-b110-d20d604f7d79" class="bulleted-list" dir="auto"><li style="list-style-type:disc">公共空間缺乏清楚的功能區分。</li></ul><ul id="3f60c1e9-8d99-8067-a322-d71279ee3fbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">部分設施無法充分回應現有需求。</li></ul><p id="3f60c1e9-8d99-8089-9da3-f79e9eaf6819" class="" dir="auto"><strong>（3）地方識別</strong></p><ul id="3f60c1e9-8d99-80c2-80c6-dce51f71a746" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商圈特色不容易被外地訪客理解。</li></ul><ul id="3f60c1e9-8d99-804d-b8e8-d24d01adc6c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">缺乏整合性的品牌形象。</li></ul><ul id="3f60c1e9-8d99-80ac-ba5e-d92ad481259e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地方歷史與文化未被有效轉化為公共資訊。</li></ul><p id="3f60c1e9-8d99-805c-94d9-fc6daa8b942f" class="" dir="auto"><strong>（4）商業發展</strong></p><ul id="3f60c1e9-8d99-802c-bd32-d0f49b2d7002" class="bulleted-list" dir="auto"><li style="list-style-type:disc">希望接觸不同客群。</li></ul><ul id="3f60c1e9-8d99-80a5-a631-cf593b128f1e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提升商圈辨識度與服務品質。</li></ul><ul id="3f60c1e9-8d99-80b5-ba18-f81f102f6130" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重新整理地方商業的共同形象。</li></ul><p id="3f60c1e9-8d99-803e-8add-ee9dade21744" class="" dir="auto">因此，討論市場設計時，應以各案例的實際需求為基礎，避免一律將改造理解為「改善落後或衰退的市場」。</p><h2 id="3f60c1e9-8d99-80d5-8282-e60f2fbdee20" class="" dir="auto">3. 參展的 11 個市場與商圈</h2><table id="3f60c1e9-8d99-8022-a600-e23214cd0c78" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-808d-9eaa-fbbd9800e5bb" dir="ltr"><th id="D_Ye" class="simple-table-header-color simple-table-header">縣市</th><th id="|edQ" class="simple-table-header-color simple-table-header">市場或商圈</th></tr></thead><tbody><tr id="3f60c1e9-8d99-80af-9341-fb9418d90b27" dir="ltr"><td id="D_Ye" class="">桃園市</td><td id="|edQ" class="">中原商圈</td></tr><tr id="3f60c1e9-8d99-8094-b580-e366e8049487" dir="ltr"><td id="D_Ye" class="">臺北市</td><td id="|edQ" class="">水源市場</td></tr><tr id="3f60c1e9-8d99-8023-b5dc-f71563ff108c" dir="ltr"><td id="D_Ye" class="">新北市</td><td id="|edQ" class="">平溪商圈</td></tr><tr id="3f60c1e9-8d99-8092-99f4-d4621dfd04e5" dir="ltr"><td id="D_Ye" class="">宜蘭縣</td><td id="|edQ" class="">南方澳商圈</td></tr><tr id="3f60c1e9-8d99-806b-99a0-cb29775088a0" dir="ltr"><td id="D_Ye" class="">臺中市</td><td id="|edQ" class="">第二市場</td></tr><tr id="3f60c1e9-8d99-80da-ab92-cf32a15353e1" dir="ltr"><td id="D_Ye" class="">彰化縣</td><td id="|edQ" class="">小西商圈</td></tr><tr id="3f60c1e9-8d99-8090-a41a-ceb7b49cfa24" dir="ltr"><td id="D_Ye" class="">臺南市</td><td id="|edQ" class="">國華友愛商圈</td></tr><tr id="3f60c1e9-8d99-8001-9447-d4118abea01d" dir="ltr"><td id="D_Ye" class="">臺南市</td><td id="|edQ" class="">孔廟商圈</td></tr><tr id="3f60c1e9-8d99-8013-a8c2-ed7e8fbeb6d7" dir="ltr"><td id="D_Ye" class="">高雄市</td><td id="|edQ" class="">哈瑪星商圈</td></tr><tr id="3f60c1e9-8d99-80a6-a2ed-c5ce1508f390" dir="ltr"><td id="D_Ye" class="">高雄市</td><td id="|edQ" class="">旗山商圈</td></tr><tr id="3f60c1e9-8d99-8068-97f5-df5f86d7bd1e" dir="ltr"><td id="D_Ye" class="">屏東縣</td><td id="|edQ" class="">勝利商圈</td></tr></tbody></table><h2 id="3f60c1e9-8d99-80c8-b1b7-f439be9b03b7" class="" dir="auto">4. 為什麼展覽選擇全台案例，而非集中介紹桃園？</h2><p id="3f60c1e9-8d99-80c9-8133-cd74e7ccbbb8" class="" dir="auto">《好市有戲》屬於《桃園流》的主題展之一，但展示內容涵蓋全台不同市場與商圈。</p><p id="3f60c1e9-8d99-800d-9cb0-e39333545321" class="" dir="auto">這樣的安排可以從兩種策展方向分析。</p><h3 id="3f60c1e9-8d99-80d6-bd4a-df44550c3732" class="" dir="auto">方向一：全台案例比較</h3><p id="3f60c1e9-8d99-802d-a539-d665440fc368" class="" dir="auto"><strong>優點：</strong></p><ul id="3f60c1e9-8d99-8023-99ca-f415ea36d92f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現不同地方的商業文化。</li></ul><ul id="3f60c1e9-8d99-80c1-a8b7-d65b7a1c592c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">比較不同市場的設計需求。</li></ul><ul id="3f60c1e9-8d99-805f-98c0-d3f92ee8742e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">說明市場改造沒有單一標準答案。</li></ul><ul id="3f60c1e9-8d99-807f-8622-cb208489b88b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展示設計如何因應地方條件而調整。</li></ul><ul id="3f60c1e9-8d99-80d5-be67-df1190420a7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將市場設計提升為全台共同面對的議題。</li></ul><p id="3f60c1e9-8d99-80d1-8a8c-c070826d5045" class="" dir="auto"><strong>限制：</strong></p><ul id="3f60c1e9-8d99-80fa-9261-f45e890de08b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桃園在地市場的介紹比例相對有限。</li></ul><ul id="3f60c1e9-8d99-8004-b896-e157ed9d3e89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同縣市的案例可能削弱展覽與桃園的直接連結。</li></ul><ul id="3f60c1e9-8d99-8063-a830-c41147bc983c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">案例數量多時，每個市場的設計背景可能難以深入說明。</li></ul><h3 id="3f60c1e9-8d99-802b-886e-e346f671d516" class="" dir="auto">方向二：以桃園市場為核心</h3><p id="3f60c1e9-8d99-809f-ace5-ea6c87113842" class="" dir="auto">桃園具有不同類型的市場，例如新永和市場、南門市場、大湳市場、新明市場、大溪第一公有市場及忠貞市場等。</p><p id="3f60c1e9-8d99-8016-8f55-ea4f37a5e254" class="" dir="auto">若以桃園市場為主要研究對象，可以更深入呈現：</p><ul id="3f60c1e9-8d99-805b-a0d1-e3630352799d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同地區的市場歷史。</li></ul><ul id="3f60c1e9-8d99-8094-865a-fbd910911645" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桃園多元族群與飲食文化。</li></ul><ul id="3f60c1e9-8d99-807b-acaf-d52710f5f3e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同市場的空間與服務需求。</li></ul><ul id="3f60c1e9-8d99-8035-bf24-e2a4bd710334" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地方商業與城市發展的關係。</li></ul><ul id="3f60c1e9-8d99-804c-9c36-f65b57e253a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計介入前後的實際變化。</li></ul><p id="3f60c1e9-8d99-80fe-933b-d3bc84d9ede3" class="" dir="auto">但未納入《好市有戲》不代表這些市場沒有進行改造。例如新永和市場已有其他時期的市場美學及環境改善相關計畫。</p><h3 id="3f60c1e9-8d99-80fe-a1d6-c90c01745535" class="" dir="auto">較適合的折衷方案</h3><p id="3f60c1e9-8d99-80e0-b9db-d7d1e5c8bab8" class="" dir="auto"><strong>以桃園案例作為敘事主軸，再利用全台案例進行比較。</strong></p><p id="3f60c1e9-8d99-80c6-8bed-fd64a617225a" class="" dir="auto">例如：</p><ul id="3f60c1e9-8d99-80dc-9993-f1f95f0033cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深入介紹中原商圈的地方背景與設計需求。</li></ul><ul id="3f60c1e9-8d99-803e-b84e-c08ecfce69a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選擇其他縣市的案例比較不同改造方法。</li></ul><ul id="3f60c1e9-8d99-80cf-9060-e179e98b06e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以桃園商圈探索指南連結實際城市空間。</li></ul><p id="3f60c1e9-8d99-801c-93db-d0cb545fe086" class="" dir="auto">這樣既能保留案例的多樣性，也能強化展覽與《桃園流》的關係。</p><hr id="3f60c1e9-8d99-8003-a29e-df677dd90abe" dir="auto"/><h1 id="3f60c1e9-8d99-800b-95f8-c9f204a396c8" class="" dir="auto">四、展場視覺設計</h1><h2 id="3f60c1e9-8d99-8051-8918-c8f3d058d12a" class="" dir="auto">1. 菜籃作為核心視覺語言</h2><p id="3f60c1e9-8d99-80d9-822f-d3f91f2af7b2" class="" dir="auto">《好市有戲》大量使用傳統市場常見的塑膠菜籃，將其轉化為展場入口、展示結構與空間裝飾。</p><h3 id="3f60c1e9-8d99-803c-b349-f99c403ba105" class="" dir="auto">（1）物件選擇</h3><p id="3f60c1e9-8d99-80e5-b55d-c6d2787e2a79" class="" dir="auto">菜籃具有明確的市場聯想：</p><ul id="3f60c1e9-8d99-80d3-9526-cffe1240cb25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">常見於傳統市場與商業空間。</li></ul><ul id="3f60c1e9-8d99-80b8-82d7-c1d43ec28573" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與商品搬運、陳列及交易有關。</li></ul><ul id="3f60c1e9-8d99-80d9-a569-ebba9a404f4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有日常、庶民與生活化的特質。</li></ul><ul id="3f60c1e9-8d99-806c-8e9d-d6aa0be6f0a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">形狀規則，適合重複排列與模組化組合。</li></ul><h3 id="3f60c1e9-8d99-80f6-93a7-c9f75fe6bbd2" class="" dir="auto">（2）視覺表現</h3><p id="3f60c1e9-8d99-80fd-a9b5-c45e2f466328" class="" dir="auto">菜籃的重複排列可以形成：</p><ul id="3f60c1e9-8d99-8007-b945-de1fcb550855" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一致的色彩與材質。</li></ul><ul id="3f60c1e9-8d99-80d2-a540-fa3798355fda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有秩序的幾何結構。</li></ul><ul id="3f60c1e9-8d99-808d-8b4c-d1c179de5c13" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明顯的空間節奏。</li></ul><ul id="3f60c1e9-8d99-8051-bedc-c07bfc8364f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可延伸至不同展區的視覺系統。</li></ul><p id="3f60c1e9-8d99-8021-b75b-fda26a58efc9" class="" dir="auto">原本以實用功能為主的市場物件，經過重新組合後，成為展場中具有辨識度的設計元素。</p><h3 id="3f60c1e9-8d99-80dc-8771-da9429a9983b" class="" dir="auto">（3）設計優點</h3><p id="3f60c1e9-8d99-8036-867d-e6bb9f2f1794" class="" dir="auto"><strong>降低主題理解門檻</strong></p><p id="3f60c1e9-8d99-80ce-a9a3-c11c067b9add" class="" dir="auto">觀眾不需要先閱讀文字，即可透過菜籃聯想到市場。</p><p id="3f60c1e9-8d99-8022-92b3-dc4be9a92d82" class="" dir="auto"><strong>建立空間識別</strong></p><p id="3f60c1e9-8d99-80e3-8d6b-f3322bc3556c" class="" dir="auto">不同展示區域可以使用相同物件形成統一風格。</p><p id="3f60c1e9-8d99-80c8-8aea-d48fd208d185" class="" dir="auto"><strong>日常物件的重新詮釋</strong></p><p id="3f60c1e9-8d99-8024-920d-da998fa0b6ef" class="" dir="auto">將平凡的市場工具轉化為展場構件，呼應設計介入日常生活的概念。</p><p id="3f60c1e9-8d99-80a8-889b-e30c47f7e092" class="" dir="auto"><strong>強化市場舞台的意象</strong></p><p id="3f60c1e9-8d99-80ac-9b7d-f599f783c24b" class="" dir="auto">菜籃不只是裝飾，也可被理解為構成舞台場景的道具。</p><h3 id="3f60c1e9-8d99-80a5-9f7c-f7b67277b08d" class="" dir="auto">（4）值得檢視的限制</h3><p id="3f60c1e9-8d99-80f4-8b34-f988dd49059f" class="" dir="auto">大量使用同一視覺元素，也可能使部分資訊或功能性裝置融入背景。</p><p id="3f60c1e9-8d99-80f0-80f9-c20d071f40c8" class="" dir="auto">因此需要區分：</p><ul id="3f60c1e9-8d99-80eb-9512-e4fdfc105055" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺一致性：</strong> 展場元素是否具有共同風格。</li></ul><ul id="3f60c1e9-8d99-8069-bcb9-d19529407b91" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺層級：</strong> 哪些資訊應該最先被注意。</li></ul><ul id="3f60c1e9-8d99-806d-8f43-e298f1900118" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>功能辨識：</strong> 觀眾能否清楚知道物件的用途。</li></ul><p id="3f60c1e9-8d99-8087-805d-e6c65b38e3ca" class="" dir="auto">三者並不完全相同。</p><h2 id="3f60c1e9-8d99-806a-9ea3-dc99df5358be" class="" dir="auto">2. 「市場如戲」的視覺轉譯</h2><p id="3f60c1e9-8d99-80d2-a1bc-d6bfa5684214" class="" dir="auto">展覽以市場作為舞台，將攤商、顧客與設計師視為不同角色。</p><h3 id="3f60c1e9-8d99-8013-9534-c6733e9a5676" class="" dir="auto">視覺與敘事對應</h3><table id="3f60c1e9-8d99-8053-ae14-d8f56bd12698" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-8074-81df-fc2ba716d6d2" dir="ltr"><th id="|X@Z" class="simple-table-header-color simple-table-header">戲劇概念</th><th id="p?hi" class="simple-table-header-color simple-table-header">市場對應</th></tr></thead><tbody><tr id="3f60c1e9-8d99-8061-8f1b-f25e333f92bb" dir="ltr"><td id="|X@Z" class="">舞台</td><td id="p?hi" class="">市場與商圈</td></tr><tr id="3f60c1e9-8d99-803a-bde6-fbf50732d1db" dir="ltr"><td id="|X@Z" class="">演員</td><td id="p?hi" class="">攤商、顧客、設計師</td></tr><tr id="3f60c1e9-8d99-80e6-a0ac-d616712b470f" dir="ltr"><td id="|X@Z" class="">道具</td><td id="p?hi" class="">菜籃、商品、招牌、生活物件</td></tr><tr id="3f60c1e9-8d99-808f-bc65-c2e6aa1a1b3d" dir="ltr"><td id="|X@Z" class="">場景</td><td id="p?hi" class="">不同市場與地方空間</td></tr><tr id="3f60c1e9-8d99-8031-acc8-c58a317473e4" dir="ltr"><td id="|X@Z" class="">劇情</td><td id="p?hi" class="">日常交易、地方故事、改造過程</td></tr><tr id="3f60c1e9-8d99-809b-be75-d3a73aa0f6bf" dir="ltr"><td id="|X@Z" class="">幕後工作</td><td id="p?hi" class="">研究、訪談、協調、設計執行</td></tr></tbody></table><h3 id="3f60c1e9-8d99-80d1-a580-c7f56a246e65" class="" dir="auto">設計特色</h3><ul id="3f60c1e9-8d99-80c5-837e-e41c4ea02572" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以具體的戲劇比喻組織抽象的地方設計議題。</li></ul><ul id="3f60c1e9-8d99-807d-a60d-e901b488e96d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓市場不只是被觀看的空間，也成為具有角色與故事的場域。</li></ul><ul id="3f60c1e9-8d99-804c-949f-efa8ba21f2de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將設計師的工作納入市場運作，而非獨立於地方生活之外。</li></ul><h3 id="3f60c1e9-8d99-8021-818b-f6b93f757f34" class="" dir="auto">分析問題</h3><p id="3f60c1e9-8d99-80d3-80b3-f0572c7abe2a" class="" dir="auto">市場舞台的比喻雖然容易理解，但也需要確認展場是否讓觀眾清楚辨認：</p><ol type="1" id="3f60c1e9-8d99-80b3-927a-e8549c22e332" class="numbered-list" start="1" dir="auto"><li>每個角色在市場中的功能。</li></ol><ol type="1" id="3f60c1e9-8d99-8058-bd15-e98ecab8db4c" class="numbered-list" start="2" dir="auto"><li>不同角色之間的需求差異。</li></ol><ol type="1" id="3f60c1e9-8d99-8044-b075-df6243ca1ff6" class="numbered-list" start="3" dir="auto"><li>設計如何回應這些差異。</li></ol><ol type="1" id="3f60c1e9-8d99-8074-8a2f-c76a0d38d277" class="numbered-list" start="4" dir="auto"><li>最終改造成果與前面角色故事的關係。</li></ol><p id="3f60c1e9-8d99-80fc-9fcb-c58bd2e3d6a5" class="" dir="auto">若只有強烈的舞台氛圍，而缺乏明確的內容承接，戲劇形式可能比設計議題本身更容易被記住。</p><hr id="3f60c1e9-8d99-807f-85d3-f2f810713357" dir="auto"/><h1 id="3f60c1e9-8d99-800f-9b53-dc3e547fa8c0" class="" dir="auto">五、空間敘事與角色安排</h1><h2 id="3f60c1e9-8d99-8044-b8fd-dcc62e766e99" class="" dir="auto">1. 以角色而非地區作為敘事方式</h2><p id="3f60c1e9-8d99-80bd-9b2f-d996334d5af9" class="" dir="auto">展覽透過經營者、消費者與設計師等視角，介紹市場中的不同經驗。</p><p id="3f60c1e9-8d99-80c2-93c4-f8b1e86574da" class="" dir="auto">相較於單純依照縣市或市場名稱分類，角色敘事具有不同的優勢。</p><h3 id="3f60c1e9-8d99-800a-92d5-ffd8e66d486b" class="" dir="auto">（1）從人出發</h3><p id="3f60c1e9-8d99-8039-af2a-d7ea4fa99906" class="" dir="auto">市場不只是建築與商業設施，也包含人際關係、工作經驗與地方記憶。</p><h3 id="3f60c1e9-8d99-801e-bdf7-d4232450b3aa" class="" dir="auto">（2）建立多重視角</h3><p id="3f60c1e9-8d99-80f1-8829-fb7c5b8464bd" class="" dir="auto">同一個市場空間，對不同使用者可能具有不同意義。</p><h3 id="3f60c1e9-8d99-80ba-b007-f67cef9aae5f" class="" dir="auto">（3）連結設計與生活</h3><p id="3f60c1e9-8d99-8068-9a0c-c5dcfdd302b1" class="" dir="auto">設計師的工作可以被放回實際使用情境中理解，而非只展示最終成果。</p><h2 id="3f60c1e9-8d99-80a8-ac84-e31a3f86b010" class="" dir="auto">2. 生意人的角色</h2><p id="3f60c1e9-8d99-80dc-bcff-de6d7491ab0d" class="" dir="auto">主要可連結的展示內容包括：</p><ul id="3f60c1e9-8d99-806a-aee2-f1769b6100c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">攤商的日常工作。</li></ul><ul id="3f60c1e9-8d99-803d-8a91-fd0ae1ea3257" class="bulleted-list" dir="auto"><li style="list-style-type:disc">長期經營累積的地方經驗。</li></ul><ul id="3f60c1e9-8d99-8013-bc25-f4f9a7d39175" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與熟客及社區的互動。</li></ul><ul id="3f60c1e9-8d99-803e-82ca-c3c35a66cebf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對空間、設備與營業方式的需求。</li></ul><ul id="3f60c1e9-8d99-80f3-affb-e0f1bc653250" class="bulleted-list" dir="auto"><li style="list-style-type:disc">面對改造時可能存在的顧慮。</li></ul><h3 id="3f60c1e9-8d99-8000-8089-cfec9a311bf1" class="" dir="auto">設計分析</h3><p id="3f60c1e9-8d99-8022-866d-f6297ccecafe" class="" dir="auto">以生意人為敘事起點，有助於避免將市場改造描述成單純由設計師主導的過程。</p><p id="3f60c1e9-8d99-80db-87f6-f47409e811f9" class="" dir="auto">但除了人物故事，也可以加入更具體的使用需求，例如招牌是否容易辨識、商品如何陳列，以及改造是否影響原本的營業習慣。</p><h2 id="3f60c1e9-8d99-809f-8ec6-ca2f5c0419f0" class="" dir="auto">3. 消費者的角色</h2><p id="3f60c1e9-8d99-8046-ae9f-f02e046f5602" class="" dir="auto">主要可連結的展示內容包括：</p><ul id="3f60c1e9-8d99-80cb-a921-ced69064402c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">採買經驗。</li></ul><ul id="3f60c1e9-8d99-806c-aa7a-f0617dbed4eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">市場記憶與情感。</li></ul><ul id="3f60c1e9-8d99-80f1-9d9b-f95bbe4396ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對商品、價格與服務的期待。</li></ul><ul id="3f60c1e9-8d99-80a3-9709-c1ac31a263f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對動線、環境與資訊的需求。</li></ul><ul id="3f60c1e9-8d99-806d-93d2-f8d011e7b1ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同世代對市場的印象。</li></ul><h3 id="3f60c1e9-8d99-80e0-b907-d1028d1b9643" class="" dir="auto">設計分析</h3><p id="3f60c1e9-8d99-8082-b25c-e7b69eb20396" class="" dir="auto">消費者的故事有助於建立市場的親切感與文化價值。</p><p id="3f60c1e9-8d99-8020-886c-ed420affcd42" class="" dir="auto">但若內容主要集中於回憶與情感，可能較難直接連結到市場設計的具體需求。</p><p id="3f60c1e9-8d99-80ab-978e-ffcee0026380" class="" dir="auto">因此可以加入消費者實際使用市場時的情境，讓生活故事與設計問題產生關聯。</p><h2 id="3f60c1e9-8d99-804b-a141-eb7b0162c1b0" class="" dir="auto">4. 設計師的角色</h2><p id="3f60c1e9-8d99-803d-9fea-ccc777be4ebd" class="" dir="auto">主要可連結的展示內容包括：</p><ul id="3f60c1e9-8d99-802a-94f7-e32970a65a52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">田野調查。</li></ul><ul id="3f60c1e9-8d99-8022-8f9e-c887dc9ad15f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地方訪談。</li></ul><ul id="3f60c1e9-8d99-804d-9bff-f06c2b01304a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">需求分析。</li></ul><ul id="3f60c1e9-8d99-80d5-be49-dd32c515d850" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計提案。</li></ul><ul id="3f60c1e9-8d99-800e-8da0-e8afc74d5df3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與攤商及管理單位的溝通。</li></ul><ul id="3f60c1e9-8d99-80ac-8f47-e19f332e47c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺、空間與服務的設計成果。</li></ul><h3 id="3f60c1e9-8d99-8001-9020-dd1e273d6a6a" class="" dir="auto">設計分析</h3><p id="3f60c1e9-8d99-80fd-9267-eb00132bc793" class="" dir="auto">設計師展區的重要性，在於說明設計並非單純創作美觀的視覺形式，而是需要理解地方條件並進行協調。</p><p id="3f60c1e9-8d99-801b-a90b-ee3f6cf23f42" class="" dir="auto">但如果研究與討論過程主要收錄在書冊中，較難在短時間內建立設計問題與最終成果之間的關係。</p><hr id="3f60c1e9-8d99-805c-9888-df38ca663d73" dir="auto"/><h1 id="3f60c1e9-8d99-804f-93d4-d92539903f49" class="" dir="auto">六、互動設計分析</h1><h2 id="3f60c1e9-8d99-80b0-9279-f37f18d8c42f" class="" dir="auto">1. 角色鏡子</h2><p id="3f60c1e9-8d99-8008-a717-d6891431cbfd" class="" dir="auto">展場使用鏡面與第一人稱文字，例如：</p><ul id="3f60c1e9-8d99-80e8-a8bb-eb31ff4e3968" class="bulleted-list" dir="auto"><li style="list-style-type:disc">今天我是生意人。</li></ul><ul id="3f60c1e9-8d99-80b7-89a7-f3edcc427e84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">今天我是設計師。</li></ul><h3 id="3f60c1e9-8d99-8094-bc4a-f2b441e9b9e9" class="" dir="auto">（1）設計原理</h3><p id="3f60c1e9-8d99-808e-87ce-d09abc5183dd" class="" dir="auto">鏡面讓觀眾看見自己，第一人稱文字則提供暫時轉換角色的敘事提示。</p><p id="3f60c1e9-8d99-8034-9dc5-cce72e0dcc16" class="" dir="auto">兩者結合，使觀眾不只是閱讀角色介紹，而是透過自身影像參與展示。</p><h3 id="3f60c1e9-8d99-808c-9477-ffceb22bee09" class="" dir="auto">（2）視覺特色</h3><ul id="3f60c1e9-8d99-80fc-aaee-d4edcce81c10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以反射影像吸引注意。</li></ul><ul id="3f60c1e9-8d99-8006-a649-f1c097e9329a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">互動方式簡單，不需要學習操作。</li></ul><ul id="3f60c1e9-8d99-80c3-becc-f64d09f5b43b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合拍照與停留。</li></ul><ul id="3f60c1e9-8d99-804a-9d5b-c3f10168e2c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將抽象的角色轉換轉化為具體視覺經驗。</li></ul><h3 id="3f60c1e9-8d99-808e-a394-fcacfa00b349" class="" dir="auto">（3）與策展理念的關係</h3><p id="3f60c1e9-8d99-8055-93c4-c219591a6a47" class="" dir="auto">市場由不同角色共同組成，鏡子則讓觀眾在視覺上暫時成為其中一員。</p><p id="3f60c1e9-8d99-80b1-84d4-c3631166f7a7" class="" dir="auto">這種設計與「市場是一座舞台」的概念具有一致性。</p><h3 id="3f60c1e9-8d99-8080-829d-f2ae45bea236" class="" dir="auto">（4）可能的限制</h3><p id="3f60c1e9-8d99-8074-a848-cee1e11d6357" class="" dir="auto">鏡子雖然容易吸引觀眾，但角色名稱本身未必足以說明不同角色的需求。</p><p id="3f60c1e9-8d99-807a-bf13-e80e812fcf14" class="" dir="auto">若缺少後續資訊，互動可能主要停留在拍照與短暫的角色想像。</p><h3 id="3f60c1e9-8d99-80d1-b081-d308b07f899a" class="" dir="auto">（5）改善方向</h3><p id="3f60c1e9-8d99-8054-9947-d92dd5b45ed6" class="" dir="auto">在鏡面附近加入簡短的角色情境問題。</p><table id="3f60c1e9-8d99-8009-89fc-ff2c434ef2d9" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-8011-9539-f6558bffd214" dir="ltr"><th id="zz~K" class="simple-table-header-color simple-table-header">角色</th><th id="YWCy" class="simple-table-header-color simple-table-header">示意問題</th></tr></thead><tbody><tr id="3f60c1e9-8d99-8096-9817-dbb5d9d2a5c8" dir="ltr"><td id="zz~K" class="">生意人</td><td id="YWCy" class="">如何讓新顧客更容易認得自己的攤位？</td></tr><tr id="3f60c1e9-8d99-80f9-a5bf-e10377cf9ec3" dir="ltr"><td id="zz~K" class="">消費者</td><td id="YWCy" class="">第一次來到市場時，如何找到需要的商品？</td></tr><tr id="3f60c1e9-8d99-80b1-b096-da884c49878d" dir="ltr"><td id="zz~K" class="">設計師</td><td id="YWCy" class="">如何改善市場，同時保留原本的地方特色？</td></tr></tbody></table><p id="3f60c1e9-8d99-80b2-bb7c-e39565771a9c" class="" dir="auto">這些問題可作為角色展區與設計案例之間的轉場。</p><h2 id="3f60c1e9-8d99-806c-a699-cbbfda36cb41" class="" dir="auto">2. 錄音互動</h2><p id="3f60c1e9-8d99-8051-90a9-dfb4cf232ec8" class="" dir="auto">展場設有邀請觀眾分享市場經驗的錄音互動。</p><h3 id="3f60c1e9-8d99-80b1-a4c3-f495fe5c1124" class="" dir="auto">設計意義</h3><ul id="3f60c1e9-8d99-801e-ab7e-e811e8bf10e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將觀眾的個人經驗納入市場敘事。</li></ul><ul id="3f60c1e9-8d99-80c3-a59f-da212b1d53a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呼應市場由不同人共同參與的概念。</li></ul><ul id="3f60c1e9-8d99-80c1-b968-c91768f53ce9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓觀眾不只是觀看既有故事，也有機會表達自己的記憶。</li></ul><h3 id="3f60c1e9-8d99-80dc-9316-df477c932788" class="" dir="auto">分析重點</h3><ul id="3f60c1e9-8d99-8072-8cc8-d23758cac47d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">錄音裝置是否具有清楚的使用說明。</li></ul><ul id="3f60c1e9-8d99-80b8-8d75-c7bdca846598" class="bulleted-list" dir="auto"><li style="list-style-type:disc">問題是否與前後展區內容相關。</li></ul><ul id="3f60c1e9-8d99-8025-a1e5-e2df513f0a6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">觀眾能否理解錄音的用途。</li></ul><ul id="3f60c1e9-8d99-80bc-9c16-ff357e91821a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝置是否提供明確的操作回饋。</li></ul><p id="3f60c1e9-8d99-80f4-8e3f-d6ea15dbcfad" class="" dir="auto">目前無法確認錄音是否會公開播放、保存或用於後續研究，因此不宜將這些用途視為已確認的展覽功能。</p><h2 id="3f60c1e9-8d99-80ee-a32d-f3305eb122cf" class="" dir="auto">3. 投票互動</h2><p id="3f60c1e9-8d99-80e2-984a-c8dfd49ec22c" class="" dir="auto">投票提供觀眾在參觀過程中表達選擇或想法的機會。</p><h3 id="3f60c1e9-8d99-80c6-a9c7-fec7cbc05eb5" class="" dir="auto">設計功能</h3><ul id="3f60c1e9-8d99-80e7-bf06-e1a6362f5340" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加觀眾的參與感。</li></ul><ul id="3f60c1e9-8d99-80c2-8f74-f960890f9f59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">形成展覽內容的回顧。</li></ul><ul id="3f60c1e9-8d99-804c-955b-d8b65543b1f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過簡單操作降低互動門檻。</li></ul><h3 id="3f60c1e9-8d99-8068-b6dd-c5dcdd74f9b8" class="" dir="auto">值得檢視的問題</h3><ul id="3f60c1e9-8d99-80ce-86ae-d2ae7b5e512a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">投票題目是否呼應前面的展示內容。</li></ul><ul id="3f60c1e9-8d99-800d-8972-d26096e3353e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">投票結果是否具有清楚的呈現方式。</li></ul><ul id="3f60c1e9-8d99-80d6-81f0-e453ff6d76e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">投票與出口導覽是否形成連續的動線。</li></ul><ul id="3f60c1e9-8d99-80a4-bec6-f451e699668e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">投票裝置是否可能遮蔽其他重要資訊。</li></ul><p id="3f60c1e9-8d99-802b-a0f4-c20e47f1efe3" class="" dir="auto">互動裝置的評價不應只看是否有趣，也需要分析其與策展內容的關聯。</p><hr id="3f60c1e9-8d99-80ba-95bf-da9a5e905362" dir="auto"/><h1 id="3f60c1e9-8d99-806e-a6a1-d8a309cfb44b" class="" dir="auto">七、資訊設計：展示成果與設計理由之間的連結</h1><h2 id="3f60c1e9-8d99-8037-88fb-ea4ddffefe80" class="" dir="auto">1. 核心問題</h2><p id="3f60c1e9-8d99-8085-8811-c7fa877f2d10" class="" dir="auto">《好市有戲》展示了市場改造的實體成果、視覺識別、人物故事及設計研究資料。</p><p id="3f60c1e9-8d99-803f-b85e-e093de22e5ea" class="" dir="auto">然而，成果的可見度與設計動機的可見度並不完全相同。</p><p id="3f60c1e9-8d99-8080-9eaf-fe3f4daacccc" class="" dir="auto">例如：</p><ul id="3f60c1e9-8d99-80f9-8cf6-f5a34354e2c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">新招牌使用了什麼字體？</li></ul><ul id="3f60c1e9-8d99-80c1-b7a3-e01bc895d5db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">為什麼選擇這種字體？</li></ul><ul id="3f60c1e9-8d99-808d-80cc-d472d9a124e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">新的色彩與市場文化有什麼關係？</li></ul><ul id="3f60c1e9-8d99-80a9-a4f6-d4d3ba92a4c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">原本的資訊排列存在什麼需求？</li></ul><ul id="3f60c1e9-8d99-800e-9042-db0f2baab6d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">改造方案如何回應攤商與消費者的使用情境？</li></ul><p id="3f60c1e9-8d99-80f8-9591-ea0fd9566fcc" class="" dir="auto">這些問題是理解設計決策的重要內容。</p><p id="3f60c1e9-8d99-800a-a072-cdce2d024ba6" class="" dir="auto">若相關說明主要收錄於研究書冊，展場雖然具有完整資料，卻可能缺少容易快速理解的資訊層級。</p><h2 id="3f60c1e9-8d99-804e-a885-d530ffad3dd6" class="" dir="auto">2. 書冊展示的優點</h2><ul id="3f60c1e9-8d99-8091-b9d0-eab9a8065975" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留完整的研究內容。</li></ul><ul id="3f60c1e9-8d99-8069-a992-d394998219df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">能呈現田野調查與地方訪談。</li></ul><ul id="3f60c1e9-8d99-8015-969c-e89009e5d491" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免將設計簡化成最終視覺成果。</li></ul><ul id="3f60c1e9-8d99-8096-b403-de740b383813" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提供深入研究的可能。</li></ul><ul id="3f60c1e9-8d99-80ff-8588-c10d63cba726" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓專業觀眾了解設計過程與方法。</li></ul><h2 id="3f60c1e9-8d99-8077-a78a-dbdd0d2acf5c" class="" dir="auto">3. 書冊展示的限制</h2><ul id="3f60c1e9-8d99-8002-9339-eb9c5fe7eb8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">閱讀需要較長的停留時間。</li></ul><ul id="3f60c1e9-8d99-80a6-a675-c488882ed0c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量文字不容易快速掃描。</li></ul><ul id="3f60c1e9-8d99-8038-9d7a-ea009769f54d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重要設計理由可能埋藏在細節中。</li></ul><ul id="3f60c1e9-8d99-80e1-b3d5-c66778daf6cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">成果與原因可能分散於不同媒介。</li></ul><ul id="3f60c1e9-8d99-807e-932d-df5197ce9c3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同閱讀習慣的觀眾，接觸到的資訊深度可能差異很大。</li></ul><p id="3f60c1e9-8d99-80d7-8bd7-c63018600571" class="" dir="auto">這裡的問題並非缺少資訊，而是：</p><p id="3f60c1e9-8d99-8063-a7d6-cee4505d966d" class="" dir="auto"><strong>資訊的存在，不等於資訊具有適當的可見度。</strong></p><h2 id="3f60c1e9-8d99-80a2-9d80-d5e521dfea6f" class="" dir="auto">4. 建立三層資訊架構</h2><table id="3f60c1e9-8d99-8070-b059-cc376a9980ba" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-8079-a85e-d96240ec86a1" dir="ltr"><th id="UAV|" class="simple-table-header-color simple-table-header">層級</th><th id="vs`I" class="simple-table-header-color simple-table-header">主要目的</th><th id="|sLt" class="simple-table-header-color simple-table-header">適合的展示形式</th></tr></thead><tbody><tr id="3f60c1e9-8d99-8042-9631-dc7f13ec0eb5" dir="ltr"><td id="UAV|" class="">第一層：吸引注意</td><td id="vs`I" class="">快速認識市場特色與成果</td><td id="|sLt" class="">實體展品、圖片、標題</td></tr><tr id="3f60c1e9-8d99-8031-921e-d021095c86b5" dir="ltr"><td id="UAV|" class="">第二層：理解理由</td><td id="vs`I" class="">了解需求、設計考量與方案</td><td id="|sLt" class="">對照圖、簡短說明、流程圖</td></tr><tr id="3f60c1e9-8d99-80f4-a818-ccdc2fface04" dir="ltr"><td id="UAV|" class="">第三層：深入研究</td><td id="vs`I" class="">了解完整調查與協作過程</td><td id="|sLt" class="">書冊、訪談、詳細資料</td></tr></tbody></table><h3 id="3f60c1e9-8d99-8068-9998-d63e8a58c809" class="" dir="auto">建議的案例展示格式</h3><p id="3f60c1e9-8d99-80e8-8ab3-d598c3f33190" class="" dir="auto"><strong>市場特色</strong></p><p id="3f60c1e9-8d99-8050-912a-e9f5fd0a1686" class="" dir="auto">介紹地方背景與既有文化。</p><p id="3f60c1e9-8d99-80ee-ae8d-f078f432db99" class="" dir="auto">↓</p><p id="3f60c1e9-8d99-8030-9729-fdfdbd575419" class="" dir="auto"><strong>原本的需求</strong></p><p id="3f60c1e9-8d99-8026-8efb-d733985ea5f4" class="" dir="auto">說明市場希望改善或發展的面向。</p><p id="3f60c1e9-8d99-8091-ba97-f52dccaf2846" class="" dir="auto">↓</p><p id="3f60c1e9-8d99-80c8-b08d-ccdb2e4eea23" class="" dir="auto"><strong>設計考量</strong></p><p id="3f60c1e9-8d99-8005-bf4a-e249fa072089" class="" dir="auto">說明字體、色彩、空間或服務設計的選擇理由。</p><p id="3f60c1e9-8d99-8041-b925-f496be84905d" class="" dir="auto">↓</p><p id="3f60c1e9-8d99-8009-a072-f6d92743c7c2" class="" dir="auto"><strong>設計成果</strong></p><p id="3f60c1e9-8d99-80a9-a6bc-f657266f7570" class="" dir="auto">展示最後完成的視覺或空間形式。</p><p id="3f60c1e9-8d99-8041-a532-db71d7b81f71" class="" dir="auto">↓</p><p id="3f60c1e9-8d99-80f7-8fa2-f736d8990218" class="" dir="auto"><strong>深入資料</strong></p><p id="3f60c1e9-8d99-801e-9068-e622ddbf36d5" class="" dir="auto">提供書冊與研究紀錄。</p><p id="3f60c1e9-8d99-80bf-92d1-ca89496b2401" class="" dir="auto">這樣可以保留原本的展示深度，同時降低快速理解設計理念的門檻。</p><h2 id="3f60c1e9-8d99-80af-a397-d379db6b27b3" class="" dir="auto">5. 避免「設計師拯救市場」的敘事</h2><p id="3f60c1e9-8d99-80f8-ad32-dde3eb09949e" class="" dir="auto">展示市場改造的原因時，也需要避免將所有市場描述成原本具有嚴重問題。</p><h3 id="3f60c1e9-8d99-8018-8766-d5174ccc0217" class="" dir="auto">可能產生的誤解</h3><ul id="3f60c1e9-8d99-8061-b287-d81618456107" class="bulleted-list" dir="auto"><li style="list-style-type:disc">原本的市場缺乏美感。</li></ul><ul id="3f60c1e9-8d99-8068-a193-cc20f65f3b2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計師介入後，市場才具有價值。</li></ul><ul id="3f60c1e9-8d99-8045-99dc-c02919e8c7f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地方居民只是等待改善的被動角色。</li></ul><ul id="3f60c1e9-8d99-802b-b632-e9a560ed95fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">市場改造主要依靠外部專業者完成。</li></ul><h3 id="3f60c1e9-8d99-80f0-ae91-d03d0cde3d2b" class="" dir="auto">較適合的表達方式</h3><ul id="3f60c1e9-8d99-80a7-97b0-dd99d62f88bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強調市場原本具有的文化與生活價值。</li></ul><ul id="3f60c1e9-8d99-8026-a173-d1930e62a80d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">說明改造希望回應的具體需求。</li></ul><ul id="3f60c1e9-8d99-805b-b9c2-c8311fc265cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現攤商、居民與設計師的協作。</li></ul><ul id="3f60c1e9-8d99-80a4-9cc8-f69f139b89e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">區分改善機能、建立識別與保存特色等不同目標。</li></ul><p id="3f60c1e9-8d99-80cc-ab80-e77f8b2be6a6" class="" dir="auto"><strong>設計介入的重點不應只是「改造前不好、改造後變好」，而是說明不同需求如何形成設計決策。</strong></p><hr id="3f60c1e9-8d99-8057-a29c-c940bdc654e2" dir="auto"/><h1 id="3f60c1e9-8d99-8042-b6eb-fc387e664fda" class="" dir="auto">八、「桃園商圈探索指南」的視覺與展示設計</h1><h2 id="3f60c1e9-8d99-8040-97b2-ffc2022e25fb" class="" dir="auto">1. 指南的功能</h2><p id="3f60c1e9-8d99-80db-bf9b-e42dcd485e05" class="" dir="auto">展場出口附近設有「桃園商圈探索指南」，提供觀眾進一步認識桃園在地商圈的資訊。</p><h3 id="3f60c1e9-8d99-80d8-957b-f6d8cf76c116" class="" dir="auto">主要功能</h3><ul id="3f60c1e9-8d99-80ed-9991-f22a10ab5f5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整理桃園商圈相關資訊。</li></ul><ul id="3f60c1e9-8d99-80c5-812a-fb13362ca9ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提供展場以外的地方探索方向。</li></ul><ul id="3f60c1e9-8d99-80e7-82d8-d9ecd8ebf0d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">延伸《好市有戲》對市場與商圈的介紹。</li></ul><ul id="3f60c1e9-8d99-8040-87a7-f4648d505ddf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將展覽內容與桃園真實城市空間連結。</li></ul><h2 id="3f60c1e9-8d99-80a0-bf36-da07848c4a70" class="" dir="auto">2. 紙卷形式的設計概念</h2><p id="3f60c1e9-8d99-8053-87e2-d0a572acd610" class="" dir="auto">指南採用類似市場收據的長紙卷形式，並與菜籃結構結合。</p><h3 id="3f60c1e9-8d99-806a-b5d5-c271118eb302" class="" dir="auto">視覺特色</h3><ul id="3f60c1e9-8d99-804c-a525-f5a8fb70bc31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用市場交易常見的紙本形式。</li></ul><ul id="3f60c1e9-8d99-80c6-82dc-fa3dd03c7c61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呼應展覽的市場主題。</li></ul><ul id="3f60c1e9-8d99-8097-ad23-d6806bfa853c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與菜籃共同建立一致的空間語言。</li></ul><ul id="3f60c1e9-8d99-801d-96b1-c0f77ec0c7c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將資訊媒介本身轉化為展場設計元素。</li></ul><h3 id="3f60c1e9-8d99-80d5-bd32-d19d3c80cd15" class="" dir="auto">象徵性解讀</h3><p id="3f60c1e9-8d99-8018-a01f-c3f46afd6eae" class="" dir="auto">市場收據通常代表一次交易完成。</p><p id="3f60c1e9-8d99-802c-b423-d893cc0a364e" class="" dir="auto">若將這個概念延伸至展覽，指南則可以象徵：</p><p id="3f60c1e9-8d99-8011-810b-e2752b45e783" class="" dir="auto"><strong>展覽結束 → 帶走資訊 → 開始探索真實商圈。</strong></p><p id="3f60c1e9-8d99-800e-993d-e72ca5f94828" class="" dir="auto">這是對形式的設計分析，並非已確認的官方設計意圖。</p><h2 id="3f60c1e9-8d99-80f6-a139-c02380d02b7c" class="" dir="auto">3. 展示位置與辨識度</h2><p id="3f60c1e9-8d99-8018-9825-ca657cebed7f" class="" dir="auto">根據現場照片，指南設置於菜籃結構之間，整體形式相對細長，且位於出口附近。</p><h3 id="3f60c1e9-8d99-8059-a424-eb731a27f636" class="" dir="auto">可能存在的問題</h3><p id="3f60c1e9-8d99-80aa-96e9-fba7baf0a11b" class="" dir="auto"><strong>（1）視覺存在感不足</strong></p><p id="3f60c1e9-8d99-80da-af7c-dea0fe83fcd0" class="" dir="auto">菜籃具有較強烈的色彩與結構，指南可能被視為背景或裝飾的一部分。</p><p id="3f60c1e9-8d99-8052-b846-d7ffb1af42c1" class="" dir="auto"><strong>（2）操作方式不夠明確</strong></p><p id="3f60c1e9-8d99-80b6-89c5-c5a088a0cfe7" class="" dir="auto">觀眾可能無法立即判斷指南是否可以拿取、撕取、掃描或閱讀。</p><p id="3f60c1e9-8d99-8001-b1a1-df3e80b579d6" class="" dir="auto"><strong>（3）出口資訊競爭</strong></p><p id="3f60c1e9-8d99-80f4-8073-ed9cbef8dacf" class="" dir="auto">出口前還有投票互動，可能分散觀眾對其他展示內容的注意力。</p><p id="3f60c1e9-8d99-8045-85cd-e6ccd533005f" class="" dir="auto"><strong>（4）行動提示不夠突出</strong></p><p id="3f60c1e9-8d99-8035-895c-cd439f5d7c40" class="" dir="auto">若缺乏明顯的標題或使用說明，觀眾可能不容易理解指南的用途。</p><p id="3f60c1e9-8d99-80ba-a567-ef1fc95f7b63" class="" dir="auto">以上屬於根據照片與現場觀察提出的設計問題，尚不能推論所有觀眾都會忽略指南。</p><h2 id="3f60c1e9-8d99-802c-96cc-ed7a8231074d" class="" dir="auto">4. 改善方案一：移至市場介紹區</h2><p id="3f60c1e9-8d99-8021-ab4b-db86810e647d" class="" dir="auto">將指南主要拿取點設置於最後介紹市場與商圈的區域。</p><h3 id="3f60c1e9-8d99-8073-be89-deca03247364" class="" dir="auto">優點</h3><ul id="3f60c1e9-8d99-80a2-bc21-f074769fbe1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與前面的市場介紹形成直接連結。</li></ul><ul id="3f60c1e9-8d99-8022-827b-e828e0de18a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">觀眾在閱讀相關內容時即可取得資訊。</li></ul><ul id="3f60c1e9-8d99-80d4-9562-cd3174fd4992" class="bulleted-list" dir="auto"><li style="list-style-type:disc">減少理解指南用途所需的額外步驟。</li></ul><ul id="3f60c1e9-8d99-8039-8518-d61b00508150" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加紙本資訊被保存與分享的可能。</li></ul><ul id="3f60c1e9-8d99-801a-abe8-eeea0e884fb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓指南成為展示內容的一部分，而非出口附加資訊。</li></ul><h3 id="3f60c1e9-8d99-80f0-b643-f24a257974ae" class="" dir="auto">需要注意的問題</h3><p id="3f60c1e9-8d99-8028-b037-f9875ea6c890" class="" dir="auto">《好市有戲》介紹全台市場，但探索指南聚焦桃園商圈。</p><p id="3f60c1e9-8d99-8092-9c17-c441d4a3ea09" class="" dir="auto">若直接將兩者並置，可能使觀眾誤認指南涵蓋所有參展市場。</p><p id="3f60c1e9-8d99-8049-a850-f1d928d8d6fb" class="" dir="auto">因此，需要加入清楚的轉場說明。</p><p id="3f60c1e9-8d99-8064-9402-fdc8325cd7b5" class="" dir="auto"><strong>建議示意文案：</strong></p><p id="3f60c1e9-8d99-80cf-8780-db2b85ec8378" class="" dir="auto">「看完台灣各地市場的故事，下一站，走進桃園的商圈。」</p><h2 id="3f60c1e9-8d99-801b-9669-d6644f32b18a" class="" dir="auto">5. 改善方案二：明確標示取用方式</h2><p id="3f60c1e9-8d99-80e2-8b33-dac364e63f93" class="" dir="auto">可加入：</p><ul id="3f60c1e9-8d99-80f8-b763-d5691ff56543" class="bulleted-list" dir="auto"><li style="list-style-type:disc">免費拿取。</li></ul><ul id="3f60c1e9-8d99-8028-b2c3-c433404df996" class="bulleted-list" dir="auto"><li style="list-style-type:disc">掃描 QR Code 收藏。</li></ul><ul id="3f60c1e9-8d99-8034-bc45-d0f4888620be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桃園商圈探索指南。</li></ul><ul id="3f60c1e9-8d99-80e6-bcbb-c0d3b51d43bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商圈特色與走訪資訊。</li></ul><ul id="3f60c1e9-8d99-8079-881d-e9d2d57eee7f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡單的操作箭頭或取用圖示。</li></ul><p id="3f60c1e9-8d99-804b-9f45-cd3be6780409" class="" dir="auto">重點不是增加大量文字，而是提高功能辨識度。</p><h2 id="3f60c1e9-8d99-8047-bb56-e308a94e7243" class="" dir="auto">6. 改善方案三：主要拿取點與出口提醒並存</h2><table id="3f60c1e9-8d99-8002-9004-dd5aa1f376b6" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-8033-bf70-e82f769a8b84" dir="ltr"><th id="C}Sm" class="simple-table-header-color simple-table-header">位置</th><th id="Hs&gt;b" class="simple-table-header-color simple-table-header">設計功能</th></tr></thead><tbody><tr id="3f60c1e9-8d99-8014-bb83-d45e143bac30" dir="ltr"><td id="C}Sm" class="">市場介紹區</td><td id="Hs&gt;b" class="">主要拿取點，結合相關展示內容</td></tr><tr id="3f60c1e9-8d99-80ef-8896-f7cc3858f259" dir="ltr"><td id="C}Sm" class="">出口區</td><td id="Hs&gt;b" class="">再次提醒，提供 QR Code 或簡短說明</td></tr></tbody></table><p id="3f60c1e9-8d99-80e7-805c-ff20ab52b6f1" class="" dir="auto">這種方式能讓指南在不同參觀階段被注意到。</p><p id="3f60c1e9-8d99-80c1-9e38-c1608d5a170c" class="" dir="auto">但實際設置仍需考慮：</p><ul id="3f60c1e9-8d99-8072-a468-f73cad93eebe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人流與停留空間。</li></ul><ul id="3f60c1e9-8d99-8053-a4a7-c18353060b48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙本補充與維護。</li></ul><ul id="3f60c1e9-8d99-80d5-b7a2-c08c9fea6d52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展品安全。</li></ul><ul id="3f60c1e9-8d99-8084-9878-ff34f0e70d56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">展區視覺配置。</li></ul><ul id="3f60c1e9-8d99-8061-a409-d031acd86a07" class="bulleted-list" dir="auto"><li style="list-style-type:disc">出口動線。</li></ul><h2 id="3f60c1e9-8d99-805d-8d59-df5bc7ac7d52" class="" dir="auto">7. 宣傳與資訊延伸的可能性</h2><p id="3f60c1e9-8d99-803d-9a40-cd7cf022db7c" class="" dir="auto">即使取得指南的觀眾未必立即走訪市場，指南仍可能具有資訊傳播上的價值。</p><p id="3f60c1e9-8d99-80f9-9a66-d66dc115655b" class="" dir="auto">例如：</p><ul id="3f60c1e9-8d99-8007-a1bc-d5b9856da716" class="bulleted-list" dir="auto"><li style="list-style-type:disc">增加商圈的曝光機會。</li></ul><ul id="3f60c1e9-8d99-80f1-8940-eb9c03748072" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提供可保存的地方資訊。</li></ul><ul id="3f60c1e9-8d99-80d8-b504-f7f6d5c6d6d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓觀眾之後有機會重新閱讀。</li></ul><ul id="3f60c1e9-8d99-8053-9e39-eccedfe38029" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提供分享給他人的媒介。</li></ul><p id="3f60c1e9-8d99-80dd-a8c4-fed64634035d" class="" dir="auto">但這些屬於可能的傳播途徑，不能直接視為已經發生的宣傳成效。</p><p id="3f60c1e9-8d99-8066-afae-c1bfd00c2b94" class="" dir="auto">本項分析的重點仍應放在<strong>指南是否容易被發現、理解與使用</strong>，而非推測後續走訪人數。</p><hr id="3f60c1e9-8d99-8018-9709-f4c58c7201cb" dir="auto"/><h1 id="3f60c1e9-8d99-8020-b425-de0a0c00deca" class="" dir="auto">九、視覺一致性與資訊清晰度的關係</h1><h2 id="3f60c1e9-8d99-80dd-b492-c96e4013dfd1" class="" dir="auto">1. 視覺一致性</h2><p id="3f60c1e9-8d99-807b-a4f8-feb37835ccd6" class="" dir="auto">《好市有戲》透過菜籃、鏡子、市場物件與紙卷等元素，建立共同的市場視覺語言。</p><h3 id="3f60c1e9-8d99-804e-941f-c1ce7a983efb" class="" dir="auto">優點</h3><ul id="3f60c1e9-8d99-8088-9526-eb8a83536627" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強化展覽識別。</li></ul><ul id="3f60c1e9-8d99-80ea-b6a1-d836aa2da445" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立整體氛圍。</li></ul><ul id="3f60c1e9-8d99-80e6-ba65-f7dd78cdb060" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓不同展區產生關聯。</li></ul><ul id="3f60c1e9-8d99-8083-b7de-e202814a4f37" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提升主題的完整性。</li></ul><h2 id="3f60c1e9-8d99-80e1-8203-f4536ef67f54" class="" dir="auto">2. 視覺層級</h2><p id="3f60c1e9-8d99-8008-b6a7-c57bfdfe9833" class="" dir="auto">視覺層級關注的是不同資訊的重要性如何被表現。</p><p id="3f60c1e9-8d99-8097-a58f-e38c10a5fd64" class="" dir="auto">常見方法包括：</p><ul id="3f60c1e9-8d99-8012-8931-dd75f1a81c5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字級大小。</li></ul><ul id="3f60c1e9-8d99-80ee-9f6f-fe4841a93b39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩對比。</li></ul><ul id="3f60c1e9-8d99-8071-8bf6-e939844e4827" class="bulleted-list" dir="auto"><li style="list-style-type:disc">空間位置。</li></ul><ul id="3f60c1e9-8d99-80f2-8897-d9e8588a62ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白與排列。</li></ul><ul id="3f60c1e9-8d99-8046-953f-dac4be3eaac2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像比例。</li></ul><ul id="3f60c1e9-8d99-80b7-8aee-c59de476378e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">資訊分組。</li></ul><ul id="3f60c1e9-8d99-80ca-88e1-df647f6d6c9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題與內文的區分。</li></ul><h3 id="3f60c1e9-8d99-807d-8839-d297eca0419e" class="" dir="auto">重要區別</h3><p id="3f60c1e9-8d99-8098-8c58-d56549f812bd" class="" dir="auto"><strong>視覺一致性回答的是：這些元素是否屬於同一套設計系統？</strong></p><p id="3f60c1e9-8d99-8097-94c7-d2b4ea419fe2" class="" dir="auto"><strong>視覺層級回答的是：觀眾應該先注意哪個元素？</strong></p><p id="3f60c1e9-8d99-804a-8351-ccbb8a454aef" class="" dir="auto">因此，展場即使具有高度一致的視覺風格，也可能存在重要資訊不夠突出的情況。</p><h2 id="3f60c1e9-8d99-80d3-bb37-c56122d81e90" class="" dir="auto">3. 功能辨識與操作提示</h2><p id="3f60c1e9-8d99-805b-93d8-da2c497ba281" class="" dir="auto">功能性展示除了符合視覺風格，也需要讓觀眾知道如何使用。</p><p id="3f60c1e9-8d99-80e9-a13f-f52e3f3febb4" class="" dir="auto">例如：</p><table id="3f60c1e9-8d99-80e2-8e08-ea0d6396da7e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-80ce-8fb4-e7832f550551" dir="ltr"><th id="ER[i" class="simple-table-header-color simple-table-header">展示物</th><th id="{iBy" class="simple-table-header-color simple-table-header">需要辨識的功能</th></tr></thead><tbody><tr id="3f60c1e9-8d99-800d-abdc-f55731016496" dir="ltr"><td id="ER[i" class="">鏡子</td><td id="{iBy" class="">觀看自己與角色文字</td></tr><tr id="3f60c1e9-8d99-8006-b931-ea59f76e3d57" dir="ltr"><td id="ER[i" class="">錄音裝置</td><td id="{iBy" class="">知道如何開始、完成錄音</td></tr><tr id="3f60c1e9-8d99-80de-886d-f2d1ebbafc01" dir="ltr"><td id="ER[i" class="">投票裝置</td><td id="{iBy" class="">理解題目與操作方式</td></tr><tr id="3f60c1e9-8d99-807e-b451-f5a0568b3336" dir="ltr"><td id="ER[i" class="">研究書冊</td><td id="{iBy" class="">知道可以翻閱</td></tr><tr id="3f60c1e9-8d99-809a-8676-f28462e9ec4c" dir="ltr"><td id="ER[i" class="">探索指南</td><td id="{iBy" class="">知道可以取得或掃描</td></tr></tbody></table><h3 id="3f60c1e9-8d99-80c7-97ee-eeb92520e6fa" class="" dir="auto">設計上的核心問題</h3><p id="3f60c1e9-8d99-806b-8b98-fea113ef9749" class="" dir="auto">當功能性物件過度融入展場造型時，可能降低其操作提示的清晰度。</p><p id="3f60c1e9-8d99-8064-8c40-ecda8bb7a7e4" class="" dir="auto">因此，概念性與功能性需要同時考量，而不是只追求形式統一。</p><hr id="3f60c1e9-8d99-80e1-9df5-cad6b7b0deee" dir="auto"/><h1 id="3f60c1e9-8d99-8072-954e-dcc3c515b936" class="" dir="auto">十、《好市有戲》與《桃園流》的主題連結</h1><h2 id="3f60c1e9-8d99-8097-a39b-ed0573799e85" class="" dir="auto">1. 市場作為城市流動的縮影</h2><p id="3f60c1e9-8d99-8088-9483-d102c566777e" class="" dir="auto">市場本身具有多種流動形式。</p><table id="3f60c1e9-8d99-8077-a8fc-d8496b810d85" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-80d7-8b32-d33d7d9e3641" dir="ltr"><th id="v;Ft" class="simple-table-header-color simple-table-header">流動類型</th><th id="bGkj" class="simple-table-header-color simple-table-header">市場中的表現</th></tr></thead><tbody><tr id="3f60c1e9-8d99-806a-acee-da85ed67368b" dir="ltr"><td id="v;Ft" class="">人流</td><td id="bGkj" class="">攤商、顧客與居民的往來</td></tr><tr id="3f60c1e9-8d99-8012-85c5-ec9f2431aee3" dir="ltr"><td id="v;Ft" class="">物流</td><td id="bGkj" class="">商品進貨、運輸與販售</td></tr><tr id="3f60c1e9-8d99-80f6-a9d7-d0614166b9ea" dir="ltr"><td id="v;Ft" class="">資訊流</td><td id="bGkj" class="">商品資訊、價格、招牌與口碑</td></tr><tr id="3f60c1e9-8d99-8087-9f9b-c33d4c1c5ca6" dir="ltr"><td id="v;Ft" class="">文化流</td><td id="bGkj" class="">飲食、語言、生活習慣與地方記憶</td></tr><tr id="3f60c1e9-8d99-8092-90fb-ca975ca964b9" dir="ltr"><td id="v;Ft" class="">商業流</td><td id="bGkj" class="">交易、消費與地方經濟活動</td></tr><tr id="3f60c1e9-8d99-804d-a8a7-f3b6b859bd9a" dir="ltr"><td id="v;Ft" class="">設計流</td><td id="bGkj" class="">新觀念、設計方法與地方協作</td></tr></tbody></table><p id="3f60c1e9-8d99-8039-aebd-feb42e224bad" class="" dir="auto">因此，《好市有戲》可以透過市場日常，呈現《桃園流》所強調的人、文化與產業交流。</p><h2 id="3f60c1e9-8d99-805b-b8d7-dcd7b0839065" class="" dir="auto">2. 與「一碗桃園流」的比較</h2><p id="3f60c1e9-8d99-8010-8242-ee47a17d9bf8" class="" dir="auto">「一碗桃園流」與《好市有戲》都使用日常生活中的物件，轉譯抽象的城市文化。</p><table id="3f60c1e9-8d99-806c-815b-dc80775050bd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-80f6-b0dc-dd3f5be43e48" dir="ltr"><th id="HdTi" class="simple-table-header-color simple-table-header">比較項目</th><th id="MmS@" class="simple-table-header-color simple-table-header">一碗桃園流</th><th id="EV=|" class="simple-table-header-color simple-table-header">好市有戲</th></tr></thead><tbody><tr id="3f60c1e9-8d99-80f7-adb8-d1a673e142a3" dir="ltr"><td id="HdTi" class="">核心媒介</td><td id="MmS@" class="">料理、食材、盤器</td><td id="EV=|" class="">菜籃、鏡子、市場物件</td></tr><tr id="3f60c1e9-8d99-801a-bd61-d937dd34af3e" dir="ltr"><td id="HdTi" class="">主要概念</td><td id="MmS@" class="">多元文化交流</td><td id="EV=|" class="">市場生活與設計協作</td></tr><tr id="3f60c1e9-8d99-80f0-9c77-d726a8e76e80" dir="ltr"><td id="HdTi" class="">表達方式</td><td id="MmS@" class="">味覺與飲食象徵</td><td id="EV=|" class="">視覺、空間與角色敘事</td></tr><tr id="3f60c1e9-8d99-805c-af6e-f93510316878" dir="ltr"><td id="HdTi" class="">日常性</td><td id="MmS@" class="">飲食文化</td><td id="EV=|" class="">市場採買與商業生活</td></tr><tr id="3f60c1e9-8d99-8062-9169-cc9b64681d04" dir="ltr"><td id="HdTi" class="">設計轉譯</td><td id="MmS@" class="">將文化匯流轉化為料理</td><td id="EV=|" class="">將市場生活轉化為舞台</td></tr><tr id="3f60c1e9-8d99-8020-90ef-d753b8db8641" dir="ltr"><td id="HdTi" class="">值得檢視之處</td><td id="MmS@" class="">是否需要說明才能理解食材象徵</td><td id="EV=|" class="">是否需要補充資訊才能理解設計理由</td></tr></tbody></table><h3 id="3f60c1e9-8d99-8050-aaae-e367394aee2d" class="" dir="auto">共同特色</h3><ul id="3f60c1e9-8d99-8000-b0a2-ca425bc481a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以熟悉的日常事物降低抽象概念的理解門檻。</li></ul><ul id="3f60c1e9-8d99-8036-a62c-c8067c2aba3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過設計重新詮釋地方文化。</li></ul><ul id="3f60c1e9-8d99-80e9-bbb9-ccc155b732ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不只介紹物件本身，也試圖呈現背後的人群與生活關係。</li></ul><h3 id="3f60c1e9-8d99-804e-9268-c0edece2e620" class="" dir="auto">共同的設計問題</h3><p id="3f60c1e9-8d99-8083-bf71-d510ce5be589" class="" dir="auto"><strong>當抽象概念被轉化為具有吸引力的視覺或感官形式後，是否仍需要清楚的資訊說明，才能讓觀眾理解完整意義？</strong></p><p id="3f60c1e9-8d99-8000-abae-cfdb4b8079bb" class="" dir="auto">這是兩者可以共同討論的視覺傳達議題。</p><hr id="3f60c1e9-8d99-8037-8c52-c3a5972d6555" dir="auto"/><h1 id="3f60c1e9-8d99-8071-a7aa-e0b857ce3e7b" class="" dir="auto">十一、成果導向的展示敘事</h1><h2 id="3f60c1e9-8d99-80dd-9f2e-e49137441c81" class="" dir="auto">1. 改造成果與設計過程</h2><p id="3f60c1e9-8d99-8017-b4b6-d6058178ae0e" class="" dir="auto">《好市有戲》透過實體展示、視覺識別與地方故事呈現市場改造成果。</p><p id="3f60c1e9-8d99-80f8-92bd-e338a6859a80" class="" dir="auto">這種方式具有直接的觀看吸引力，但也可能使成果比設計理由更容易被注意。</p><h3 id="3f60c1e9-8d99-809f-ba54-f6b05fe254f0" class="" dir="auto">需要區分的內容</h3><table id="3f60c1e9-8d99-8068-9638-ddfdb0892eb4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-8048-a272-d690b2e793e5" dir="ltr"><th id="qqrO" class="simple-table-header-color simple-table-header">展示內容</th><th id="Rd&gt;K" class="simple-table-header-color simple-table-header">主要回答的問題</th></tr></thead><tbody><tr id="3f60c1e9-8d99-8011-90b5-cebc8183fd23" dir="ltr"><td id="qqrO" class="">改造前的狀態</td><td id="Rd&gt;K" class="">市場原本具有哪些條件？</td></tr><tr id="3f60c1e9-8d99-806f-b44c-ef124cc8f631" dir="ltr"><td id="qqrO" class="">地方需求</td><td id="Rd&gt;K" class="">為什麼需要設計介入？</td></tr><tr id="3f60c1e9-8d99-80d4-b16e-d062df9a77a1" dir="ltr"><td id="qqrO" class="">設計過程</td><td id="Rd&gt;K" class="">如何研究、討論與決策？</td></tr><tr id="3f60c1e9-8d99-80a8-a946-d408a46ea758" dir="ltr"><td id="qqrO" class="">改造成果</td><td id="Rd&gt;K" class="">最後完成了什麼？</td></tr><tr id="3f60c1e9-8d99-805d-84de-e224e40da48a" dir="ltr"><td id="qqrO" class="">設計評估</td><td id="Rd&gt;K" class="">成果是否回應原本的需求？</td></tr></tbody></table><p id="3f60c1e9-8d99-8019-9f2e-f6ff2abed743" class="" dir="auto">若展示主要集中在最後成果，觀眾可能較容易欣賞形式，卻不容易理解設計的合理性。</p><h2 id="3f60c1e9-8d99-8079-9136-c15a88294837" class="" dir="auto">2. 正面敘事的優點</h2><p id="3f60c1e9-8d99-8025-8c9b-c7ba98ebbe4b" class="" dir="auto">強調改造成果並不一定是缺點。</p><p id="3f60c1e9-8d99-80b1-a95d-cec80f557f6b" class="" dir="auto">可能具有以下策展價值：</p><ul id="3f60c1e9-8d99-80eb-bfa7-ce06cd981af5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">呈現設計與地方合作的成果。</li></ul><ul id="3f60c1e9-8d99-80b9-a8c5-d3301ab0ae20" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立對傳統市場的正面印象。</li></ul><ul id="3f60c1e9-8d99-806b-9527-f4e24c1d6d2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免以負面刻板印象定義市場。</li></ul><ul id="3f60c1e9-8d99-8053-a55f-c43bfe30164b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓地方居民與攤商的努力獲得重視。</li></ul><ul id="3f60c1e9-8d99-80be-93f9-dcfff647c9a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提供不同市場的設計參考。</li></ul><h2 id="3f60c1e9-8d99-8018-abc4-d8124bf4b1a6" class="" dir="auto">3. 正面敘事的限制</h2><p id="3f60c1e9-8d99-8050-b9b4-d6b7538742d6" class="" dir="auto">若只呈現改善成果，可能較難看見：</p><ul id="3f60c1e9-8d99-802e-a1d5-d4484ad8d008" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計前的具體需求。</li></ul><ul id="3f60c1e9-8d99-80df-b98c-dd28b1c65338" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同使用者之間的意見差異。</li></ul><ul id="3f60c1e9-8d99-8002-a4da-ccf8163d7785" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設計決策中的取捨。</li></ul><ul id="3f60c1e9-8d99-805b-b683-e11907fa2e3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">尚未解決的限制。</li></ul><ul id="3f60c1e9-8d99-8018-8630-f9e21d7cad5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">地方合作過程中的協商。</li></ul><p id="3f60c1e9-8d99-8015-bd11-fe34fcf00e3e" class="" dir="auto">因此，較完整的展示不一定需要強調負面問題，而是應該呈現設計的背景與選擇過程。</p><h2 id="3f60c1e9-8d99-8014-8814-f14c2a649645" class="" dir="auto">4. 與城市形象策展的關係</h2><p id="3f60c1e9-8d99-8055-95a5-f45aafe3b0dc" class="" dir="auto">《桃園流》整體呈現城市文化、產業創新與未來發展，具有城市形象展示的特質。</p><p id="3f60c1e9-8d99-80f0-85b6-d64ed9cf479d" class="" dir="auto">這種策展方式能讓觀眾認識桃園的優勢與發展方向，但也可能使尚未解決的城市課題較少成為展示焦點。</p><p id="3f60c1e9-8d99-80c4-ab0c-c1b8d58447fb" class="" dir="auto">分析時應區分：</p><ul id="3f60c1e9-8d99-802b-8954-f3b2886ff72f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>選擇性呈現：</strong> 展覽依照主題與目標選擇內容。</li></ul><ul id="3f60c1e9-8d99-806e-be14-ed2da2a403d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>刻意隱藏：</strong> 主動排除或遮蔽特定資訊。</li></ul><p id="3f60c1e9-8d99-805e-a323-f201c69bf5aa" class="" dir="auto">兩者不能直接畫上等號。</p><p id="3f60c1e9-8d99-80d5-9641-d616b72aa7de" class="" dir="auto">較適合的設計評論，是檢視展覽如何透過資訊選擇與視覺安排，建構特定的城市形象，而非在缺乏證據時推論策展團隊的意圖。</p><hr id="3f60c1e9-8d99-8092-9a2d-fb411cd739bd" dir="auto"/><h1 id="3f60c1e9-8d99-8045-ba66-facae738fb96" class="" dir="auto">十二、展場設計的整體評估</h1><h2 id="3f60c1e9-8d99-8038-8f73-d193d49f5ecc" class="" dir="auto">1. 主要設計優點</h2><table id="3f60c1e9-8d99-80e3-b635-d71f9a3759d7" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-809f-8be1-d5c73bd1c07c" dir="ltr"><th id="oqIG" class="simple-table-header-color simple-table-header">面向</th><th id="RO~\" class="simple-table-header-color simple-table-header">設計特色</th><th id="At[U" class="simple-table-header-color simple-table-header">主要價值</th></tr></thead><tbody><tr id="3f60c1e9-8d99-8027-bd81-dc08f51c3f72" dir="ltr"><td id="oqIG" class="">策展概念</td><td id="RO~\" class="">市場是一座舞台</td><td id="At[U" class="">建立清楚、生活化的敘事比喻</td></tr><tr id="3f60c1e9-8d99-80ed-b477-c31561348b72" dir="ltr"><td id="oqIG" class="">視覺識別</td><td id="RO~\" class="">大量運用菜籃</td><td id="At[U" class="">形成鮮明的市場視覺語言</td></tr><tr id="3f60c1e9-8d99-80fb-b399-c0b997275cb9" dir="ltr"><td id="oqIG" class="">空間設計</td><td id="RO~\" class="">將市場物件轉化為展示結構</td><td id="At[U" class="">讓主題與空間形式相互呼應</td></tr><tr id="3f60c1e9-8d99-8060-8604-e5a13cc0f0b7" dir="ltr"><td id="oqIG" class="">角色敘事</td><td id="RO~\" class="">經營者、消費者、設計師</td><td id="At[U" class="">呈現不同使用者的觀點</td></tr><tr id="3f60c1e9-8d99-8001-b69f-ebe2ae6d1dcb" dir="ltr"><td id="oqIG" class="">互動設計</td><td id="RO~\" class="">鏡子、錄音、投票</td><td id="At[U" class="">提供多種接觸展覽內容的方式</td></tr><tr id="3f60c1e9-8d99-80bb-9520-d36da7ea4b0e" dir="ltr"><td id="oqIG" class="">案例展示</td><td id="RO~\" class="">全台不同市場與商圈</td><td id="At[U" class="">呈現地方設計的多樣性</td></tr><tr id="3f60c1e9-8d99-80df-8a27-c13b9fd6f36b" dir="ltr"><td id="oqIG" class="">研究內容</td><td id="RO~\" class="">書冊與設計過程</td><td id="At[U" class="">保留深入理解的可能</td></tr><tr id="3f60c1e9-8d99-8054-bd9e-c7d21030bcd2" dir="ltr"><td id="oqIG" class="">延伸資訊</td><td id="RO~\" class="">桃園商圈探索指南</td><td id="At[U" class="">連結展覽與桃園實際商圈</td></tr></tbody></table><h2 id="3f60c1e9-8d99-8033-a63d-dd2229df1f67" class="" dir="auto">2. 主要設計限制</h2><table id="3f60c1e9-8d99-8073-ace3-f06907a585c9" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f60c1e9-8d99-80bb-ad40-f6fd0b10f29b" dir="ltr"><th id="F&gt;s[" class="simple-table-header-color simple-table-header">面向</th><th id="osts" class="simple-table-header-color simple-table-header">值得檢視的問題</th></tr></thead><tbody><tr id="3f60c1e9-8d99-808f-bf95-c24e80ce3225" dir="ltr"><td id="F&gt;s[" class="">視覺層級</td><td id="osts" class="">重要資訊是否容易從整體空間中被辨識？</td></tr><tr id="3f60c1e9-8d99-804b-a4d0-fdf4c91ece95" dir="ltr"><td id="F&gt;s[" class="">資訊設計</td><td id="osts" class="">設計需求與決策理由是否足夠清楚？</td></tr><tr id="3f60c1e9-8d99-802c-85dd-e45a12c97545" dir="ltr"><td id="F&gt;s[" class="">閱讀方式</td><td id="osts" class="">是否過度依賴觀眾主動翻閱書冊？</td></tr><tr id="3f60c1e9-8d99-80ff-96fa-c943a47ddf0c" dir="ltr"><td id="F&gt;s[" class="">互動敘事</td><td id="osts" class="">互動是否與角色需求形成明確連結？</td></tr><tr id="3f60c1e9-8d99-80ab-a78a-f868dd8d3106" dir="ltr"><td id="F&gt;s[" class="">空間動線</td><td id="osts" class="">指南等功能性資訊是否設置於適當位置？</td></tr><tr id="3f60c1e9-8d99-8025-b26d-f6df4d8d1fb7" dir="ltr"><td id="F&gt;s[" class="">地方連結</td><td id="osts" class="">全台案例是否削弱桃園特色的呈現？</td></tr><tr id="3f60c1e9-8d99-8079-ac02-cd13574363af" dir="ltr"><td id="F&gt;s[" class="">成果展示</td><td id="osts" class="">是否充分交代改造背景與設計取捨？</td></tr></tbody></table><h2 id="3f60c1e9-8d99-8078-bb73-c3f11fb1bc6c" class="" dir="auto">3. 主要改善策略</h2><h3 id="3f60c1e9-8d99-80af-ba2f-cd6e09aa9925" class="" dir="auto">（1）保留既有的市場視覺語言</h3><p id="3f60c1e9-8d99-80c7-ab22-dfc2777c8ab0" class="" dir="auto">菜籃、鏡子與紙卷等元素已具有明確的主題關聯，不需要全面改變。</p><p id="3f60c1e9-8d99-80a1-85ba-ee8c7c690ab8" class="" dir="auto">改善應優先針對資訊與功能呈現。</p><h3 id="3f60c1e9-8d99-805f-9523-f93023a5be52" class="" dir="auto">（2）增加設計需求與成果的對照</h3><p id="3f60c1e9-8d99-80d9-9d22-ff064dba6e12" class="" dir="auto">以簡短的問題、圖像與說明，建立設計理由與最終成果的連結。</p><h3 id="3f60c1e9-8d99-8091-9cd2-ca73c8cf8973" class="" dir="auto">（3）強化第二層資訊</h3><p id="3f60c1e9-8d99-801e-b20b-dd2aba71fcf0" class="" dir="auto">在吸引注意的視覺展示與深入研究書冊之間，加入容易快速理解的內容。</p><h3 id="3f60c1e9-8d99-80de-abce-f4d8f13497fe" class="" dir="auto">（4）讓互動裝置承接角色敘事</h3><p id="3f60c1e9-8d99-80b3-980a-f7b492b4f9d5" class="" dir="auto">角色鏡子、錄音與投票應與市場中的實際需求及展示主題形成關聯。</p><h3 id="3f60c1e9-8d99-8068-9efd-d289d582cd1d" class="" dir="auto">（5）調整探索指南的資訊位置</h3><p id="3f60c1e9-8d99-8019-9b7e-ddafa1977ecd" class="" dir="auto">在市場介紹區提供主要拿取點，出口保留提醒，並明確說明取用方式。</p><h3 id="3f60c1e9-8d99-80f0-b88c-d7b55e5f5304" class="" dir="auto">（6）強化桃園案例的展示深度</h3><p id="3f60c1e9-8d99-804b-be89-d978628894f2" class="" dir="auto">透過中原商圈與其他市場的比較，建立全台市場設計與桃園城市特色之間的關係。</p><hr id="3f60c1e9-8d99-8012-9d33-f668522f9ea3" dir="auto"/><h1 id="3f60c1e9-8d99-8029-b8bb-ef2a172ee8da" class="" dir="auto">十三、核心設計議題統整</h1><p id="3f60c1e9-8d99-8007-a4ea-d1f6a10a0e4a" class="" dir="auto">《好市有戲》的展場設計可以歸納為五個主要討論方向。</p><h3 id="3f60c1e9-8d99-80c9-8217-d596cebd04e1" class="" dir="auto">1. 視覺轉譯</h3><p id="3f60c1e9-8d99-80ff-8e5f-db9164b9e113" class="" dir="auto">如何將市場中的日常物件，轉化為具有策展意義的視覺與空間元素？</p><h3 id="3f60c1e9-8d99-8057-8d2e-cc1b506c7d1c" class="" dir="auto">2. 空間敘事</h3><p id="3f60c1e9-8d99-8003-95f7-c3a9be6518c3" class="" dir="auto">如何透過角色安排、展示順序與互動裝置，讓市場生活形成連續的故事？</p><h3 id="3f60c1e9-8d99-80ab-a053-dac3176070c6" class="" dir="auto">3. 資訊層級</h3><p id="3f60c1e9-8d99-80a4-986a-c42b49fea0e0" class="" dir="auto">如何讓不同閱讀習慣的觀眾，都有機會接觸到展覽的重要內容？</p><h3 id="3f60c1e9-8d99-8007-acd9-fa4beb390c36" class="" dir="auto">4. 功能辨識</h3><p id="3f60c1e9-8d99-80bc-a705-c5e4699de0e3" class="" dir="auto">當裝置同時具有概念性與實用功能時，如何確保觀眾能清楚理解使用方式？</p><h3 id="3f60c1e9-8d99-808f-9dbc-d44f7a9f3734" class="" dir="auto">5. 策展主題連結</h3><p id="3f60c1e9-8d99-8069-8e15-d7c30bcb912d" class="" dir="auto">如何在呈現全台市場設計案例的同時，強化與桃園城市文化及「流」的概念之間的關係？</p><h2 id="3f60c1e9-8d99-8071-ba0a-f30038694cb0" class="" dir="auto">整體分析重點</h2><p id="3f60c1e9-8d99-8006-ad4f-e407408ff588" class="" dir="auto"><strong>《好市有戲》的主要設計特色，是透過市場日常物件、角色敘事與互動裝置，將地方商業與設計改造轉化為具有生活感的展場體驗。</strong></p><p id="3f60c1e9-8d99-808e-b5c8-c44d2d7a55aa" class="" dir="auto">其值得深入檢視的問題，則集中於視覺形式與資訊傳達之間的平衡。</p><p id="3f60c1e9-8d99-809f-bdad-d7d9cbb19056" class="" dir="auto">展場已建立鮮明的主題語言，也提供豐富的展示內容，但部分重要資訊，例如設計介入的原因、改造方案的選擇理由，以及探索指南的使用方式，可能需要更明確的視覺層級與空間安排。</p><p id="3f60c1e9-8d99-809b-9c15-e5cbb5d8ba7e" class="" dir="auto">因此，設計分析的核心並非單純判斷展覽是否美觀，而是探討：</p><p id="3f60c1e9-8d99-8018-a3d0-cd387932dd5e" class="" dir="auto"><strong>如何在保留策展概念、視覺一致性與互動趣味的同時，讓展場資訊更清楚、更容易被辨識，並與展示內容形成完整的敘事關係。</strong></p><hr id="3f60c1e9-8d99-80ce-8319-f79e3c5958b2" dir="auto"/><h1 id="3f60c1e9-8d99-8030-a566-c4a3986da985" class="" dir="auto">十四、參考資料與資料性質</h1><h2 id="3f60c1e9-8d99-801d-8a7f-d530224d7c96" class="" dir="auto">官方與展覽資料</h2><ol type="1" id="3f60c1e9-8d99-8002-9ee6-eec685d5d04c" class="numbered-list" start="1" dir="auto"><li><a href="https://designexpo.org.tw/">2026 台灣設計展官方網站</a></li></ol><ol type="1" id="3f60c1e9-8d99-80dc-8cbe-f759ce8a22da" class="numbered-list" start="2" dir="auto"><li><a href="https://designexpo.org.tw/designexpo/zh-TW/exhibition/1">《桃園流》總論展區介紹</a></li></ol><ol type="1" id="3f60c1e9-8d99-8042-a68f-f2455a5a72fe" class="numbered-list" start="3" dir="auto"><li><a href="https://designexpo.org.tw/designexpo/zh-TW/exhibition/7">《好市有戲》官方展覽介紹與策展團隊資料</a></li></ol><ol type="1" id="3f60c1e9-8d99-80c7-a8e0-f276639f0cdd" class="numbered-list" start="4" dir="auto"><li><a href="https://designexpo.org.tw/designexpo/zh-TW/news/21">〈從一滴水到一碗桃園流〉策展人專訪</a></li></ol><ol type="1" id="3f60c1e9-8d99-8097-a4c5-d13b3dd9964c" class="numbered-list" start="5" dir="auto"><li><a href="https://www.designexpo.org.tw/designexpo/en/news/30">〈將市場化作舞台！平凡製作策劃《好市有戲》〉</a></li></ol><h2 id="3f60c1e9-8d99-8091-ab2b-db5cb3b9a9d8" class="" dir="auto">分析資料的區分</h2><p id="3f60c1e9-8d99-8026-9f91-c65f65761633" class="" dir="auto"><strong>展覽事實</strong></p><p id="3f60c1e9-8d99-8093-9254-de0fa04c6fe9" class="" dir="auto">包括展覽名稱、策展團隊、參展商圈、官方策展理念及已公開的設計內容。</p><p id="3f60c1e9-8d99-80d7-b524-ea30055fb21b" class="" dir="auto"><strong>現場觀察</strong></p><p id="3f60c1e9-8d99-805a-9f3b-ca754b14c3a8" class="" dir="auto">包括菜籃的視覺呈現、角色鏡子、書冊、互動裝置及探索指南的展示位置。</p><p id="3f60c1e9-8d99-800b-92f1-c16369f63d27" class="" dir="auto"><strong>設計分析</strong></p><p id="3f60c1e9-8d99-802a-8397-fc903c1d1825" class="" dir="auto">包括展名的多重語意、收據紙卷的象徵性、資訊層級與角色敘事的可能效果。</p><p id="3f60c1e9-8d99-80d0-9e6e-fd383baf042a" class="" dir="auto"><strong>改善建議</strong></p><p id="3f60c1e9-8d99-800b-a04d-da59b8417b40" class="" dir="auto">包括市場案例的展示順序、角色問題設計、資訊對照方式及探索指南的配置。</p><p id="3f60c1e9-8d99-8044-af44-e11883d3fbe1" class="" dir="auto">設計分析與改善建議屬於根據展場內容提出的評論，不代表策展團隊原本的設計意圖，也不等同於經過觀眾研究驗證的實際成效。</p><h1 id="3f60c1e9-8d99-8063-8604-e5f2c597aec4" class="block-color-pink_background" data-notion-highlight="pink_background" dir="auto">與AI討論之圖卡</h1><figure id="3f60c1e9-8d99-8066-9c3d-ed7a0ddd88a3" class="image" data-notion-image="2026%E6%A1%83%E5%9C%92%E6%B5%81%E8%88%87%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E5%B1%95%E8%A6%BD%E5%88%86%E6%9E%90%E5%9C%96%E8%A1%A8.png" dir="ltr"><a href="2026%E6%A1%83%E5%9C%92%E6%B5%81%E8%88%87%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E5%B1%95%E8%A6%BD%E5%88%86%E6%9E%90%E5%9C%96%E8%A1%A8.png"><img style="width:703.984375px" src="2026%E6%A1%83%E5%9C%92%E6%B5%81%E8%88%87%E5%A5%BD%E5%B8%82%E6%9C%89%E6%88%B2%E5%B1%95%E8%A6%BD%E5%88%86%E6%9E%90%E5%9C%96%E8%A1%A8.png"/></a></figure><h1 id="3f60c1e9-8d99-80b7-ac09-def868a3c132" class="block-color-pink_background" data-notion-highlight="pink_background" dir="auto">討論內容連結</h1><p id="3f60c1e9-8d99-8094-a29a-c15bc02246ee" class="" dir="auto"><a href="https://chatgpt.com/share/6acb81a0-e2f4-83ec-918b-3ed9ebc9c2bf">https://chatgpt.com/share/6acb81a0-e2f4-83ec-918b-3ed9ebc9c2bf</a></p><h1 id="3f60c1e9-8d99-80fe-b3ae-e3cee2eeb040" class="block-color-pink_background" data-notion-highlight="pink_background" dir="auto">心得與參展照片</h1><p id="3f60c1e9-8d99-809d-8934-fb52149387f1" class="" dir="auto">　　在參觀展覽之前，我本來以為內容就是很死板地展示桃園的特色、只是表達未來願景的設計展而已。因此在正式參觀之前只有稍微閱覽過官方網站、從AI的討論中了解設計概念，缺少實際體會走訪，我對設計的手法並沒有具體的概念及夠多的反思與AI提問，且原先鎖定想深入研究的是中壢展區，所以針對行前的提問就缺少許多。</p><p id="3f60c1e9-8d99-80ce-9df2-c9a07565545d" class="" dir="auto">　　因為當天時間安排不夠，先去青浦展區卻參觀太久、離開後發現外面傾盆大雨，這次就沒有實際走訪中壢參觀。但在進入青浦展區後，馬上就推翻了我原先的既有印象，導覽員詳細地向我介紹了「桃園流」的核心概念與一碗桃園流的設計，透過食物特色表達當地文化融合匯流的概念十分震驚我，甚至可以透過互動螢幕自行搭配屬於自己的「一碗桃園流」，這樣的設計更直接讓人理解桃園流並不是一種固定的搭配或正確組合，每個人心中可能都有獨特且多樣的桃園。</p><div id="3f60c1e9-8d99-800f-a223-c38bdce08ab5" class="column-list" data-notion-column-list="" dir="auto"><div id="3f60c1e9-8d99-80e8-a593-ca5f32916700" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f60c1e9-8d99-808b-b4c7-e927c5e90342" class="image" data-notion-image="2011ceb2-b6f3-405c-a5b7-d7ebee150859.png" dir="ltr"><a href="2011ceb2-b6f3-405c-a5b7-d7ebee150859.png"><img style="width:296.43543223052296px" src="2011ceb2-b6f3-405c-a5b7-d7ebee150859.png"/></a><figcaption>在螢幕上製作完可以掃描看成品介紹</figcaption></figure></div><div id="3f60c1e9-8d99-807b-ad20-d4634a1a92cd" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f60c1e9-8d99-80b8-81cf-ef3b8a2821c4" class="image" data-notion-image="S__10600451.jpg" dir="ltr"><a href="S__10600451.jpg"><img style="width:288px" src="S__10600451.jpg"/></a></figure></div></div><p id="3f60c1e9-8d99-8075-a21f-f12ce328e271" class="" dir="auto">　　我選定好市有戲作為我的主要觀賞作品，在瀏覽介紹時就被顯眼的綠色菜籃吸引目光，是我在青浦展區最有興趣的展覽，還未實際走訪時的想法就只有建立「策展者使用菜籃做視覺主軸，加深觀眾對市場的連接」而已。雖然在官方攝影圖就能感受到市場氛圍，自己實際去參觀才有身歷其境的感覺，在閱讀店家的想法時，搭配該店的特色物與旁邊的菜籃，好像真的正在跟老闆聊天一樣。如果沒有做出視覺概念，觀眾就無法如此投入到展覽中，因此我認為這樣的概念是很成功的。</p><p id="3f60c1e9-8d99-80f9-8234-d228992a0957" class="" dir="auto">　　因為事前沒有與AI針對展場設計做過多討論，我將重點都放在觀賞完後體驗的感想討論，包含策展概念重心、展場的視覺語言、觀展時其他人的反應等，比較出乎我意料的是讓觀眾真實投入不同的角色視角，透過設計成功做到了這點。原先我認為策展者只是單方面訴說各種人在市場裡的生活、行為，自己體驗後發現自然地自己就成為了市場裡的一員，親自演出一場日常戲劇。這樣的體驗也讓我收穫了針對「設計該如何抓住觀眾」的經驗。在把看完展的疑問和AI討論後，我也開始感受到從AI上學習，而並非只是得到網路上已知的資訊，可以透過對一個疑問逐漸深入拆解得到不同答案，我想這樣的反覆討論才是我從這個作品中收穫最大的地方。平時看完展覽可能看看就過去了，這次帶有目的性的去研究、思考，並將想法不斷交流，吸收到的經驗相比從前多很多。</p><p id="3f60c1e9-8d99-8073-9c75-d78b6b5ebe9d" class="" dir="auto">
+</p><div id="3f60c1e9-8d99-804e-81ac-f46f078e1ef1" class="column-list" data-notion-column-list="" dir="auto"><div id="3f60c1e9-8d99-808e-be69-e571c686cbc1" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f60c1e9-8d99-80c3-87fa-f6a7d20b83d0" class="image" data-notion-image="S__10592308.jpg" dir="ltr"><a href="S__10592308.jpg"><img style="width:336px" src="S__10592308.jpg"/></a><figcaption>跟展區鏡子合照，後面還看的到菜籃</figcaption></figure></div><div id="3f60c1e9-8d99-802b-bf3a-e4278da1f02c" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f60c1e9-8d99-80cb-b33f-f5a41600026b" class="image" data-notion-image="S__10600452.jpg" dir="ltr"><a href="S__10600452.jpg"><img style="width:336px" src="S__10600452.jpg"/></a><figcaption>展場照片</figcaption></figure></div></div><p id="3f60c1e9-8d99-802d-a0bf-c90eeb07ef03" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
