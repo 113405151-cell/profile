@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>LOGO案例分析與介紹</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3db0c1e9-8d99-80a3-960c-c43b84d92588" class="page sans"><header><h1 class="page-title" dir="auto">LOGO案例分析與介紹</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-09-14T17:10">2026年9月14日 下午5:10</time></td></tr></tbody></table></header><div class="page-body"><h1 id="4290c1e9-8d99-800f-a038-d421d09976ee" class="" dir="auto">《日本好LOGO研究室》案例分析：挽肉と米</h1><h1 id="3db0c1e9-8d99-8053-9406-dc8f881684d8" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">案例介紹</h1><h2 id="3db0c1e9-8d99-8047-88c7-f243571d292e" class="" dir="auto">一、品牌介紹</h2><p id="3db0c1e9-8d99-802f-8f16-c1adae6ceee9" class="" dir="auto">「<strong>挽肉と米（HIKINIKU TO COME）</strong>」是日本餐飲品牌，主打現烤漢堡排配白飯（2020 年東京吉祥寺首店）。核心理念是：</p><blockquote id="3db0c1e9-8d99-80a9-9bf0-d2c4ab24064a" class="" dir="auto"><strong>挽きたて、焼きたて、炊きたて</strong><br/>現絞、現烤、現煮</blockquote><p id="3db0c1e9-8d99-8033-bf4c-d6c3e600bcfd" class="" dir="auto">品牌以「挽肉」與「米」兩個最核心元素命名，成為識別與 Logo 的設計起點。</p><p id="3e90c1e9-8d99-8086-ab75-d9206944390e" class="" dir="auto">
+</p><hr id="3db0c1e9-8d99-800c-ac8a-e3064ed0db8f" dir="auto"/><h2 id="3db0c1e9-8d99-800e-aa0c-c9b4b333b3bf" class="" dir="auto">二、Logo 設計概念</h2><p id="3db0c1e9-8d99-80d5-bef5-e8dd97cdab3b" class="" dir="auto">重點在把「熱騰騰、現做」轉成視覺：用<strong>手寫／手繪線條</strong>保留不工整的筆觸，傳達<strong>溫度、手作、現場感</strong>，呼應品牌的現做理念。</p><div id="3e90c1e9-8d99-80d8-b648-f3d870550701" class="column-list" data-notion-column-list="" dir="auto"><div id="3e90c1e9-8d99-80a0-b517-faa93b6d3f2e" style="width:37.5%" class="column" data-notion-column-ratio="0.375" dir="auto"><figure id="3e90c1e9-8d99-80b2-a5a8-e05707ec9d93" class="image" data-notion-image="OIP_(1).webp" dir="ltr"><a href="OIP_(1).webp"><img style="width:240px" src="OIP_(1).webp"/></a></figure></div><div id="3e90c1e9-8d99-80fb-883d-e510c2893c56" style="width:62.5%" class="column" data-notion-column-ratio="0.625" dir="auto"><figure id="3e90c1e9-8d99-809c-a17d-ebeb8202833b" class="image" data-notion-image="OIP.webp" dir="ltr"><a href="OIP.webp"><img style="width:336px" src="OIP.webp"/></a></figure></div></div><hr id="3db0c1e9-8d99-8045-8c22-d7e94b401589" dir="auto"/><h2 id="3db0c1e9-8d99-807d-ba14-d4823da3cf1e" class="" dir="auto">三、「肉＋米」的直接圖像化</h2><p id="3db0c1e9-8d99-8006-b836-ca663c438b92" class="" dir="auto">Logo 的代表構圖是：<strong>漢堡排放在白飯上</strong>，用最直觀的方式把「挽肉＋米」變成圖像，讓人一眼理解品牌主題，也強調「食材本身就是主角」。</p><hr id="3db0c1e9-8d99-80bb-bf5f-e84be4a268d3" dir="auto"/><h2 id="3db0c1e9-8d99-80d8-a125-eda694be8a56" class="" dir="auto">四、藏字巧思</h2><p id="3db0c1e9-8d99-80b6-9706-df430bc16459" class="" dir="auto">Logo 除了圖像，也把文字藏進去：</p><ul id="3db0c1e9-8d99-8050-a479-f87053e125fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漢堡排中藏片假名：<strong>「ヒキニク」</strong></li></ul><ul id="3db0c1e9-8d99-80e7-8a25-c0f642afd0ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白飯中藏漢字：<strong>「米」</strong></li></ul><p id="3db0c1e9-8d99-80b3-86c8-faa7ca8e6239" class="" dir="auto">因此同時具備「圖像閱讀」與「文字閱讀」的雙重趣味。</p><hr id="3db0c1e9-8d99-80de-ba59-e159fb57ac8c" dir="auto"/><h2 id="3db0c1e9-8d99-80c3-a418-e7f58eb0e0a2" class="" dir="auto">五、Persona：「山本青年」</h2><p id="3db0c1e9-8d99-806e-85cb-d15238e187b5" class="" dir="auto">設計團隊設定虛構人物 <strong>「山本青年」</strong>，用「如果是他會怎麼做？」來具體化品牌個性（手作、熱情、有趣），協助延伸整體世界觀與視覺語氣。</p><hr id="3db0c1e9-8d99-8050-a31e-df0bd92324ff" dir="auto"/><h2 id="3db0c1e9-8d99-8053-a705-e98a87d4c577" class="" dir="auto">六、英文識別的文字遊戲</h2><p id="3db0c1e9-8d99-80c0-88fd-d445efdd330a" class="" dir="auto">日文羅馬字常見是 <em>HIKINIKU TO KOME</em>，品牌把 **KOME（米）**改成 <strong>COME（來）</strong>，增加「邀請／來吧」的語感，同時保留對原名的聯想。</p><hr id="3db0c1e9-8d99-8014-a306-ecbb9325401c" dir="auto"/><h2 id="3db0c1e9-8d99-801b-b9c7-fcdc68306c2c" class="" dir="auto">七、案例特色整理</h2><table id="3db0c1e9-8d99-801c-826d-e9db17f7bc7f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3db0c1e9-8d99-80c3-a54d-e992547920e1" dir="ltr"><th id="`_t`" class="simple-table-header-color simple-table-header">設計特色</th><th id="QD?B" class="simple-table-header-color simple-table-header">表現方式</th><th id="a;^v" class="simple-table-header-color simple-table-header">傳達內容</th></tr></thead><tbody><tr id="7ba66d9b-3836-4803-9ce1-132118d3e071" dir="ltr"><td id="`_t`" class="">手作感</td><td id="QD?B" class="">手繪線條</td><td id="a;^v" class="">現做料理、人手溫度</td></tr><tr id="718a5b9e-9f08-4810-b35f-9354c0ba1a5e" dir="ltr"><td id="`_t`" class="">食材圖像化</td><td id="QD?B" class="">漢堡排＋白飯</td><td id="a;^v" class="">肉與米是主角</td></tr><tr id="b0e53e5c-6c71-4f04-9961-5236b6033cb5" dir="ltr"><td id="`_t`" class="">隱藏細節</td><td id="QD?B" class="">ヒキニク、米</td><td id="a;^v" class="">增加發現樂趣</td></tr><tr id="6cf0a95d-61ac-4bfc-8611-f425546dd6a5" dir="ltr"><td id="`_t`" class="">文字遊戲</td><td id="QD?B" class="">HIKINIKU TO COME</td><td id="a;^v" class="">記憶點與個性</td></tr></tbody></table><hr id="3db0c1e9-8d99-8076-8cc4-e4967c2036a1" dir="auto"/><h2 id="3db0c1e9-8d99-8083-8fca-ced02cbf959b" class="" dir="auto">八、精簡總結</h2><p id="3db0c1e9-8d99-8046-b50e-d37fc33ae20f" class="" dir="auto">Logo 以手繪感傳達「現絞、現烤、現煮」的熱度與現場感；用「漢堡排＋白飯」直接對應品牌名，並以藏字與英文文字遊戲增加趣味與記憶點；Persona「山本青年」則協助統一品牌個性與設計方向。</p><h1 id="3db0c1e9-8d99-8024-a8d4-e45f8aa2d6fb" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">AI對話重點節錄</h1><h2 id="3db0c1e9-8d99-8090-85fd-d3b7b43a2aa9" class="" dir="auto">一、品牌基本概念</h2><p id="3db0c1e9-8d99-8045-9eed-c776b3090d99" class="" dir="auto">「挽肉と米」於 2020 年在東京吉祥寺開設第一間店，品牌核心圍繞：</p><blockquote id="3db0c1e9-8d99-8063-a0d3-ff84edf024a4" class="" dir="auto"><strong>挽きたて・焼きたて・炊きたて</strong><p id="3db0c1e9-8d99-8009-b5ea-dfdb84b62931" class="" dir="auto">現絞、現烤、現煮</p></blockquote><p id="3db0c1e9-8d99-8059-8171-e74650bf19ec" class="" dir="auto">品牌刻意不以一般的「ハンバーグ（漢堡排）」作為核心名稱，而是將料理拆解回最基本的兩項元素：</p><ul id="3db0c1e9-8d99-805c-870d-f1f210b48f56" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>挽肉：絞肉</strong></li></ul><ul id="3db0c1e9-8d99-8036-84ef-f67054583717" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>米：白飯</strong></li></ul><p id="3db0c1e9-8d99-80a9-86a4-dad324d41530" class="" dir="auto">因此「挽肉と米」不只是店名，也直接表達品牌的料理理念——讓「肉」與「米」本身成為主角。</p><hr id="3db0c1e9-8d99-80c6-8586-cd92fc6470c9" dir="auto"/><h2 id="3db0c1e9-8d99-8075-bcc5-f60c128301a6" class="" dir="auto">二、Logo 的核心設計概念</h2><h3 id="3db0c1e9-8d99-80e0-85e2-da16da4e8c5b" class="" dir="auto">1. 以「手作感」表達現做料理</h3><p id="3db0c1e9-8d99-80f8-9479-d1675f0711d4" class="" dir="auto">Logo 希望傳達料理「剛剛被做出來」的感覺，因此採用具有手繪痕跡的視覺。</p><p id="3db0c1e9-8d99-8041-83f8-cbf16ef9c390" class="" dir="auto">這與品牌強調的：</p><ul id="3db0c1e9-8d99-80e9-80ea-c41984f82f9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現場絞肉</li></ul><ul id="3db0c1e9-8d99-805e-8385-d3481ab20630" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現場炭火燒烤</li></ul><ul id="3db0c1e9-8d99-803a-a1b0-d6773eebae25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現場煮飯</li></ul><p id="3db0c1e9-8d99-8045-bf39-c1037cef438b" class="" dir="auto">形成呼應。</p><p id="3db0c1e9-8d99-804b-aef5-e96eceec139f" class="" dir="auto">但設計團隊並沒有讓 Logo 變得非常凌亂。</p><p id="3db0c1e9-8d99-806a-87c5-e297629203e1" class="" dir="auto">設計師認為，<strong>手繪如果過於雜亂，反而容易產生廉價感</strong>，因此必須在：</p><blockquote id="3db0c1e9-8d99-808f-b854-cd8fc47a91f5" class="" dir="auto"><strong>手作感 × 設計感</strong></blockquote><p id="3db0c1e9-8d99-8026-9169-f992fabaff3c" class="" dir="auto">之間取得平衡。</p><p id="3db0c1e9-8d99-8006-8bff-c16f411d3557" class="" dir="auto">也就是：</p><blockquote id="3db0c1e9-8d99-80be-848b-ecb0bc9b50cd" class="" dir="auto">「手作」不代表「粗糙」。</blockquote><p id="3db0c1e9-8d99-8010-8835-ff527771bd3c" class="" dir="auto">如同料理本身是由人親手製作，但仍具有技術與控制，Logo 也是保留人的痕跡，同時維持設計上的秩序。</p><hr id="3db0c1e9-8d99-80e1-b6b4-fc0ef9019edd" dir="auto"/><h2 id="3db0c1e9-8d99-8009-9344-ee5663dc4e21" class="" dir="auto">三、為什麼使用「挽肉と米」漢字？</h2><h3 id="3db0c1e9-8d99-80be-b385-f9e2919bd352" class="" dir="auto">1. 漢字讓食材成為具體的視覺符號</h3><p id="3db0c1e9-8d99-8058-850e-dedde3441b1a" class="" dir="auto">如果改寫成：</p><blockquote id="3db0c1e9-8d99-80ff-b8de-f33ae542db15" class="" dir="auto"><strong>ひきにくとこめ</strong></blockquote><p id="3db0c1e9-8d99-80d7-9710-fe9271c6d789" class="" dir="auto">會比較柔和、親近、口語，也可能帶有較強的可愛與生活感。</p><p id="3db0c1e9-8d99-80ce-9868-c91b7abc5d49" class="" dir="auto">現在的：</p><blockquote id="3db0c1e9-8d99-807d-b86d-cd3df89f9a7a" class="" dir="auto"><strong>挽肉と米</strong></blockquote><p id="3db0c1e9-8d99-8005-a653-d3673172915e" class="" dir="auto">則具有比較強的：</p><ul id="3db0c1e9-8d99-8087-9b59-c7cce20998b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺重量</li></ul><ul id="3db0c1e9-8d99-8022-a556-d5c6e1f053dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">直接感</li></ul><ul id="3db0c1e9-8d99-80fe-8fed-dc73fb2c70ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">食材感</li></ul><ul id="3db0c1e9-8d99-8078-b6de-d26d00faa307" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡潔感</li></ul><ul id="3db0c1e9-8d99-8002-8949-d234cae0788a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代感</li></ul><p id="3db0c1e9-8d99-80d3-9a4e-dd939eaf44ff" class="" dir="auto">尤其「米」只有一個漢字，本身具有很高的圖像辨識度。</p><p id="3db0c1e9-8d99-802d-bbe0-f625f89d53a4" class="" dir="auto">因此漢字不只是傳遞文字資訊，也可以成為視覺設計的一部分。</p><h3 id="3db0c1e9-8d99-8053-a837-eee56ef97a15" class="" dir="auto">2. 「と」使用平假名</h3><p id="3db0c1e9-8d99-8027-b16f-deb238621119" class="" dir="auto">品牌名稱形成：</p><blockquote id="3db0c1e9-8d99-8041-ba32-de4f08eaa0cb" class="" dir="auto"><strong>挽肉｜と｜米</strong></blockquote><p id="3db0c1e9-8d99-809e-ada9-de558959b59b" class="" dir="auto">「挽肉」與「米」是兩個具有重量的漢字，中間使用較柔和、較輕的平假名「と」連接。</p><p id="3db0c1e9-8d99-80e0-b6bf-dee78fb063af" class="" dir="auto">也與品牌概念相符：</p><blockquote id="3db0c1e9-8d99-8012-81a1-c6c7b3427710" class="" dir="auto"><strong>挽肉 ＋ 米</strong></blockquote><p id="3db0c1e9-8d99-80a6-b44d-cc1853a0d588" class="" dir="auto">不是將兩者合成「漢堡排飯」，而是讓肉與米分別成為兩個主角。</p><h3 id="3db0c1e9-8d99-80a6-9466-e0212140b569" class="" dir="auto">3. 如果全部使用假名</h3><table id="3db0c1e9-8d99-800a-a1ee-ffc18ace9095" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3db0c1e9-8d99-80e5-a0f9-ca3237e1d2fc" dir="ltr"><th id="XRVc" class="simple-table-header-color simple-table-header">比較</th><th id="VoSb" class="simple-table-header-color simple-table-header">挽肉と米</th><th id="j\_l" class="simple-table-header-color simple-table-header">ひきにくとこめ</th></tr></thead><tbody><tr id="3db0c1e9-8d99-8043-956b-cc1560b8f2c0" dir="ltr"><td id="XRVc" class="">視覺重量</td><td id="VoSb" class="">強</td><td id="j\_l" class="">較輕</td></tr><tr id="3db0c1e9-8d99-80cf-a8f8-f63452e2b591" dir="ltr"><td id="XRVc" class="">食材感</td><td id="VoSb" class="">強</td><td id="j\_l" class="">較弱</td></tr><tr id="3db0c1e9-8d99-80b4-b856-d0e066cef13d" dir="ltr"><td id="XRVc" class="">印象</td><td id="VoSb" class="">直接、俐落</td><td id="j\_l" class="">柔和、親近</td></tr><tr id="3db0c1e9-8d99-8044-a3bf-c4ecfd5707e9" dir="ltr"><td id="XRVc" class="">口語感</td><td id="VoSb" class="">較低</td><td id="j\_l" class="">較高</td></tr><tr id="3db0c1e9-8d99-80a7-b457-d9b22f6d8a4c" dir="ltr"><td id="XRVc" class="">可愛感</td><td id="VoSb" class="">較低</td><td id="j\_l" class="">較高</td></tr><tr id="3db0c1e9-8d99-80c0-8884-efac38b17420" dir="ltr"><td id="XRVc" class="">圖像化能力</td><td id="VoSb" class="">強</td><td id="j\_l" class="">相對較弱</td></tr><tr id="3db0c1e9-8d99-8091-a3e9-e90ced10f51e" dir="ltr"><td id="XRVc" class="">品牌氣質</td><td id="VoSb" class="">純粹、有個性</td><td id="j\_l" class="">日常、生活化</td></tr></tbody></table><p id="3db0c1e9-8d99-80c2-9239-e5d747c24c1e" class="" dir="auto">因此目前的設計可以理解成：</p><blockquote id="3db0c1e9-8d99-8087-a3be-d900ccd52416" class="" dir="auto"><strong>漢字的秩序與重量 ＋ 手寫的人味與溫度</strong><p id="3db0c1e9-8d99-8089-b54a-da509590419f" class="" dir="auto">→ 形成「有品質的手作感」。</p></blockquote><hr id="3db0c1e9-8d99-805c-8613-d7867a136a23" dir="auto"/><h2 id="3db0c1e9-8d99-80c4-9950-ea4a48306f19" class="" dir="auto">四、虛構人物「山本青年」</h2><h3 id="3db0c1e9-8d99-80e2-b2e4-e902f2cbbb54" class="" dir="auto">1. 為什麼創造虛構人物？</h3><p id="3db0c1e9-8d99-803d-87f0-f5bd24623d2a" class="" dir="auto">設計團隊沒有只設定「年輕、溫暖、有趣」等抽象的品牌人格，而是創造一名具體人物：</p><blockquote id="3db0c1e9-8d99-80b7-8374-eebf55b9e0ec" class="" dir="auto"><strong>「山本青年」</strong></blockquote><p id="3db0c1e9-8d99-8066-a023-ea376c3be526" class="" dir="auto">人物設定大致為：</p><ul id="3db0c1e9-8d99-8008-9851-dd9a65592dd4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">美術大學畢業</li></ul><ul id="3db0c1e9-8d99-8081-ad55-e932b9e8be89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">原本希望成為設計師</li></ul><ul id="3db0c1e9-8d99-80b1-948a-c284c35e3bc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">某天遇到非常好吃的漢堡排</li></ul><ul id="3db0c1e9-8d99-80d6-a9a8-f4220093689b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產生「想把這份美味傳播出去」的使命感</li></ul><ul id="3db0c1e9-8d99-8038-88ed-f570b0b34cd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">因此開始經營漢堡排店</li></ul><p id="3db0c1e9-8d99-80f2-938d-ce3cb4d9b406" class="" dir="auto">設計團隊便可以持續問：</p><blockquote id="3db0c1e9-8d99-8030-8c6c-f5adba8205e0" class="" dir="auto"><strong>「如果是山本青年，他會怎麼做？」</strong></blockquote><p id="3db0c1e9-8d99-80eb-bbd4-e9d66bfa8e8a" class="" dir="auto">因此，山本青年不是單純拿來說故事的角色，而是成為一種<strong>設計決策工具</strong>。</p><hr id="3db0c1e9-8d99-805b-920d-fae966f257f2" dir="auto"/><h3 id="3db0c1e9-8d99-809f-80b2-f9e8ebe6f5b8" class="" dir="auto">2. 「山本」這個名字從哪裡來？</h3><p id="3db0c1e9-8d99-80e9-8dbd-e1c5c111668d" class="" dir="auto">「山本」並不是完全隨機創造的姓氏。</p><p id="3db0c1e9-8d99-80ec-80d3-e3bc7bced1ce" class="" dir="auto">品牌的創辦核心人物為：</p><blockquote id="3db0c1e9-8d99-803b-a45a-f33455dd29d7" class="" dir="auto"><strong>山本昇平</strong></blockquote><p id="3db0c1e9-8d99-80db-a56c-d99869a489ab" class="" dir="auto">他過去便曾創辦「俺のハンバーグ山本」，之後改名為「山本のハンバーグ」。</p><p id="3db0c1e9-8d99-8069-bd55-c4ab4df2f097" class="" dir="auto">因此可以把「山本青年」理解成：</p><blockquote id="3db0c1e9-8d99-8099-aef3-ca741e1c5ad4" class="" dir="auto"><strong>真實的山本昇平</strong><p id="3db0c1e9-8d99-80f3-9e14-c01db330b780" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-8035-9a81-e3d3538db342" class="" dir="auto">抽取他對漢堡排與料理的理念</p><p id="3db0c1e9-8d99-8006-a154-ce5b09eb7d1f" class="" dir="auto">＋</p><p id="3db0c1e9-8d99-8086-aa15-c9cce3b16383" class="" dir="auto">加入「美大畢業、原本想成為設計師」等虛構設定</p><p id="3db0c1e9-8d99-802c-a031-f810e49cec12" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-803c-a81a-dba95db42c06" class="" dir="auto"><strong>虛構的「山本青年」</strong></p></blockquote><p id="3db0c1e9-8d99-807c-889f-e0fea4f33c71" class="" dir="auto">換句話說，他有點像是：</p><blockquote id="3db0c1e9-8d99-8081-9a3e-dfeb7671240b" class="" dir="auto"><strong>「創辦人的平行世界版本」</strong></blockquote><p id="3db0c1e9-8d99-80bd-8a38-e341e9ae3a26" class="" dir="auto">但需要注意，目前官方資料並沒有說山本昇平本人真的美大畢業或原本想當設計師，這些屬於角色的虛構設定。</p><hr id="3db0c1e9-8d99-8007-91ce-d7589f8636d1" dir="auto"/><h3 id="3db0c1e9-8d99-801b-a651-dbbd52a4f69d" class="" dir="auto">3. 山本青年與一般 Persona 的差異</h3><p id="3db0c1e9-8d99-80c1-966e-cfa546788591" class="" dir="auto">一般品牌 Persona 常常是：</p><blockquote id="3db0c1e9-8d99-8011-843a-cf7e023444c2" class="" dir="auto"><strong>「我們的消費者是什麼樣的人？」</strong></blockquote><p id="3db0c1e9-8d99-8068-8a22-fbec944c8a5b" class="" dir="auto">例如設定：</p><ul id="3db0c1e9-8d99-8020-a740-f1093a80e6da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">25 歲</li></ul><ul id="3db0c1e9-8d99-80fd-a8ba-d2096bd70182" class="bulleted-list" dir="auto"><li style="list-style-type:disc">上班族</li></ul><ul id="3db0c1e9-8d99-8083-96ec-f13846984457" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喜歡咖啡</li></ul><ul id="3db0c1e9-8d99-80b8-ab06-fbcdfc1152b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重視生活品質</li></ul><p id="3db0c1e9-8d99-802d-884c-ee105793ee03" class="" dir="auto">再根據這個 Persona 設計產品。</p><p id="3db0c1e9-8d99-8066-bcbf-c81f7430377d" class="" dir="auto">但山本青年比較接近：</p><blockquote id="3db0c1e9-8d99-807a-8ad2-fceb6f41bd56" class="" dir="auto"><strong>「如果品牌本身是一個人，他會怎麼做？」</strong></blockquote><p id="3db0c1e9-8d99-8018-9ae8-f4277b8890f3" class="" dir="auto">因此可以比較為：</p><table id="3db0c1e9-8d99-80fb-bb01-e2304abee5e8" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3db0c1e9-8d99-8009-bf48-fa8d41fb2796" dir="ltr"><th id="jcKW" class="simple-table-header-color simple-table-header">一般 Persona</th><th id="~xwp" class="simple-table-header-color simple-table-header">山本青年</th></tr></thead><tbody><tr id="3db0c1e9-8d99-80c7-abc1-c27b974d1ade" dir="ltr"><td id="jcKW" class="">模擬消費者</td><td id="~xwp" class="">模擬品牌創作者</td></tr><tr id="3db0c1e9-8d99-80c7-83ce-cc12d56bf41b" dir="ltr"><td id="jcKW" class="">他會買什麼？</td><td id="~xwp" class="">他會設計什麼？</td></tr><tr id="3db0c1e9-8d99-80fd-adc3-e84e08ecf86c" dir="ltr"><td id="jcKW" class="">理解消費需求</td><td id="~xwp" class="">建立品牌判斷標準</td></tr><tr id="3db0c1e9-8d99-8000-a7ab-f536904a65ba" dir="ltr"><td id="jcKW" class="">服務設計</td><td id="~xwp" class="">品牌生成</td></tr></tbody></table><p id="3db0c1e9-8d99-80f0-a492-d6d4c52263da" class="" dir="auto">因此可以將山本青年理解成：</p><blockquote id="3db0c1e9-8d99-80c5-9da1-e52d53691c19" class="" dir="auto"><strong>「創辦人精神的角色化」</strong></blockquote><hr id="3db0c1e9-8d99-8002-aa76-eeae155b4e77" dir="auto"/><h2 id="3db0c1e9-8d99-80ad-8f0a-ee9c99724de8" class="" dir="auto">五、山本青年如何實際影響 Logo？</h2><h3 id="3db0c1e9-8d99-8040-b96a-c843f2333ee3" class="" dir="auto">1. 擬聲詞與手繪感</h3><p id="3db0c1e9-8d99-8069-9ea2-ecae6464ca7e" class="" dir="auto">設計團隊想像：</p><blockquote id="3db0c1e9-8d99-8008-96e8-d8d8597ef116" class="" dir="auto">如果山本青年是一個美大畢業、喜歡設計的人，他可能會用「ジュウジュウ」「ハフハフ」等擬聲／擬態語描述料理。</blockquote><p id="3db0c1e9-8d99-8022-b924-fef703afc4bc" class="" dir="auto">這不代表 Logo 裡的文字本身都是擬聲詞。</p><p id="3db0c1e9-8d99-8032-8e8c-d4c909f1756c" class="" dir="auto">比較準確的關係是：</p><blockquote id="3db0c1e9-8d99-80a4-9b19-e8b2dc59a759" class="" dir="auto">山本青年<p id="3db0c1e9-8d99-808d-8ab6-ffad990dab68" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-8041-80ea-c3c330549ce7" class="" dir="auto">喜歡感官性、活潑、有玩心的表達</p><p id="3db0c1e9-8d99-8035-af44-d8d4dcf9c062" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-802d-a6a3-e312731ecebd" class="" dir="auto">將「文字」也當成圖像素材</p><p id="3db0c1e9-8d99-808f-a24e-e221aeb37c2d" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-80ef-831d-c1f0fee5e35d" class="" dir="auto">產生藏字、手繪圖案與文字遊戲</p></blockquote><hr id="3db0c1e9-8d99-8090-b202-e058891fa939" dir="auto"/><h3 id="3db0c1e9-8d99-808d-a901-fe4a8d51d522" class="" dir="auto">2. Logo 裡藏著文字</h3><p id="3db0c1e9-8d99-8065-870f-fbfbb7465b39" class="" dir="auto">Logo 的圖像中具有小巧思：</p><ul id="3db0c1e9-8d99-80db-8a4d-d1607d96089f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漢堡排圖案中藏有 <strong>「ヒキニク」</strong></li></ul><ul id="3db0c1e9-8d99-8016-a05d-ed5ab73d712d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白飯圖案中藏有 <strong>「米」</strong></li></ul><p id="3db0c1e9-8d99-8088-8134-e6fe4bf8ee5f" class="" dir="auto">它不是直接把資訊全部告訴消費者，而是讓人：</p><blockquote id="3db0c1e9-8d99-8046-adec-d903b09225d8" class="" dir="auto"><strong>看到 → 發現 → 理解 → 覺得有趣 → 告訴別人</strong></blockquote><p id="3db0c1e9-8d99-8003-b2bc-d3308b089c44" class="" dir="auto">因此 Logo 本身具有一種「探索性」。</p><hr id="3db0c1e9-8d99-80e4-8276-dfda487aefa1" dir="auto"/><h2 id="3db0c1e9-8d99-801c-af9e-eb61b3a593e4" class="" dir="auto">六、「HIKINIKU TO COME」的文字遊戲</h2><p id="3db0c1e9-8d99-8094-ac9b-ffcc0acf9fc4" class="" dir="auto">日文羅馬字原本可以寫成：</p><blockquote id="3db0c1e9-8d99-8006-8639-daa0952c5181" class="" dir="auto"><strong>HIKINIKU TO KOME</strong></blockquote><p id="3db0c1e9-8d99-80a4-9848-d9defde37c39" class="" dir="auto">但品牌使用：</p><blockquote id="3db0c1e9-8d99-80f6-ab5b-f5c05ec4439a" class="" dir="auto"><strong>HIKINIKU TO COME</strong></blockquote><p id="3db0c1e9-8d99-80ce-b859-d5104e17ff69" class="" dir="auto">把「KOME（米）」轉換為英文：</p><blockquote id="3db0c1e9-8d99-801a-a5f8-c0892417c3d8" class="" dir="auto"><strong>COME（來）</strong></blockquote><p id="3db0c1e9-8d99-804d-9016-facc869caba4" class="" dir="auto">因此同時具有兩層閱讀：</p><blockquote id="3db0c1e9-8d99-801e-ba12-f55a9d13f3b5" class="" dir="auto">HIKINIKU TO KOME<p id="3db0c1e9-8d99-807c-b74c-dd7264de6e4b" class="" dir="auto">→ 挽肉與米</p></blockquote><p id="3db0c1e9-8d99-80b6-9624-dddd66cb16c0" class="" dir="auto">以及：</p><blockquote id="3db0c1e9-8d99-8084-bbac-d0c2b881cd6a" class="" dir="auto">HIKINIKU TO COME<p id="3db0c1e9-8d99-80f0-a0f2-c4099812816a" class="" dir="auto">→ 帶有「Come！」的邀請意味</p></blockquote><p id="3db0c1e9-8d99-805e-9264-ec5fa5d1a8ab" class="" dir="auto">這再次延續品牌喜歡使用：</p><blockquote id="3db0c1e9-8d99-803b-841d-d5e1d5232d0a" class="" dir="auto"><strong>看似簡單 → 發現細節 → 理解雙關</strong></blockquote><p id="3db0c1e9-8d99-80e7-aa15-c64d455eb7d1" class="" dir="auto">的設計方式。</p><hr id="3db0c1e9-8d99-8051-9a96-f9be6dc38a95" dir="auto"/><h2 id="3db0c1e9-8d99-807e-a3ee-e174ef19a61a" class="" dir="auto">七、制服上的「11-29」</h2><h3 id="3db0c1e9-8d99-80b0-b11b-df18591e5a23" class="" dir="auto">1. 11-29 是什麼意思？</h3><p id="3db0c1e9-8d99-802d-984c-edde2949711e" class="" dir="auto">店員帽子上的：</p><blockquote id="3db0c1e9-8d99-8018-905f-fcd170fdfc1c" class="" dir="auto"><strong>11-29</strong></blockquote><p id="3db0c1e9-8d99-807e-8245-d8b78b5ad1be" class="" dir="auto">使用日本常見的「語呂合わせ（數字諧音）」：</p><ul id="3db0c1e9-8d99-8061-945e-ca93101c5ec2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>11 → いい（ii）</strong></li></ul><ul id="3db0c1e9-8d99-8097-9f98-e028c6481120" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>29 → にく（niku）</strong></li></ul><p id="3db0c1e9-8d99-80b8-9438-c6a2606bdda4" class="" dir="auto">因此：</p><blockquote id="3db0c1e9-8d99-80d2-8405-c4e74d8f7ef3" class="" dir="auto"><strong>11-29 → いい肉 → 好肉</strong></blockquote><p id="3db0c1e9-8d99-802f-ae7f-ccd2fb7e4530" class="" dir="auto">日本也將 11 月 29 日稱為：</p><blockquote id="3db0c1e9-8d99-801e-bf2e-d96fb1f4e9cf" class="" dir="auto"><strong>いい肉の日</strong></blockquote><hr id="3db0c1e9-8d99-80ce-b47d-f5f3315eecc9" dir="auto"/><h3 id="3db0c1e9-8d99-8004-b7cb-decaf7438f51" class="" dir="auto">2. 為什麼不直接寫「いい肉」？</h3><p id="3db0c1e9-8d99-80b6-aed1-c5158c817935" class="" dir="auto">如果直接寫：</p><blockquote id="3db0c1e9-8d99-80a2-b0cd-c0e789c2e70f" class="" dir="auto"><strong>いい肉！</strong></blockquote><p id="3db0c1e9-8d99-80e1-880c-ca5b14b566a5" class="" dir="auto">會變得比較像一般餐廳的趣味標語。</p><p id="3db0c1e9-8d99-8046-a571-dcc3dc0aa243" class="" dir="auto">但使用：</p><blockquote id="3db0c1e9-8d99-80db-a21e-ca6d1e463747" class="" dir="auto"><strong>11-29</strong></blockquote><p id="3db0c1e9-8d99-809b-8941-d82281b7b269" class="" dir="auto">第一眼看起來比較像：</p><ul id="3db0c1e9-8d99-80f0-836c-d536b77539c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">員工編號</li></ul><ul id="3db0c1e9-8d99-80a0-8b66-f450fdb16ac8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">工作牌</li></ul><ul id="3db0c1e9-8d99-8087-9fa5-c852fde76921" class="bulleted-list" dir="auto"><li style="list-style-type:disc">工裝標籤</li></ul><p id="3db0c1e9-8d99-8046-88a6-cd789c9f8327" class="" dir="auto">與品牌原本黑色、簡潔、帶有職人感的制服非常搭。</p><p id="3db0c1e9-8d99-80b6-89bb-c89ea34693fd" class="" dir="auto">消費者理解諧音之後才會發現：</p><blockquote id="3db0c1e9-8d99-80a0-a61b-c511b881a72f" class="" dir="auto">「原來 11-29 是『いい肉』！」</blockquote><p id="3db0c1e9-8d99-80b9-87e9-c1db6210e111" class="" dir="auto">因此再次形成：</p><blockquote id="3db0c1e9-8d99-802e-b97f-cfd9f997e176" class="" dir="auto"><strong>看到 → 疑惑 → 發現 → 理解 → 分享</strong></blockquote><hr id="3db0c1e9-8d99-809a-a3d6-d7471f37b70a" dir="auto"/><h3 id="3db0c1e9-8d99-80bf-97ca-c513b2ce1c46" class="" dir="auto">3. 11-29 與 Logo 其實是同一套設計語言</h3><p id="3db0c1e9-8d99-805e-b220-f889f5836c9f" class="" dir="auto">可以整理成：</p><table id="3db0c1e9-8d99-8066-a23e-cdda4c0a720f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3db0c1e9-8d99-8087-9e3c-ee66fbb8de86" dir="ltr"><th id="e=`o" class="simple-table-header-color simple-table-header">設計</th><th id="Gmr}" class="simple-table-header-color simple-table-header">第一眼</th><th id="d|EA" class="simple-table-header-color simple-table-header">發現後</th></tr></thead><tbody><tr id="3db0c1e9-8d99-808c-9156-faf788068e9d" dir="ltr"><td id="e=`o" class="">肉的圖案</td><td id="Gmr}" class="">漢堡排</td><td id="d|EA" class="">裡面藏「ヒキニク」</td></tr><tr id="3db0c1e9-8d99-806c-b0ee-d3e2153d86ae" dir="ltr"><td id="e=`o" class="">飯的圖案</td><td id="Gmr}" class="">白飯</td><td id="d|EA" class="">裡面藏「米」</td></tr><tr id="3db0c1e9-8d99-80f0-9da3-d201ad9d65ed" dir="ltr"><td id="e=`o" class="">HIKINIKU TO COME</td><td id="Gmr}" class="">英文標語</td><td id="d|EA" class="">KOME／COME 雙關</td></tr><tr id="3db0c1e9-8d99-80c7-aa63-f9bec9bad77e" dir="ltr"><td id="e=`o" class="">11-29</td><td id="Gmr}" class="">員工編號？</td><td id="d|EA" class="">いい肉</td></tr></tbody></table><p id="3db0c1e9-8d99-801a-a812-deda2a4f2608" class="" dir="auto">共同特色是：</p><blockquote id="3db0c1e9-8d99-8045-8506-eddb3691c485" class="" dir="auto"><strong>品牌不把所有資訊直接說破，而是留下讓消費者自己發現的小機關。</strong></blockquote><p id="3db0c1e9-8d99-80cf-9b54-fbbfab576858" class="" dir="auto">而官方設計師也曾提到，11-29 的 badge 會讓客人產生：</p><blockquote id="3db0c1e9-8d99-8000-8dd4-e82be8577639" class="" dir="auto"><strong>「這個我也想要！」</strong></blockquote><p id="3db0c1e9-8d99-80b4-ae08-da09bcbdfbf4" class="" dir="auto">的反應。</p><p id="3db0c1e9-8d99-80d9-b090-f6b121cf108b" class="" dir="auto">因此這些細節可以形成一種：</p><blockquote id="3db0c1e9-8d99-80e0-b004-cfc0a7f98f34" class="" dir="auto"><strong>Talkable Design（可被談論的設計）</strong></blockquote><p id="3db0c1e9-8d99-8093-8d1e-c0b2ccabca4d" class="" dir="auto">讓消費者有理由告訴朋友：</p><blockquote id="3db0c1e9-8d99-80cc-ab36-dd46eb022c22" class="" dir="auto">「你知道他帽子的 1129 是什麼意思嗎？」</blockquote><hr id="3db0c1e9-8d99-802d-bc92-ff10f91d0023" dir="auto"/><h2 id="3db0c1e9-8d99-80d0-9074-f543012bd690" class="" dir="auto">八、粉色與女性受眾</h2><h3 id="3db0c1e9-8d99-8026-a044-e96763a5ee2b" class="" dir="auto">1. 為什麼加入粉色？</h3><p id="3db0c1e9-8d99-8015-b02d-f2ea5f4fbbbc" class="" dir="auto">品牌整體大量使用：</p><ul id="3db0c1e9-8d99-80d2-82f3-e0fff6dbd807" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑色</li></ul><ul id="3db0c1e9-8d99-80c1-aad0-d58081cdfb99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰色</li></ul><ul id="3db0c1e9-8d99-80db-9ae1-f42b0169f809" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金屬</li></ul><ul id="3db0c1e9-8d99-8092-9453-f63f90f5513b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">炭火</li></ul><ul id="3db0c1e9-8d99-8046-b5d1-f90835b50e3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">肉</li></ul><ul id="3db0c1e9-8d99-8055-8b79-fd7e3fdfeb1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">極簡視覺</li></ul><p id="3db0c1e9-8d99-80ce-ac05-d804674ac0cc" class="" dir="auto">設計團隊擔心如果過度簡化，可能形成較為「男性化」的印象。</p><p id="3db0c1e9-8d99-8024-bc90-f8e55d76be72" class="" dir="auto">因此提出：</p><blockquote id="3db0c1e9-8d99-809c-8234-c1a809579ccf" class="" dir="auto"><strong>希望成為「即使女性排隊，也不會覺得不好意思的店」。</strong></blockquote><p id="3db0c1e9-8d99-80b7-8bf3-cc6e3b48dd15" class="" dir="auto">於是在傳單、公告等需要強調色的地方加入：</p><blockquote id="3db0c1e9-8d99-80ce-bbc4-f080e34d69d0" class="" dir="auto"><strong>明亮的粉色</strong></blockquote><p id="3db0c1e9-8d99-8039-bc84-d5dbb1f48bb3" class="" dir="auto">目的在增加：</p><ul id="3db0c1e9-8d99-80bf-aaa6-f53fbefb1c36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輕盈感</li></ul><ul id="3db0c1e9-8d99-8096-a5aa-f4bdb3bfe250" class="bulleted-list" dir="auto"><li style="list-style-type:disc">休閒感</li></ul><ul id="3db0c1e9-8d99-80c4-983d-c933f5923686" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活潑感</li></ul><ul id="3db0c1e9-8d99-80dd-ad5c-c39cbca3f21e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">親近感</li></ul><hr id="3db0c1e9-8d99-807d-a6e4-dcb9f9103e97" dir="auto"/><h3 id="3db0c1e9-8d99-80ad-a327-d147674e9774" class="" dir="auto">2. 不是單純「女性＝粉紅色」</h3><p id="3db0c1e9-8d99-80eb-bf1e-fc5ccfe17901" class="" dir="auto">不能簡化成：</p><blockquote id="3db0c1e9-8d99-800f-85b9-de34be574dc6" class="" dir="auto">女性喜歡粉色<p id="3db0c1e9-8d99-8066-a6f6-c578f227f866" class="" dir="auto">→ 使用粉色</p><p id="3db0c1e9-8d99-8010-8373-f7c32902c987" class="" dir="auto">→ 女性就會消費</p></blockquote><p id="3db0c1e9-8d99-80c6-923a-ee474005f6df" class="" dir="auto">更合理的理解是：</p><blockquote id="3db0c1e9-8d99-8067-827b-f093439d740c" class="" dir="auto">黑色＋炭火＋肉＋極簡<p id="3db0c1e9-8d99-8094-a689-ca5e9f464376" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-801c-97f9-f222c6e05ed2" class="" dir="auto">容易形成硬派、陽剛印象</p><p id="3db0c1e9-8d99-80b3-8f3a-c318488a979a" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-8011-8de7-cfc4e9a11d84" class="" dir="auto">加入少量明亮粉色</p><p id="3db0c1e9-8d99-8012-a722-e3e2c631d120" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-8076-8657-e9d8a4d141b2" class="" dir="auto">柔化整體品牌性格</p><p id="3db0c1e9-8d99-8034-976b-da7b275470d0" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-80fb-a9da-c5dcf508e4cc" class="" dir="auto">降低部分消費者對品牌的心理距離</p></blockquote><p id="3db0c1e9-8d99-8070-85e1-d84d805f6700" class="" dir="auto">因此：</p><blockquote id="3db0c1e9-8d99-80de-ab35-f6e16b273b41" class="" dir="auto"><strong>粉色不是用來「定義女性」，而是用來避免品牌只被理解成男性化的肉店。</strong></blockquote><hr id="3db0c1e9-8d99-8028-bb70-c735bc912301" dir="auto"/><h3 id="3db0c1e9-8d99-8092-8a76-e616f94e9829" class="" dir="auto">3. 粉色只是 Accent Color</h3><p id="3db0c1e9-8d99-805c-8baf-cb1c937d7b1f" class="" dir="auto">品牌沒有因此把整間店變成粉紅色。</p><p id="3db0c1e9-8d99-800b-8928-e1aea6759822" class="" dir="auto">主要視覺仍然維持：</p><blockquote id="3db0c1e9-8d99-8055-9257-f355604d8223" class="" dir="auto"><strong>黑色／白色／木材／金屬</strong></blockquote><p id="3db0c1e9-8d99-806a-bada-e495a9601a1d" class="" dir="auto">粉色只出現在部分需要強調的傳單、公告等媒介。</p><p id="3db0c1e9-8d99-80c5-b462-fec79d0db636" class="" dir="auto">所以可以理解為：</p><blockquote id="3db0c1e9-8d99-80fa-9e49-dbe333951be1" class="" dir="auto"><strong>黑色 = 品牌核心</strong><p id="3db0c1e9-8d99-809b-b015-e35de2dc52fa" class="" dir="auto"><strong>粉色 = 平衡品牌性格的 Accent Color</strong></p></blockquote><p id="3db0c1e9-8d99-80fe-8936-f4c6638c3df4" class="" dir="auto">也代表品牌沒有為了擴大女性受眾而犧牲原本的品牌辨識度。</p><hr id="3db0c1e9-8d99-8087-88f8-f660feba1fcc" dir="auto"/><h3 id="3db0c1e9-8d99-8077-8927-c3f5f37bc876" class="" dir="auto">4. 有沒有證明粉色真的增加女性客群？</h3><p id="3db0c1e9-8d99-8011-891f-edcb1a33dc59" class="" dir="auto">目前公開資料沒有找到：</p><blockquote id="3db0c1e9-8d99-8008-b786-d4dc98115416" class="" dir="auto">「加入粉色後女性客群增加 XX%」</blockquote><p id="3db0c1e9-8d99-80f0-a10a-ff4e1a11655b" class="" dir="auto">這類具體數據。</p><p id="3db0c1e9-8d99-80d3-aa00-d1396ee1fac9" class="" dir="auto">因此不能直接宣稱：</p><blockquote id="3db0c1e9-8d99-80d6-93e2-c66121964f50" class="" dir="auto"><strong>「粉色成功增加女性顧客。」</strong></blockquote><p id="3db0c1e9-8d99-804e-8a3c-e00542e2924f" class="" dir="auto">比較合理的說法是：</p><blockquote id="3db0c1e9-8d99-8072-8ed9-d06244605778" class="" dir="auto"><strong>粉色是設計團隊為降低品牌過度男性化印象所採取的視覺策略之一，但目前沒有公開數據能證明女性客群的增加可以直接歸因於粉色。</strong></blockquote><hr id="3db0c1e9-8d99-80b8-89ae-d63a7bf6d31f" dir="auto"/><h2 id="3db0c1e9-8d99-80ac-af86-f79d2056e1f3" class="" dir="auto">九、挽肉と米有沒有因為 Logo「贏過」其他漢堡排店？</h2><h3 id="3db0c1e9-8d99-8045-92f7-d0a92de1ddd2" class="" dir="auto">1. 不能直接說 Logo 讓它打敗其他品牌</h3><p id="3db0c1e9-8d99-80aa-b8bd-f95776db1079" class="" dir="auto">目前沒有足夠資料證明：</p><ul id="3db0c1e9-8d99-8020-a0b1-e1befdf45f6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日本漢堡排市場占有率第一</li></ul><ul id="3db0c1e9-8d99-8087-9e79-d68464a82839" class="bulleted-list" dir="auto"><li style="list-style-type:disc">營收超過所有競爭者</li></ul><ul id="3db0c1e9-8d99-80bc-8854-f6bbe4b1d9f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">因為 Logo 而增加多少營收</li></ul><p id="3db0c1e9-8d99-808f-8b61-d51fdceea1ee" class="" dir="auto">所以不能建立：</p><blockquote id="3db0c1e9-8d99-806b-af59-c0eb26fc8143" class="" dir="auto"><strong>好 Logo → 銷售第一</strong></blockquote><p id="3db0c1e9-8d99-8093-be3e-e43b1f4c9f74" class="" dir="auto">這樣過度簡單的因果關係。</p><hr id="3db0c1e9-8d99-80aa-b1eb-d0a929be69dd" dir="auto"/><h3 id="3db0c1e9-8d99-80e4-a53e-cd7d77939bdf" class="" dir="auto">2. 但品牌影響力非常明顯</h3><p id="3db0c1e9-8d99-808f-9395-f49f3a847c5f" class="" dir="auto">挽肉と米 2020 年在吉祥寺開店後迅速形成排隊現象。</p><p id="3db0c1e9-8d99-8097-ab38-ed095e7f149a" class="" dir="auto">之後日本甚至出現：</p><ul id="3db0c1e9-8d99-8095-93de-e693a688f386" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品概念相似</li></ul><ul id="3db0c1e9-8d99-800f-9a1a-dd6475292b0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">供餐方式相似</li></ul><ul id="3db0c1e9-8d99-808e-9855-fbb0a156fd0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺設計相似</li></ul><ul id="3db0c1e9-8d99-8031-b75c-e22ce8896f8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 風格相似</li></ul><p id="3db0c1e9-8d99-809e-812f-cdaa636ea0b2" class="" dir="auto">的其他漢堡排店。</p><p id="3db0c1e9-8d99-80bb-980d-eb97246175c4" class="" dir="auto">因此與其說：</p><blockquote id="3db0c1e9-8d99-80b4-b4b4-c6daa6328a3c" class="" dir="auto">「Logo 讓它成為日本最大的漢堡排店。」</blockquote><p id="3db0c1e9-8d99-80c1-8099-e77b853bc0cc" class="" dir="auto">更適合說：</p><blockquote id="3db0c1e9-8d99-8074-9b6c-c104646244b3" class="" dir="auto"><strong>它建立了一套辨識度高到足以影響同業的品牌語言。</strong></blockquote><hr id="3db0c1e9-8d99-8007-a704-cd46978d6ed9" dir="auto"/><h2 id="3db0c1e9-8d99-80ee-8e90-d135b533fe6a" class="" dir="auto">十、為什麼日本本土只有四家？</h2><p id="3db0c1e9-8d99-8012-82a5-d92e0e54275f" class="" dir="auto">目前日本主要有：</p><ol type="1" id="3db0c1e9-8d99-8092-8e32-d51adfb84e3a" class="numbered-list" start="1" dir="auto"><li>東京吉祥寺</li></ol><ol type="1" id="3db0c1e9-8d99-80f8-a2f1-f7e33342eaf7" class="numbered-list" start="2" dir="auto"><li>東京澀谷</li></ol><ol type="1" id="3db0c1e9-8d99-8087-8aea-df4bc5b1677b" class="numbered-list" start="3" dir="auto"><li>京都</li></ol><ol type="1" id="3db0c1e9-8d99-8008-93d7-d8a60a0854d8" class="numbered-list" start="4" dir="auto"><li>福岡今泉</li></ol><p id="3db0c1e9-8d99-8025-b82a-e40c8584df9a" class="" dir="auto">基本上都位於日本主要城市或具有高度商業、觀光與餐飲活動的區域。</p><p id="3db0c1e9-8d99-8065-8f34-d04746234faa" class="" dir="auto">但日本店數少並不等於展店失敗。</p><p id="3db0c1e9-8d99-8070-b67b-f00905101bdf" class="" dir="auto">品牌官方曾說明，目前沒有積極增加日本國內直營店的計畫。</p><p id="3db0c1e9-8d99-80a2-8e57-f8011db9a393" class="" dir="auto">原因包括：</p><ul id="3db0c1e9-8d99-803d-b0b2-d4d1dce35a86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不希望單純追求店數</li></ul><ul id="3db0c1e9-8d99-8013-bab9-fdc6ddee3e11" class="bulleted-list" dir="auto"><li style="list-style-type:disc">直營展店需要增加大量人力</li></ul><ul id="3db0c1e9-8d99-80d2-96cc-e0c6159afaf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人員與營運成本會提高</li></ul><ul id="3db0c1e9-8d99-80bf-927e-d0ea0105e645" class="bulleted-list" dir="auto"><li style="list-style-type:disc">希望優先提升既有店鋪的體驗價值</li></ul><ul id="3db0c1e9-8d99-8086-ab46-defe3b47c00a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">除非遇到非常適合的物件或團隊成長足以支持新店，否則不急於展店</li></ul><p id="3db0c1e9-8d99-8076-ab54-c22137f1be15" class="" dir="auto">因此它不是：</p><blockquote id="3db0c1e9-8d99-80ef-bdc9-dbb269ea3206" class="" dir="auto"><strong>人氣增加 → 大量展店</strong></blockquote><p id="3db0c1e9-8d99-80fd-af50-dd0b92f1aed7" class="" dir="auto">而比較接近：</p><blockquote id="3db0c1e9-8d99-80d0-aaa0-d9c0ca251b52" class="" dir="auto"><strong>日本維持少數據點 → 控制品牌體驗 → 將品牌模式輸出海外</strong></blockquote><hr id="3db0c1e9-8d99-80f5-a2bf-c5b4147a5a10" dir="auto"/><h2 id="3db0c1e9-8d99-8047-9aff-f3d0b24e285b" class="" dir="auto">十一、為什麼海外店反而更多？</h2><p id="3db0c1e9-8d99-8029-b5f6-c42b313ea3a2" class="" dir="auto">截至目前，海外店數已高於日本國內。</p><p id="3db0c1e9-8d99-80f1-8205-e737180f15a4" class="" dir="auto">因此挽肉と米的擴張方式不是單純依靠：</p><blockquote id="3db0c1e9-8d99-8009-8563-d9b9a384dfc6" class="" dir="auto"><strong>大量日本連鎖店</strong></blockquote><p id="3db0c1e9-8d99-8037-a518-c2a0a56fcd38" class="" dir="auto">而是將一整套品牌體驗輸出海外：</p><h3 id="3db0c1e9-8d99-80f4-8846-c7bf672411b5" class="" dir="auto">品牌理念</h3><blockquote id="3db0c1e9-8d99-8079-8889-e17552f7b9be" class="" dir="auto">挽きたて・焼きたて・炊きたて</blockquote><p id="3db0c1e9-8d99-800f-b07a-e9e212e6bd33" class="" dir="auto">↓</p><h3 id="3db0c1e9-8d99-80cc-92ff-ce4e6ddfd3d8" class="" dir="auto">品牌名稱</h3><blockquote id="3db0c1e9-8d99-80ff-a41c-c4ec83d40f60" class="" dir="auto">挽肉と米</blockquote><p id="3db0c1e9-8d99-8035-80e8-c40d8d4dbb94" class="" dir="auto">↓</p><h3 id="3db0c1e9-8d99-80a0-8882-d9d790e251af" class="" dir="auto">Logo</h3><blockquote id="3db0c1e9-8d99-80f9-b197-db729f2e138a" class="" dir="auto">肉＋米＋手繪感</blockquote><p id="3db0c1e9-8d99-80e4-8a28-d480d3f2efd4" class="" dir="auto">↓</p><h3 id="3db0c1e9-8d99-80bd-a44b-c26cbc07834d" class="" dir="auto">文字遊戲</h3><blockquote id="3db0c1e9-8d99-80b5-ae98-f9fe31a04ecb" class="" dir="auto">HIKINIKU TO COME</blockquote><p id="3db0c1e9-8d99-80fc-a989-f350a651e9dc" class="" dir="auto">↓</p><h3 id="3db0c1e9-8d99-8032-9c77-eae4fc03158e" class="" dir="auto">制服</h3><blockquote id="3db0c1e9-8d99-80ff-a7da-dc26e67efe98" class="" dir="auto">11-29</blockquote><p id="3db0c1e9-8d99-80d7-afdf-e0057dd12761" class="" dir="auto">↓</p><h3 id="3db0c1e9-8d99-802b-be9d-f3bc076e59e2" class="" dir="auto">空間</h3><blockquote id="3db0c1e9-8d99-80fe-a0e9-f581d48d6b72" class="" dir="auto">看得到現場烤肉與炊飯</blockquote><p id="3db0c1e9-8d99-8079-9160-e099f042053f" class="" dir="auto">↓</p><h3 id="3db0c1e9-8d99-809a-be9c-f2ba5079d78e" class="" dir="auto">食用／拍照方式</h3><blockquote id="3db0c1e9-8d99-8093-aaf1-ce2703f707ea" class="" dir="auto">On the Rice</blockquote><p id="3db0c1e9-8d99-8077-b2a0-d0141a063af2" class="" dir="auto">↓</p><h3 id="3db0c1e9-8d99-80c4-aeff-de6d628d09cd" class="" dir="auto">品牌人格</h3><blockquote id="3db0c1e9-8d99-80c8-a8c3-f3f446f86cd5" class="" dir="auto">山本青年</blockquote><p id="3db0c1e9-8d99-80ed-b375-dd60ffa35dcd" class="" dir="auto">因此海外合作方取得的不只是：</p><blockquote id="3db0c1e9-8d99-80c5-ab86-f07f58c7be4b" class="" dir="auto">「漢堡排食譜＋Logo」</blockquote><p id="3db0c1e9-8d99-80d9-85f5-f86a2b3e0d6a" class="" dir="auto">而是一整套：</p><blockquote id="3db0c1e9-8d99-8049-b21a-cb70118ead74" class="" dir="auto"><strong>可以重新建立「挽肉と米體驗」的品牌系統。</strong></blockquote><hr id="3db0c1e9-8d99-8044-a015-cd6f18b2ef4c" dir="auto"/><h2 id="3db0c1e9-8d99-805b-9c3a-c5cb4433c6d8" class="" dir="auto">十二、台灣爆紅與 Logo／品牌設計的關係</h2><p id="3db0c1e9-8d99-8024-a880-c0cd5215a01f" class="" dir="auto">挽肉と米來台時形成大量排隊與社群討論。</p><p id="3db0c1e9-8d99-804f-aa40-e23ffdfb0367" class="" dir="auto">但不能直接說：</p><blockquote id="3db0c1e9-8d99-80ab-a54c-ff585849b280" class="" dir="auto"><strong>「因為 Logo 好看，所以台灣爆紅。」</strong></blockquote><p id="3db0c1e9-8d99-80cf-81bd-c59314803e4d" class="" dir="auto">更合理的是：</p><blockquote id="3db0c1e9-8d99-8065-ad49-c5ad9d056ee7" class="" dir="auto"><strong>產品差異化 × Logo × 空間 × 餐點呈現 × SNS × 品牌故事</strong></blockquote><p id="3db0c1e9-8d99-807a-89e1-ddb650f6ca3e" class="" dir="auto">共同作用。</p><p id="3db0c1e9-8d99-8078-874e-e32810b5c943" class="" dir="auto">尤其品牌非常容易被轉化成社群照片：</p><ul id="3db0c1e9-8d99-80c6-a842-cbc15fa57dac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑色背景</li></ul><ul id="3db0c1e9-8d99-8011-a17e-f2d30e693bfa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">巨大的白色「挽肉と米」</li></ul><ul id="3db0c1e9-8d99-808c-8119-cf518c1c4259" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現場炭火</li></ul><ul id="3db0c1e9-8d99-80d8-9005-ddff6ce91ba8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">漢堡排</li></ul><ul id="3db0c1e9-8d99-802a-8cf0-ee62ea9ce6ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白飯</li></ul><ul id="3db0c1e9-8d99-80ee-b541-f399898d11d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">On the Rice</li></ul><p id="3db0c1e9-8d99-80c0-aa9f-ea349bdcb3fb" class="" dir="auto">因此即使消費者只看到照片，也容易辨識：</p><blockquote id="3db0c1e9-8d99-80bc-9ce5-e49ddf38f1ac" class="" dir="auto"><strong>「這就是挽肉と米。」</strong></blockquote><p id="3db0c1e9-8d99-80c3-8e27-e3dd605cc171" class="" dir="auto">可以形成：</p><blockquote id="3db0c1e9-8d99-805e-9869-d8bdf66840d5" class="" dir="auto">容易辨識<p id="3db0c1e9-8d99-80c5-9ae7-fb6d57f0320e" class="" dir="auto">↓<br/>容易拍攝</p><p id="3db0c1e9-8d99-8084-a6d4-d6522ef2b354" class="" dir="auto">↓<br/>容易分享</p><p id="3db0c1e9-8d99-8075-b5b7-c5fecb8dfbcb" class="" dir="auto">↓<br/>容易產生討論</p><p id="3db0c1e9-8d99-801e-993b-cacf048b1933" class="" dir="auto">↓<br/>再次提高品牌辨識</p></blockquote><hr id="3db0c1e9-8d99-8019-902d-f67d96ae59c9" dir="auto"/><h2 id="3db0c1e9-8d99-80ca-841d-f1c5c93f2e90" class="" dir="auto">十三、整體分析：它不是只有一個「好看的 Logo」</h2><p id="3db0c1e9-8d99-8002-b49e-f318bafce9f1" class="" dir="auto">「挽肉と米」最值得研究的地方，其實不是某一個單獨元素，而是：</p><blockquote id="3db0c1e9-8d99-8045-8ca8-f0dd1250bc2b" class="" dir="auto"><strong>所有設計都從同一套品牌人格與核心概念長出來。</strong></blockquote><p id="3db0c1e9-8d99-80ab-832c-f6bdbbba6c33" class="" dir="auto">可以整理成：</p><p id="3db0c1e9-8d99-80ad-b0d1-fed52de119f9" class="" dir="auto"><strong>品牌核心</strong></p><blockquote id="3db0c1e9-8d99-802c-b84e-e93210672bc7" class="" dir="auto">「挽肉與米才是主角」</blockquote><p id="3db0c1e9-8d99-8050-be05-ea108c85ccac" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-80b8-8f18-cb0bc3944f34" class="" dir="auto"><strong>虛構人物</strong></p><blockquote id="3db0c1e9-8d99-80f5-9d2d-d778acd55643" class="" dir="auto">「如果山本青年來做，他會怎麼做？」</blockquote><p id="3db0c1e9-8d99-806b-9f56-f7cb4e17a7d2" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-80e7-8f7f-fba204acfafe" class="" dir="auto"><strong>品牌性格</strong></p><blockquote id="3db0c1e9-8d99-80f0-b790-edf0afbe0616" class="" dir="auto">手作、有玩心、簡潔、職人感</blockquote><p id="3db0c1e9-8d99-80d7-b2bf-dd5a5c159349" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-8013-bffe-dac7e3b49056" class="" dir="auto"><strong>Logo</strong></p><blockquote id="3db0c1e9-8d99-8072-a8f5-f74f31b80096" class="" dir="auto">手繪＋漢字＋肉飯圖案</blockquote><p id="3db0c1e9-8d99-80fe-8c93-c9bb36e8e360" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-80c5-ad25-fd91b19eadfb" class="" dir="auto"><strong>藏字</strong></p><blockquote id="3db0c1e9-8d99-80eb-837e-fc904738bbbe" class="" dir="auto">ヒキニク／米</blockquote><p id="3db0c1e9-8d99-805f-9984-fbd6589b86ec" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-80ab-8933-c75981a9152e" class="" dir="auto"><strong>文字遊戲</strong></p><blockquote id="3db0c1e9-8d99-8015-bf16-c2befbac909e" class="" dir="auto">HIKINIKU TO COME</blockquote><p id="3db0c1e9-8d99-80da-a650-ffd2450a4be5" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-8026-989b-e58f0147623a" class="" dir="auto"><strong>制服</strong></p><blockquote id="3db0c1e9-8d99-804d-bd2f-ea7634abeb0e" class="" dir="auto">11-29＝いい肉</blockquote><p id="3db0c1e9-8d99-80dd-a987-ebd050baefb8" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-80a8-b6cc-e2138bf71dab" class="" dir="auto"><strong>色彩</strong></p><blockquote id="3db0c1e9-8d99-8042-9471-fde1c62b5d0a" class="" dir="auto">黑色建立品牌核心＋粉色柔化過度陽剛的印象</blockquote><p id="3db0c1e9-8d99-8070-8c76-cc58e8446b9d" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-8090-b833-f6efe7429c25" class="" dir="auto"><strong>空間</strong></p><blockquote id="3db0c1e9-8d99-8084-a188-fa63bcf70f33" class="" dir="auto">炭火、蒸氣、現場料理</blockquote><p id="3db0c1e9-8d99-807c-aa4e-ce786893a242" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-808c-b718-dcfce4247996" class="" dir="auto"><strong>餐點</strong></p><blockquote id="3db0c1e9-8d99-80ad-a8d9-ca3cf5626edf" class="" dir="auto">On the Rice</blockquote><p id="3db0c1e9-8d99-800a-ae63-d82d5a23f599" class="" dir="auto">↓</p><p id="3db0c1e9-8d99-8061-825c-df074961ff1e" class="" dir="auto"><strong>消費者</strong></p><blockquote id="3db0c1e9-8d99-80ca-b47b-c9f3cb29c763" class="" dir="auto">發現 → 拍攝 → 討論 → 分享</blockquote><hr id="3db0c1e9-8d99-8095-bd85-e1820dec3662" dir="auto"/><h2 id="3db0c1e9-8d99-800a-83d5-e6f6a494189c" class="" dir="auto">十四、核心結論</h2><blockquote id="3db0c1e9-8d99-80fe-bb68-db306e8ab79f" class="" dir="auto"><strong>「挽肉と米」的 Logo 並非一個獨立存在的視覺符號，而是一套完整品牌世界觀的入口。設計團隊透過虛構的「山本青年」，將抽象的品牌理念轉化為具體的人格與行為，並以「如果是山本青年，他會怎麼做？」作為 Logo、文字、制服與空間的共同設計判斷。</strong></blockquote><blockquote id="3db0c1e9-8d99-80ca-a6cd-fa1b3fecf472" class="" dir="auto"><strong>因此，手繪 Logo、漢字、藏在圖案中的「ヒキニク」與「米」、「HIKINIKU TO COME」的雙關，以及制服上的「11-29」並非彼此獨立的小巧思，而是共同呈現品牌「簡潔但帶有玩心」的性格。</strong></blockquote><blockquote id="3db0c1e9-8d99-8006-96ce-c3cb4a31c8f1" class="" dir="auto"><strong>它的成功也不適合單獨歸因於 Logo，而應理解為 Logo、產品、空間、服務與 SNS 共同形成高度一致的品牌體驗。這套識別系統使「挽肉と米」不只是容易被辨識，也容易被消費者發現、討論與分享，最終形成可以跨越日本、輸出海外的品牌資產。</strong></blockquote><h1 id="3db0c1e9-8d99-8088-9acd-cb66d1bcbb7c" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">AI對話連結</h1><p id="3db0c1e9-8d99-8004-8d10-fada6e1e84da" class="block-color-default" data-notion-highlight="default" dir="auto"><a href="https://chatgpt.com/share/6aa81d48-3000-83ee-9a81-4aa186f21877">介紹挽肉與米Logo創意</a></p><h1 id="3db0c1e9-8d99-80ad-b73d-d25b2f8753ad" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">生成圖卡</h1><figure id="3db0c1e9-8d99-80f7-aa32-d0d8b9e99c6e" class="image" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8815%E6%97%A5_%E4%B8%8A%E5%8D%8812_13_37.png" dir="ltr"><a href="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8815%E6%97%A5_%E4%B8%8A%E5%8D%8812_13_37.png"><img style="width:703.984375px" src="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8815%E6%97%A5_%E4%B8%8A%E5%8D%8812_13_37.png"/></a></figure><h1 id="3db0c1e9-8d99-80b6-99b0-ed72d1d2eeae" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">心得</h1><p id="3db0c1e9-8d99-802c-9882-e9e8d92bed9d" class="" dir="auto">　　在這個案例中，我開啟了曾經從未想過的發想思路，也就是建構一個半虛擬的人物作為設計概念的核心，以前在上有關議題設計規劃的課時，只會假想我們所面向的消費者受眾形象，像年輕山本這樣以「山本想要做的是什麼」開展的創意是我第一次接觸，覺得收穫良多，也確實讓品牌概念更加立體且不抽象。其中我最喜歡的概念是11-29這樣會讓人會心一笑的巧思，單看漢堡排放在米飯上可能會覺得無聊，但仔細看發現裡面藏著ヒキニク跟米字，這樣第一眼不明顯，消費者卻可以自行發現的趣味性我覺得設計得很好，也幫原本只有「挽肉と米」四字的招牌增加吸引力。</p><p id="3db0c1e9-8d99-80de-9664-ddf61fee0a4b" class="" dir="auto">　　這次與AI討論發現的收穫良多，除了它會幫助我尋找一些我沒有查到的資料（像是店家的日文訪談）外，也幫助我在開展想法的時候有更多面向的問題可以詢問，而不是自己苦惱找不到資訊，它也會正確地告訴我某些提問目前還沒有數據佐證，但有相關的資料可以側面應證可能性。在針對我提問「為何使用粉色認為會吸引女性」時，也能提出較有性別意識的回答。總結而言，我認為這樣與AI共學的方式確實有幫助我在思考中學習，希望後續我能在討論的過程中，提出廣度與深度都更高的想法嘗試讓AI幫助我更加進步。</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
