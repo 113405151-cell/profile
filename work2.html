@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>手搖飲料logo討論</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3de0c1e9-8d99-80f4-806d-e0cb0e26bcc1" class="page sans"><header><h1 class="page-title" dir="auto">手搖飲料logo討論</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-09-17T13:36">2026年9月17日 下午1:36</time></td></tr></tbody></table></header><div class="page-body"><figure id="3de0c1e9-8d99-80e5-92fa-e28c5db50f17" class="image" data-notion-image="6ff675a0-c017-4a5d-8b1a-b1b0aa649449.png" dir="ltr"><a href="6ff675a0-c017-4a5d-8b1a-b1b0aa649449.png"><img style="width:720px" src="6ff675a0-c017-4a5d-8b1a-b1b0aa649449.png"/></a></figure><h1 id="3de0c1e9-8d99-805f-8539-e0f33604cfcc" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">一、案例介紹</h1><p id="3de0c1e9-8d99-80b8-889b-f4b3b625128e" class="" dir="auto"><strong>可不可熟成茶行</strong>（KEBUKE）創立於2008年，起源於臺中向上市場一帶，品牌名稱「可不可」取自臺語「喙乾無？」（口渴嗎？）的概念，將臺灣日常的人情味融入品牌命名。2016年品牌進行形象重塑，以「茶商洋行」為主要概念，透過具有辨識度的K字Logo、深藍與米白色調、復古字體及茶罐陳列等元素，塑造出不同於一般手搖飲店的復古茶行形象。品牌將傳統臺灣茶文化與現代設計結合，使Logo、招牌、店面空間、包裝與飲品名稱形成一致的視覺與品牌語言；2026年更由「可不可熟成紅茶」更名為「可不可熟成茶行」，進一步將品牌定位由紅茶專門店延伸至更完整的茶飲文化。</p><p id="3de0c1e9-8d99-80c4-875d-eb7903c2b965" class="" dir="auto">在產品方面，「熟成紅茶」是可不可建立市場辨識度的重要代表飲品，「熟成」一詞除了區隔一般紅茶，也強化時間、製茶工藝與職人感的品牌印象。之後品牌陸續發展熟成歐蕾、白玉歐蕾、胭脂紅茶、胭脂多多等產品，並大量運用「熟成、白玉、胭脂、春芽、冷露」等帶有古典意象的詞彙命名，使飲品名稱本身也成為品牌識別的一部分。整體而言，可不可並非只依靠單一Logo建立知名度，而是將臺灣在地語言、茶文化、復古洋行視覺與產品命名整合成完整的品牌形象，形成鮮明且一致的市場辨識度。</p><h1 id="3de0c1e9-8d99-8085-9769-f94da098db12" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">二、現場實拍照片</h1><div id="3de0c1e9-8d99-8079-8b1a-d296c6aa36b9" class="column-list" data-notion-column-list="" dir="auto"><div id="3de0c1e9-8d99-80f0-9a23-df1ac94178ae" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3de0c1e9-8d99-807a-ae1b-e277b0f612dd" class="image" data-notion-image="a6fa702f-f9c9-4bd2-b826-3a81790d4af1.png" dir="ltr"><a href="a6fa702f-f9c9-4bd2-b826-3a81790d4af1.png"><img style="width:432px" src="a6fa702f-f9c9-4bd2-b826-3a81790d4af1.png"/></a></figure></div><div id="3de0c1e9-8d99-80b0-bfbd-f30ca587bc96" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3de0c1e9-8d99-80de-89f4-fae3a6f4ccca" class="image" data-notion-image="c80b2222-776a-4049-bda7-68acfdb6e0fd.png" dir="ltr"><a href="c80b2222-776a-4049-bda7-68acfdb6e0fd.png"><img style="width:347.1895424836601px" src="c80b2222-776a-4049-bda7-68acfdb6e0fd.png"/></a></figure><p id="3de0c1e9-8d99-8032-814a-dbb06542370a" class="" dir="auto">
+</p></div></div><h1 id="3de0c1e9-8d99-809e-a188-dd2f00d80535" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">三、最具特色及推薦的前3名飲品</h1><h3 id="3de0c1e9-8d99-80ad-9926-da920e12dfc1" class="" dir="auto">1. 熟成紅茶｜品牌最核心的代表飲品</h3><p id="3de0c1e9-8d99-8088-b83e-f1a78f8b9163" class="" dir="auto">「<strong>熟成紅茶</strong>」是最能代表可不可品牌定位的飲品，也是「熟成」概念的重要來源。依官方菜單介紹，其茶葉選用斯里蘭卡紅茶，特色為較濃厚穩定的果香與回甘茶韻。相較於單純以「紅茶」命名，「熟成」二字讓產品產生時間、工藝與職人製茶的聯想，也與品牌所塑造的復古茶行形象相互呼應。因此，熟成紅茶不只是一項產品，更成為消費者辨識可不可的重要品牌符號。</p><h3 id="3de0c1e9-8d99-80e9-8bf2-ced7ad3782be" class="" dir="auto">2. 白玉歐蕾｜將珍珠鮮奶茶重新品牌化</h3><p id="3de0c1e9-8d99-8068-ad0b-c9cee3d957d9" class="" dir="auto">「<strong>白玉歐蕾</strong>」是可不可相當具代表性的鮮奶茶產品，官方曾將其列入暢銷品項。飲品以熟成歐蕾搭配白色珍珠，具有鮮奶與紅茶的濃郁感，以及珍珠的Q彈口感。值得注意的是，可不可沒有直接使用常見的「珍珠鮮奶茶」名稱，而是將白色珍珠稱為「<strong>白玉</strong>」、鮮奶茶稱為「<strong>歐蕾</strong>」，使一款常見的臺灣手搖飲產生更精緻、復古的產品形象，也延續品牌整體的文字風格。</p><h3 id="3de0c1e9-8d99-80e3-9410-ea276578256b" class="" dir="auto">3. 胭脂多多｜最能展現品牌命名特色</h3><p id="3de0c1e9-8d99-80ff-b26f-c674328132b8" class="" dir="auto">「<strong>胭脂多多</strong>」以帶有蜜桃風味的胭脂紅茶搭配養樂多，茶本身還帶有玫瑰與茉莉的花香，因此同時具有茶香、果香與酸甜感。它最大的品牌特色在於「<strong>胭脂</strong>」這個名稱：相較於直接稱為「蜜桃紅茶」或「蜜桃多多」，「胭脂」具有明顯的古典意象。官方對胭脂紅茶的描述甚至以1960年代「華洋」交融的氛圍作為意象，使產品命名與可不可的復古品牌世界觀產生連結。</p><p id="3de0c1e9-8d99-80a1-8e5b-cfbcfede418a" class="" dir="auto">因此三款飲品其實可以分別代表可不可的三個品牌層次：<strong>「熟成紅茶」建立核心產品記憶、「白玉歐蕾」重新包裝臺灣經典手搖飲、「胭脂多多」則透過特殊命名與風味創造品牌個性。</strong>這三款放在報告裡一起介紹，比單純挑三款暢銷飲料更能說明「飲品如何參與品牌塑造」。</p><h1 id="3de0c1e9-8d99-8076-856b-c997527fcd3e" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">四、AI對話重點節錄</h1><h1 id="3de0c1e9-8d99-80a6-8d5e-ef0f66eb7842" class="" dir="auto">可不可熟成茶行｜品牌設計案例完整整理</h1><h2 id="3de0c1e9-8d99-808f-bbf9-e56f2b2402c8" class="" dir="auto">一、品牌背景</h2><p id="3de0c1e9-8d99-8053-9ed8-c91d9d439d56" class="" dir="auto">可不可熟成茶行（KEBUKE）創立於 <strong>2008 年</strong>，起源於臺中向上市場一帶。品牌名稱「可不可」源自臺語「<strong>喙乾無？</strong>」（口渴嗎？）的概念，將臺灣日常生活中的問候與飲茶需求轉化為品牌名稱。</p><p id="3de0c1e9-8d99-8043-ae7f-ced3cc644132" class="" dir="auto">品牌創立初期較接近一般社區型飲料店，使用的也是較常見的<strong>亮綠色招牌</strong>，尚未形成現在深藍、暗金與復古洋行的完整品牌形象。直到 <strong>2016 年品牌形象重塑</strong>後，才逐漸建立今日具有高度辨識度的「<strong>茶商洋行</strong>」風格。</p><p id="3de0c1e9-8d99-800f-a62d-f6d49a9fe6a8" class="" dir="auto">這次品牌重塑並不只是單純更換 Logo 或招牌，而是重新建立品牌的定位、色彩、店面、文字、產品命名與整體視覺語言，使原本的社區型飲料店逐漸轉變成具有完整世界觀的茶飲品牌。</p><p id="3de0c1e9-8d99-80ef-9fc5-e90c6b4ac1bd" class="" dir="auto">2026 年，品牌進一步由「<strong>可不可熟成紅茶</strong>」更名為「<strong>可不可熟成茶行</strong>」，將定位從以紅茶為核心的手搖飲品牌，擴大至更完整的當代茶行概念。</p><hr id="3de0c1e9-8d99-801c-9a86-d984c6908a85" dir="auto"/><h2 id="3de0c1e9-8d99-8036-a17f-f0863d3daed3" class="" dir="auto">二、從社區飲料店到「世界的茶商洋行」</h2><h3 id="3de0c1e9-8d99-806d-a2cf-d5b6c6dea0d2" class="" dir="auto">1. 為什麼選擇「茶商洋行」？</h3><p id="3de0c1e9-8d99-808e-b30d-e3369c259f3b" class="" dir="auto">2016 年品牌重塑的重要目的，是讓可不可從一間「經過時順便購買」的社區飲料店，轉變為具有鮮明識別、值得消費者特地前往的品牌。</p><p id="3de0c1e9-8d99-8064-b0c8-f3c442f25256" class="" dir="auto">重塑後的核心概念包括：</p><ul id="3de0c1e9-8d99-805b-b89e-c7f2d482614b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>老派浪漫</strong></li></ul><ul id="3de0c1e9-8d99-80b2-a349-f6dfbe23a82b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>在地文化</strong></li></ul><ul id="3de0c1e9-8d99-80ee-b61c-ea158c8a4d23" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>復古美學</strong></li></ul><p id="3de0c1e9-8d99-803a-8652-d5751cd5fc87" class="" dir="auto">並進一步發展出「<strong>世界的茶商洋行</strong>」定位，希望以臺灣為出發點，介紹不同產地與不同風味的茶。</p><p id="3de0c1e9-8d99-8029-a292-e502b6cccda6" class="" dir="auto">因此，「洋行」並不只是裝潢風格，而是提供可不可一個完整的品牌角色：</p><blockquote id="3de0c1e9-8d99-80ad-a344-fe7f1a5fe113" class="" dir="auto"><strong>可不可不是單純販售飲料，而是一間尋找、挑選並介紹世界好茶的現代茶商。</strong></blockquote><p id="3de0c1e9-8d99-80a5-8c17-d3fa28ac16df" class="" dir="auto">這種定位也使品牌可以合理地使用：</p><ul id="3de0c1e9-8d99-8054-a0ae-e01e20f24637" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶箱</li></ul><ul id="3de0c1e9-8d99-8038-adb8-e4a3925ba3ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">船隻</li></ul><ul id="3de0c1e9-8d99-8015-9959-da44a29d9370" class="bulleted-list" dir="auto"><li style="list-style-type:disc">港口</li></ul><ul id="3de0c1e9-8d99-80e3-bfa4-f615ccb74b69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">航海</li></ul><ul id="3de0c1e9-8d99-80bb-bae7-c1f6e362c96b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古商標</li></ul><ul id="3de0c1e9-8d99-8064-8883-e244bfb0e887" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶罐</li></ul><ul id="3de0c1e9-8d99-8084-83c2-d441287ad389" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典人物</li></ul><ul id="3de0c1e9-8d99-8070-aaf5-e4722fa227ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">世界各地</li></ul><ul id="3de0c1e9-8d99-80a8-a077-de8ab73d12ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海外貿易</li></ul><p id="3de0c1e9-8d99-8021-9ff0-c40f66c5c6cc" class="" dir="auto">等視覺元素。</p><p id="3de0c1e9-8d99-8078-9fa9-f82e7d3e8f9a" class="" dir="auto">因此，可不可的「復古」並不是單純為了讓店面看起來漂亮，而是建立在一個相對完整的故事設定上。</p><h3 id="3de0c1e9-8d99-80d4-824c-db58643a4509" class="" dir="auto">2. 「洋行」提供品牌一個角色</h3><p id="3de0c1e9-8d99-8021-b566-d782b7dbb5ee" class="" dir="auto">如果品牌只把自己定位成「飲料店」，視覺設計通常會圍繞：</p><blockquote id="3de0c1e9-8d99-8071-815c-d980bfeb7d1b" class="" dir="auto">茶葉、飲料杯、水果、配料、清涼感</blockquote><p id="3de0c1e9-8d99-80e6-b485-ce9a45e8fd96" class="" dir="auto">等產品本身。</p><p id="3de0c1e9-8d99-8014-9741-ec6c19541bb9" class="" dir="auto">但當可不可把自己定位成「茶商洋行」之後，設計的範圍就被擴大了。</p><p id="3de0c1e9-8d99-8019-abf8-dcbec0b2d6f8" class="" dir="auto">品牌可以開始講述：</p><blockquote id="3de0c1e9-8d99-80eb-a77b-d13088c8c511" class="" dir="auto"><strong>茶從哪裡來 → 茶商如何尋茶 → 茶葉如何被運送 → 如何抵達店裡 → 最後成為消費者手中的一杯茶</strong></blockquote><p id="3de0c1e9-8d99-8096-a37e-c1b091c42a08" class="" dir="auto">因此，「茶商洋行」實際上成為可不可後續 Logo、店面、插畫、狗狗角色、海外主視覺與產品命名的重要基礎。</p><hr id="3de0c1e9-8d99-80b0-85ad-f56f318e513b" dir="auto"/><h2 id="3de0c1e9-8d99-8045-a537-f458e438af36" class="" dir="auto">三、「茶商洋行」與臺灣茶葉歷史的關係</h2><p id="3de0c1e9-8d99-80d7-9602-ccc77a263c4c" class="" dir="auto">可不可並未明確表示「因為臺灣過去出口茶葉，所以選擇洋行設計」，因此不能直接把兩者視為官方公布的因果關係。</p><p id="3de0c1e9-8d99-8077-8824-ddba9c67e622" class="" dir="auto">不過，「茶商洋行」確實能與<strong>臺灣近代茶葉貿易史</strong>產生高度呼應。</p><p id="3de0c1e9-8d99-8027-ab8a-e407291cb1ef" class="" dir="auto">清末臺灣開港通商後，茶葉逐漸成為重要出口商品。1869 年，臺灣烏龍茶開始以「Formosa Tea」等名義外銷海外，北臺灣的大稻埕也因茶葉加工、貿易與洋行聚集而快速發展。</p><p id="3de0c1e9-8d99-8068-b267-e6f91050008e" class="" dir="auto">因此：</p><blockquote id="3de0c1e9-8d99-80ce-8649-fdab407f8aba" class="" dir="auto"><strong>茶葉 × 茶商 × 洋行 × 海外貿易</strong></blockquote><p id="3de0c1e9-8d99-809f-a4c5-ee844073d32f" class="" dir="auto">本身就是臺灣近代商業文化的一部分。</p><p id="3de0c1e9-8d99-808e-85b1-d69bf7d8170b" class="" dir="auto">可不可將這種歷史意象重新轉化成現代品牌語言，因此其洋行設計可以被理解為<strong>對臺灣茶葉曾經連結世界貿易歷史的一種現代化呼應</strong>，而不是單純模仿西方復古風格。</p><h3 id="3de0c1e9-8d99-8062-bbd1-e548dfca1eea" class="" dir="auto">1. 為什麼「茶行」本身具有臺灣特色？</h3><p id="3de0c1e9-8d99-80cc-bba1-f62b82c83966" class="" dir="auto">臺灣長期具有茶葉種植、加工、製茶與出口文化，因此「茶行」並不是一個與臺灣毫無關係的外來概念。</p><p id="3de0c1e9-8d99-8049-a27b-c61143b34f62" class="" dir="auto">尤其近代臺灣茶葉出口歷史，使「茶商」這個角色本身就具有：</p><ul id="3de0c1e9-8d99-8031-bd3e-e92e6c632c3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在地生產</li></ul><ul id="3de0c1e9-8d99-807a-80a6-c5e08a5def48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商業貿易</li></ul><ul id="3de0c1e9-8d99-807a-a774-cd63c596adf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">國際交流</li></ul><ul id="3de0c1e9-8d99-80ce-b418-cae68ee2e450" class="bulleted-list" dir="auto"><li style="list-style-type:disc">東西文化接觸</li></ul><p id="3de0c1e9-8d99-80d3-8c90-fe339ee32a03" class="" dir="auto">等多重意義。</p><p id="3de0c1e9-8d99-80c8-a4e0-d3038f58dafa" class="" dir="auto">因此，可不可雖然在視覺上使用部分西式洋行語彙，但它並不是完全脫離臺灣文化的歐洲復古風，而是可以與臺灣自身的茶葉貿易歷史產生連結。</p><hr id="3de0c1e9-8d99-80c1-b4a4-cbcf5cf8e93a" dir="auto"/><h2 id="3de0c1e9-8d99-8007-894f-d7672aaaa4e2" class="" dir="auto">四、可不可使用的茶葉都是臺灣茶嗎？</h2><p id="3de0c1e9-8d99-80da-80e8-c67573936527" class="" dir="auto"><strong>不是。</strong></p><p id="3de0c1e9-8d99-8030-b3ca-edc89a352616" class="" dir="auto">可不可雖然以臺灣文化作為重要的品牌基礎，但並非主打「100% 臺灣茶」。</p><p id="3de0c1e9-8d99-8071-924b-c32245f0c29d" class="" dir="auto">例如招牌產品「<strong>熟成紅茶</strong>」主要使用<strong>斯里蘭卡茶葉</strong>；另一方面，「春芽綠茶」等產品則有使用臺灣南投等地生產的茶葉。</p><p id="3de0c1e9-8d99-8040-af7f-fc699065e02b" class="" dir="auto">因此，可不可更接近真正的「<strong>茶商</strong>」概念：</p><blockquote id="3de0c1e9-8d99-8011-9998-d88078334d20" class="" dir="auto"><strong>品牌文化從臺灣出發，但茶葉來源具有國際性。</strong></blockquote><p id="3de0c1e9-8d99-8006-861d-e9766ac790e5" class="" dir="auto">這也與「世界的茶商洋行」定位相符，而不是將自己限制成只販售臺灣茶的傳統茶莊。</p><p id="3de0c1e9-8d99-804e-b512-ddfbe8384c2e" class="" dir="auto">換句話說：</p><blockquote id="3de0c1e9-8d99-807e-8968-f32103b5b990" class="" dir="auto"><strong>臺灣是品牌文化的出發點，而不一定是所有茶葉的唯一產地。</strong></blockquote><p id="3de0c1e9-8d99-8015-bb44-d99bb3a58384" class="" dir="auto">這也讓品牌後續使用「世界」、「航海」、「海外」、「運茶」等元素時具有較完整的品牌邏輯。</p><hr id="3de0c1e9-8d99-803b-8cb1-de2360f3ce43" dir="auto"/><h2 id="3de0c1e9-8d99-80c4-97c1-dcd3959021b9" class="" dir="auto">五、品牌名稱：「可不可」</h2><h3 id="3de0c1e9-8d99-807c-941d-cee2868f0b4d" class="" dir="auto">1. 「可不可」的雙重意義</h3><p id="3de0c1e9-8d99-8007-a6de-fd5ba8c9293a" class="" dir="auto">「可不可」是一個非常重要的品牌設計元素，因為它本身就具有語言上的多重解讀。</p><h4 id="3de0c1e9-8d99-8057-ac57-f9754072d879" class="" dir="auto">臺語文化脈絡</h4><p id="3de0c1e9-8d99-8050-91be-fc4e2029f270" class="" dir="auto">源自「<strong>喙乾無？</strong>」，也就是：</p><blockquote id="3de0c1e9-8d99-80f7-8137-ddff388ec3a8" class="" dir="auto"><strong>口渴嗎？／渴不渴？</strong></blockquote><p id="3de0c1e9-8d99-8077-a623-d908864febb6" class="" dir="auto">直接連結到喝茶與解渴。</p><p id="3de0c1e9-8d99-8096-8b67-c95ba855c65e" class="" dir="auto">這種命名方式並不是直接使用「茶」、「飲料」、「紅茶」等產品名稱，而是從消費者產生飲用需求的那一刻開始：</p><blockquote id="3de0c1e9-8d99-800b-8b4a-ed7f2fcb0516" class="" dir="auto"><strong>你渴不渴？</strong></blockquote><p id="3de0c1e9-8d99-8032-873e-de7721ceab44" class="" dir="auto">因此具有日常問候與人情味。</p><h4 id="3de0c1e9-8d99-800e-911c-f1d5f6ad4ec3" class="" dir="auto">華語閱讀</h4><p id="3de0c1e9-8d99-807c-a2ab-f1f62ac1535b" class="" dir="auto">「可不可」又很自然地讓人理解成：</p><blockquote id="3de0c1e9-8d99-8068-82ec-c0c8969abca4" class="" dir="auto"><strong>可不可以？</strong></blockquote><p id="3de0c1e9-8d99-80c0-91e6-fbbc6099c9a4" class="" dir="auto">因此名稱不像直接使用「渴不渴」那麼直白，而是保留了一種問句與語意上的趣味。</p><p id="3de0c1e9-8d99-8018-ad23-d08a95d5b1d5" class="" dir="auto">也就是說，「可不可」同時可以產生：</p><blockquote id="3de0c1e9-8d99-8049-bbb5-c5d612827048" class="" dir="auto"><strong>臺語脈絡 → 口渴嗎？</strong></blockquote><p id="3de0c1e9-8d99-80d7-84ad-fa1882c09218" class="" dir="auto">以及：</p><blockquote id="3de0c1e9-8d99-805a-895c-e9c9e740d8a2" class="" dir="auto"><strong>華語脈絡 → 可不可以？</strong></blockquote><p id="3de0c1e9-8d99-8010-ba4f-e139d3520f15" class="" dir="auto">兩種不同的閱讀。</p><p id="3de0c1e9-8d99-80b5-9e1c-f461b3bf57c8" class="" dir="auto">這種不把意思完全說破的方式，也使品牌名稱具有更高的記憶點。</p><hr id="3de0c1e9-8d99-80e4-ba5d-eaa6477be1f7" dir="auto"/><h3 id="3de0c1e9-8d99-80c8-a094-fdc86fa9a758" class="" dir="auto">2. 為什麼不用「渴不渴」？</h3><p id="3de0c1e9-8d99-8011-a4a8-e1bcab44d37d" class="" dir="auto">如果直接使用「渴不渴茶行」，消費者可以立刻理解它與飲料的關係，但名稱也會變得相對直白，比較像一句廣告口號。</p><p id="3de0c1e9-8d99-8027-a78a-de9e33007f02" class="" dir="auto">「可不可」則把原本與「口渴」相關的概念隱藏在品牌故事中。</p><p id="3de0c1e9-8d99-80e5-be58-f565da1d5cef" class="" dir="auto">因此消費者可能先記住：</p><blockquote id="3de0c1e9-8d99-80ab-9f20-d53104dcb6d9" class="" dir="auto"><strong>可不可</strong></blockquote><p id="3de0c1e9-8d99-8001-8e37-d466aaaf2148" class="" dir="auto">之後才發現：</p><blockquote id="3de0c1e9-8d99-80f0-8f8e-ec2f0c1f0aac" class="" dir="auto"><strong>原來是在問「渴不渴」。</strong></blockquote><p id="3de0c1e9-8d99-8069-b5c5-ce1491bd4f7b" class="" dir="auto">這種「後來才理解」的過程，也能增加品牌名稱的趣味性與記憶。</p><hr id="3de0c1e9-8d99-80e6-95d9-c1daa4e8ee09" dir="auto"/><h3 id="3de0c1e9-8d99-804c-8ad5-dc0d32a1a12f" class="" dir="auto">3. 「可不可」的視覺優勢</h3><p id="3de0c1e9-8d99-807a-89ef-c8109dbefb7c" class="" dir="auto">從視覺設計分析來看：</p><blockquote id="3de0c1e9-8d99-80b8-95f5-f906e3da0c01" class="" dir="auto"><strong>可｜不｜可</strong></blockquote><p id="3de0c1e9-8d99-80f9-8daa-c97284e237d8" class="" dir="auto">形成非常明確的 <strong>A－B－A 對稱結構</strong>。</p><p id="3de0c1e9-8d99-80a4-8966-ee89bb91848d" class="" dir="auto">第一與第三個字相同，使名稱具有：</p><ul id="3de0c1e9-8d99-805e-8824-e980ec5dc02a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">重複性</li></ul><ul id="3de0c1e9-8d99-80e1-bc7e-e56486f067fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">節奏感</li></ul><ul id="3de0c1e9-8d99-80e1-8a53-dca1ed45a1e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">對稱性</li></ul><ul id="3de0c1e9-8d99-806e-a30b-c278cc786a86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">容易記憶</li></ul><ul id="3de0c1e9-8d99-805f-90f8-f3910b11db51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合招牌與 Logo 排版</li></ul><p id="3de0c1e9-8d99-8071-af0f-cf41c6b20d95" class="" dir="auto">「可」這個字本身的結構也比「渴」更加簡潔。</p><p id="3de0c1e9-8d99-80c2-88b8-cf37e5b8a114" class="" dir="auto">因此，相較於：</p><blockquote id="3de0c1e9-8d99-80bb-b192-e1e200f00a46" class="" dir="auto"><strong>渴不渴</strong></blockquote><p id="3de0c1e9-8d99-8079-9a54-eae649e4cd52" class="" dir="auto">使用：</p><blockquote id="3de0c1e9-8d99-80d9-a996-fadc55df283e" class="" dir="auto"><strong>可不可</strong></blockquote><p id="3de0c1e9-8d99-8074-8057-e9136b67a425" class="" dir="auto">除了不會將「口渴」的意思完全說破之外，在視覺上也更加簡潔。</p><p id="3de0c1e9-8d99-8091-be72-e06fadde3f6c" class="" dir="auto">需要注意的是，這部分屬於視覺設計分析，不能直接說這就是官方當初選字的唯一原因。</p><hr id="3de0c1e9-8d99-800b-a2cd-e874e11f45e0" dir="auto"/><h2 id="3de0c1e9-8d99-80c4-823a-c4cfed842a3b" class="" dir="auto">六、為什麼英文名稱是「KEBUKE」？</h2><p id="3de0c1e9-8d99-807a-9b54-c81442ddd05d" class="" dir="auto">「KEBUKE」基本上保留了：</p><blockquote id="3de0c1e9-8d99-80bc-aa85-d90cf774097a" class="" dir="auto"><strong>可－不－可 → KE－BU－KE</strong></blockquote><p id="3de0c1e9-8d99-8076-a038-fc30f304441e" class="" dir="auto">的三音節結構。</p><p id="3de0c1e9-8d99-8083-b6df-f8abb7e37f9d" class="" dir="auto">因此中文與英文都形成：</p><blockquote id="3de0c1e9-8d99-80ae-bd6c-c45e7db7a263" class="" dir="auto"><strong>A－B－A</strong></blockquote><p id="3de0c1e9-8d99-8079-be62-f2c315a22ea1" class="" dir="auto">的節奏。</p><p id="3de0c1e9-8d99-80fc-9f05-d0b000e42360" class="" dir="auto">中文：</p><blockquote id="3de0c1e9-8d99-805b-8887-ecbf20b0a6ae" class="" dir="auto"><strong>可｜不｜可</strong></blockquote><p id="3de0c1e9-8d99-801c-94d1-c56c525b8fe2" class="" dir="auto">英文：</p><blockquote id="3de0c1e9-8d99-8069-95c5-c3c6924b75db" class="" dir="auto"><strong>KE｜BU｜KE</strong></blockquote><p id="3de0c1e9-8d99-8055-bc57-ffee8afa8253" class="" dir="auto">兩者都保留首尾重複的形式，因此英文名稱與中文名稱之間具有相當直接的視覺與發音關係。</p><hr id="3de0c1e9-8d99-80cb-a4b7-d6d018f0fb88" dir="auto"/><h3 id="3de0c1e9-8d99-80aa-a06d-e2b31af1e284" class="" dir="auto">1. KEBUKE 的另一項效果：保留雙關</h3><p id="3de0c1e9-8d99-8023-b5ba-ef8644fd0929" class="" dir="auto">如果直接將品牌名稱翻譯成：</p><blockquote id="3de0c1e9-8d99-80a9-8b97-e19f9c625f99" class="" dir="auto"><strong>THIRSTY?</strong></blockquote><p id="3de0c1e9-8d99-806e-9248-defeaffe015f" class="" dir="auto">那麼「渴不渴？」這一層意思就會被直接說破。</p><p id="3de0c1e9-8d99-8069-8626-f463fe5de0f7" class="" dir="auto">如果翻譯成：</p><blockquote id="3de0c1e9-8d99-8098-b80d-db55cb413d38" class="" dir="auto"><strong>CAN OR CAN&#x27;T?</strong></blockquote><p id="3de0c1e9-8d99-80f6-9ffb-eac84c7710e0" class="" dir="auto">則會只留下「可不可以？」的華語語意。</p><p id="3de0c1e9-8d99-803a-ae36-da68ec1b47c7" class="" dir="auto">但是 <strong>KEBUKE</strong> 沒有直接選擇任何一種語意，而只是保留「可不可」的聲音。</p><p id="3de0c1e9-8d99-80ee-a491-e3c4b2e2092e" class="" dir="auto">因此：</p><ul id="3de0c1e9-8d99-80f7-bdfa-f124fb95498c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文使用者可以理解「可不可以？」</li></ul><ul id="3de0c1e9-8d99-804f-be85-e0b95afe9531" class="bulleted-list" dir="auto"><li style="list-style-type:disc">知道品牌故事的人可以理解「喙乾無？」</li></ul><ul id="3de0c1e9-8d99-800b-b927-e6ac2bca6505" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海外消費者則可以直接將 KEBUKE 視為品牌專有名稱</li></ul><p id="3de0c1e9-8d99-8076-b127-e331fb39ef43" class="" dir="auto">也就是說：</p><blockquote id="3de0c1e9-8d99-80c0-af19-cdfe4e79ce36" class="" dir="auto"><strong>KEBUKE 保留的是聲音，而不是固定其中一個意思。</strong></blockquote><p id="3de0c1e9-8d99-8080-8359-ff564100def9" class="" dir="auto">這讓原本中文名稱的多重解讀空間沒有因為英文名稱而完全消失。</p><p id="3de0c1e9-8d99-80e1-a2e1-c0c666576a13" class="" dir="auto">需要注意的是，目前沒有官方資料證明「保留雙關」就是設計 KEBUKE 拼法的原始原因，因此較適合描述成<strong>這種拼寫所產生的品牌效果</strong>。</p><hr id="3de0c1e9-8d99-8067-97ee-d78e605f9f2d" dir="auto"/><h2 id="3de0c1e9-8d99-8023-8aaf-cb4237e2f986" class="" dir="auto">七、Logo 設計</h2><p id="3de0c1e9-8d99-8060-965b-f42690ac3391" class="" dir="auto">可不可的品牌識別可以形成一個逐步簡化的關係：</p><blockquote id="3de0c1e9-8d99-805d-adc3-d593310f7e09" class="" dir="auto"><strong>可不可 → KEBUKE → K</strong></blockquote><p id="3de0c1e9-8d99-8016-b5b5-c1a26927d751" class="" dir="auto">完整中文名稱負責傳達品牌文化與語言故事；</p><p id="3de0c1e9-8d99-80e4-9332-db199157ca53" class="" dir="auto"><strong>KEBUKE</strong> 則將中文名稱轉換成較適合國際使用的品牌名稱；</p><p id="3de0c1e9-8d99-8096-81cc-f0f3ad7d0a5c" class="" dir="auto">最後單一的：</p><blockquote id="3de0c1e9-8d99-806d-8e4e-d5a2be356f01" class="" dir="auto"><strong>K</strong></blockquote><p id="3de0c1e9-8d99-805b-967c-f1d4445f1bd8" class="" dir="auto">又可以進一步成為最簡潔的品牌符號。</p><h3 id="3de0c1e9-8d99-804d-9da7-d59d9e8496af" class="" dir="auto">1. K Logo 的功能</h3><p id="3de0c1e9-8d99-8041-a011-d4ef74da5b7c" class="" dir="auto">K Logo 可以被廣泛應用於：</p><ul id="3de0c1e9-8d99-80dd-900d-e3c96465ad4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">招牌</li></ul><ul id="3de0c1e9-8d99-8003-a8c1-c2e0e3003193" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料杯</li></ul><ul id="3de0c1e9-8d99-80f1-976e-eb2e118a1aa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶罐</li></ul><ul id="3de0c1e9-8d99-805a-a709-db14ac93dffb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">制服</li></ul><ul id="3de0c1e9-8d99-80c5-a909-c49c088495b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝</li></ul><ul id="3de0c1e9-8d99-8062-8b9f-dfbc0db9000b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群媒體</li></ul><ul id="3de0c1e9-8d99-8040-b3a3-d8f88493a8f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">周邊商品</li></ul><p id="3de0c1e9-8d99-8030-a6d8-f3e80ca47455" class="" dir="auto">因此即使不出現完整「可不可熟成茶行」，也能透過：</p><blockquote id="3de0c1e9-8d99-8097-a839-eee62c577f8f" class="" dir="auto"><strong>K＋品牌配色＋復古視覺</strong></blockquote><p id="3de0c1e9-8d99-80f0-acb8-ebc6691c6b9f" class="" dir="auto">建立辨識。</p><p id="3de0c1e9-8d99-8024-b72e-ffaae5103432" class="" dir="auto">這種做法也讓品牌在不同大小、不同媒介上都能維持一致性。</p><hr id="3de0c1e9-8d99-80a4-a27e-dcf8e9d622be" dir="auto"/><h3 id="3de0c1e9-8d99-80ab-bbb2-d3d0f4a6a044" class="" dir="auto">2. Logo 為什麼看起來像老商標？</h3><p id="3de0c1e9-8d99-80e3-9f96-dfbaa71bbd23" class="" dir="auto">可不可的 Logo 並不像許多現代手搖飲品牌只使用簡單字體或圖案，而是刻意加入：</p><ul id="3de0c1e9-8d99-809e-9cd9-ff92f9f7bc48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古襯線字體</li></ul><ul id="3de0c1e9-8d99-80bf-8c19-c86bcb1f6e31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">細線裝飾</li></ul><ul id="3de0c1e9-8d99-8026-a23e-ffb42e899d9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓形／章徽式構圖</li></ul><ul id="3de0c1e9-8d99-8048-bdc5-fe5204f2babb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TEA COMPANY</li></ul><ul id="3de0c1e9-8d99-80ea-9477-c6cb9e9f6dcd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">熟成</li></ul><ul id="3de0c1e9-8d99-8051-8c2b-d420436f47f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">KEBUKE</li></ul><ul id="3de0c1e9-8d99-8012-9868-f57d9ae4beac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">2008</li></ul><p id="3de0c1e9-8d99-8073-99e0-fd628158d156" class="" dir="auto">等元素。</p><p id="3de0c1e9-8d99-80c7-9844-e2d1f2d6949c" class="" dir="auto">這使整個 Logo 比較接近：</p><blockquote id="3de0c1e9-8d99-8010-b6fd-c823456cc9cc" class="" dir="auto"><strong>老茶罐商標、商行徽章、商品標籤、歷史商號</strong></blockquote><p id="3de0c1e9-8d99-802c-918a-cf4f550965d7" class="" dir="auto">的視覺語言。</p><p id="3de0c1e9-8d99-80d2-88ac-d9000b70e1ba" class="" dir="auto">因此 Logo 本身就在強化「茶商洋行」設定。</p><hr id="3de0c1e9-8d99-802c-aee1-ea62aa473f50" dir="auto"/><h2 id="3de0c1e9-8d99-805a-bcf9-df40fcd26c9b" class="" dir="auto">八、Logo 為什麼特別標示「2008」？</h2><p id="3de0c1e9-8d99-807f-95f1-e45b7fb760be" class="" dir="auto">可不可的 Logo 中除了：</p><p id="3de0c1e9-8d99-80b5-8fdf-c71814d70b37" class="" dir="auto"><strong>TEA COMPANY</strong></p><p id="3de0c1e9-8d99-803a-894c-f43ede597374" class="" dir="auto"><strong>KEBUKE</strong></p><p id="3de0c1e9-8d99-803c-a5fb-ea27fb6f70c9" class="" dir="auto"><strong>熟成</strong></p><p id="3de0c1e9-8d99-8063-ac27-cd986f37a1f6" class="" dir="auto">之外，也刻意加入：</p><blockquote id="3de0c1e9-8d99-80e9-81a5-df61e55cc64a" class="" dir="auto"><strong>20｜08</strong></blockquote><p id="3de0c1e9-8d99-80cb-bd25-dbb5b95800ab" class="" dir="auto">也就是品牌創立年份。</p><p id="3de0c1e9-8d99-8037-ae8f-e01ad28a067d" class="" dir="auto">這點具有重要的品牌效果。</p><p id="3de0c1e9-8d99-80fe-b1ec-ec2a880b81f9" class="" dir="auto">雖然目前的完整品牌形象主要形成於 2016 年重塑之後，但將 <strong>2008</strong> 納入 Logo，使新的品牌識別仍然與早期歷史連結。</p><p id="3de0c1e9-8d99-808a-9211-d2d35d20f452" class="" dir="auto">因此整個 Logo 看起來更像一枚：</p><blockquote id="3de0c1e9-8d99-8084-9ec0-c06e2f88dbdd" class="" dir="auto"><strong>具有歷史傳承的老商號標章</strong></blockquote><p id="3de0c1e9-8d99-80cb-8646-f0cc90d3632c" class="" dir="auto">而不是近年才建立的新手搖飲品牌。</p><p id="3de0c1e9-8d99-806a-a80a-cf8e93bdd751" class="" dir="auto">換句話說：</p><blockquote id="3de0c1e9-8d99-8048-b495-d23ca0664820" class="" dir="auto"><strong>2016 年建立的是新的品牌形象，但 Logo 強調的歷史仍然從 2008 年開始。</strong></blockquote><p id="3de0c1e9-8d99-80bf-9636-e24a4e7c164f" class="" dir="auto">這讓品牌重塑不會切斷原本的創業歷史。</p><hr id="3de0c1e9-8d99-806e-9965-d2b4c071a89b" dir="auto"/><h2 id="3de0c1e9-8d99-801c-bb59-e5432634d61b" class="" dir="auto">九、深藍 × 暗金的品牌配色</h2><h3 id="3de0c1e9-8d99-8020-ae03-c3ec8bd73126" class="" dir="auto">1. 從亮綠色到深藍色</h3><p id="3de0c1e9-8d99-8012-9872-d88e8aa6d2aa" class="" dir="auto">可不可早期使用較常見的<strong>亮綠色招牌</strong>。</p><p id="3de0c1e9-8d99-80b4-9627-c43ce4f5c789" class="" dir="auto">綠色非常容易產生：</p><blockquote id="3de0c1e9-8d99-806d-8e85-c1b5b1b5f06e" class="" dir="auto"><strong>茶葉／植物／自然／新鮮</strong></blockquote><p id="3de0c1e9-8d99-8096-9d48-c6aed6ed12d7" class="" dir="auto">等直接聯想。</p><p id="3de0c1e9-8d99-804f-b15f-eeae46c2ee2f" class="" dir="auto">這對茶飲品牌而言其實是一種非常容易理解的選擇，因為消費者看到綠色就能快速與「茶」建立關係。</p><p id="3de0c1e9-8d99-803a-9003-faec9bed80b5" class="" dir="auto">但問題也在於：</p><blockquote id="3de0c1e9-8d99-80b8-ae78-c91356cbedaf" class="" dir="auto"><strong>這是一種非常常見的茶飲視覺語言。</strong></blockquote><p id="3de0c1e9-8d99-80e2-b300-e8de62deca71" class="" dir="auto">因此它雖然可以快速告訴消費者「這裡賣茶」，卻未必能建立非常獨特的品牌個性。</p><p id="3de0c1e9-8d99-80cf-8285-dbe5917b7f56" class="" dir="auto">2016 年品牌重塑後，可不可改以：</p><blockquote id="3de0c1e9-8d99-807e-abb6-e0e8aad2f796" class="" dir="auto"><strong>深藍色＋暗金色＋米白＋木質</strong></blockquote><p id="3de0c1e9-8d99-80a4-9981-cdae4aaa41ef" class="" dir="auto">作為主要視覺系統。</p><p id="3de0c1e9-8d99-80ef-a1a2-cb06d12ddcd9" class="" dir="auto">這使品牌傳達的訊息產生明顯改變：</p><blockquote id="3de0c1e9-8d99-80de-95c7-d57e05f12a61" class="" dir="auto"><strong>亮綠色 →「我是一間賣茶的飲料店」</strong></blockquote><p id="3de0c1e9-8d99-803b-b570-e01c4fc50748" class="" dir="auto">轉變成：</p><blockquote id="3de0c1e9-8d99-8021-bb9a-f9ddce71bfb9" class="" dir="auto"><strong>深藍＋暗金 →「我是一間具有歷史感與職人氣息的茶商」</strong></blockquote><hr id="3de0c1e9-8d99-8087-b3aa-e6e857f03626" dir="auto"/><h3 id="3de0c1e9-8d99-8006-93bb-fed12975784b" class="" dir="auto">2. 深藍色的效果</h3><p id="3de0c1e9-8d99-807c-9764-da446fef0f2e" class="" dir="auto">深藍不像綠色直接描述「茶葉」，而比較容易傳達：</p><ul id="3de0c1e9-8d99-807f-a934-c52f59c1a57c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沉穩</li></ul><ul id="3de0c1e9-8d99-8003-a125-df9ff333d12d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">成熟</li></ul><ul id="3de0c1e9-8d99-80be-9a48-e7d5a4dc3c05" class="bulleted-list" dir="auto"><li style="list-style-type:disc">歷史感</li></ul><ul id="3de0c1e9-8d99-806f-a1b6-e36c2aedf597" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商業感</li></ul><ul id="3de0c1e9-8d99-8057-87f3-ec474ab22d3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典感</li></ul><ul id="3de0c1e9-8d99-8009-b3ab-ca536a10bb8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">專業感</li></ul><p id="3de0c1e9-8d99-80d6-afa3-c404f058107a" class="" dir="auto">因此非常適合「茶商洋行」的角色設定。</p><p id="3de0c1e9-8d99-8048-84dc-e2660e6eb412" class="" dir="auto">深藍色本身沒有直接告訴消費者「這是茶」，但當它與：</p><ul id="3de0c1e9-8d99-8040-87ab-d7b12f378124" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶商</li></ul><ul id="3de0c1e9-8d99-80d3-a6c0-c40f0be3d387" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古 Logo</li></ul><ul id="3de0c1e9-8d99-8093-822f-d273c41eefd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">暗金</li></ul><ul id="3de0c1e9-8d99-8020-9176-e0cbc817b6b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">木質</li></ul><ul id="3de0c1e9-8d99-8070-93cb-f370f9d1d4fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶罐</li></ul><ul id="3de0c1e9-8d99-8063-8a42-e233a04fd764" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典插畫</li></ul><p id="3de0c1e9-8d99-8009-ae10-ec8460501a6e" class="" dir="auto">共同出現時，就能建立更加完整的品牌氛圍。</p><hr id="3de0c1e9-8d99-8014-b171-e95619abff47" dir="auto"/><h3 id="3de0c1e9-8d99-8056-ac16-d4131a8283c9" class="" dir="auto">3. 為什麼搭配暗金？</h3><p id="3de0c1e9-8d99-8042-b4c1-d773f0a130aa" class="" dir="auto">可不可使用的並非非常明亮的黃色，而是偏低彩度的：</p><blockquote id="3de0c1e9-8d99-8021-83df-dc9ba0b40868" class="" dir="auto"><strong>暗金／黃銅色</strong></blockquote><p id="3de0c1e9-8d99-80e7-bed9-db23f1962417" class="" dir="auto">這種顏色容易令人聯想到：</p><ul id="3de0c1e9-8d99-8027-b6e5-cf67e79933fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黃銅招牌</li></ul><ul id="3de0c1e9-8d99-8064-9db8-fad53b4e172a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">燙金</li></ul><ul id="3de0c1e9-8d99-8037-98bc-d17ad97783c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金箔字</li></ul><ul id="3de0c1e9-8d99-80c0-ae75-ea0e0dc6a01e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">老茶罐</li></ul><ul id="3de0c1e9-8d99-8056-b048-f6f942556ed6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">老商標</li></ul><ul id="3de0c1e9-8d99-80bc-a616-eefe62dfe3c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品標籤</li></ul><ul id="3de0c1e9-8d99-8041-a320-ea0e7093c7ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典商號</li></ul><p id="3de0c1e9-8d99-80d1-87d3-c701090e7122" class="" dir="auto">如果使用的是非常鮮豔的亮黃色，整體可能會更加活潑、現代。</p><p id="3de0c1e9-8d99-80f4-aaff-c177973b3930" class="" dir="auto">但將黃色降低彩度、增加棕色與灰色感之後，就更容易形成：</p><blockquote id="3de0c1e9-8d99-8093-b3ab-c9fffa7413f9" class="" dir="auto"><strong>時間感、歷史感與舊物質感。</strong></blockquote><p id="3de0c1e9-8d99-804e-9aaa-d0f89b9071f6" class="" dir="auto">再搭配復古襯線字體、細線裝飾與章徽，使整體更接近古典商號的視覺語言。</p><p id="3de0c1e9-8d99-8056-aae1-d6bac1287778" class="" dir="auto">因此，比起單純稱為「奢華」，可不可的視覺更適合形容為：</p><blockquote id="3de0c1e9-8d99-80c9-ae6a-fef6bc91b7e3" class="" dir="auto"><strong>沉穩、精緻、古典、具有歷史感。</strong></blockquote><hr id="3de0c1e9-8d99-804a-857e-eb4f7d7e78d1" dir="auto"/><h3 id="3de0c1e9-8d99-8022-8ebc-e039166f8374" class="" dir="auto">4. 深藍＋暗金與「熟成」的關係</h3><p id="3de0c1e9-8d99-80a7-aeff-df4a039d43db" class="" dir="auto">這套配色也與「熟成」這個詞形成呼應。</p><p id="3de0c1e9-8d99-80c9-8612-f420134b5d8f" class="" dir="auto">「熟成」容易讓人聯想到：</p><blockquote id="3de0c1e9-8d99-80fd-9864-cf14ebd69de2" class="" dir="auto"><strong>時間、等待、成熟、醞釀、工藝</strong></blockquote><p id="3de0c1e9-8d99-809a-9a15-ebc98599d040" class="" dir="auto">如果品牌仍然使用鮮亮綠色，視覺上可能更容易讓人想到：</p><blockquote id="3de0c1e9-8d99-80b4-b88a-fe8878bf6f19" class="" dir="auto"><strong>新鮮、植物、清爽</strong></blockquote><p id="3de0c1e9-8d99-8001-bc2c-cb64de1d3029" class="" dir="auto">但深藍、暗金、木質與復古茶罐則更容易讓人想到：</p><blockquote id="3de0c1e9-8d99-8044-ae4e-f5ddc2391a79" class="" dir="auto"><strong>時間、收藏、老店、工藝、職人。</strong></blockquote><p id="3de0c1e9-8d99-804b-9395-fcd4e8aacc30" class="" dir="auto">因此：</p><blockquote id="3de0c1e9-8d99-80e4-8671-c18820ae04e1" class="" dir="auto"><strong>產品名稱「熟成」與品牌配色其實在共同塑造同一種品牌個性。</strong></blockquote><hr id="3de0c1e9-8d99-8096-a73a-c4887c3027d3" dir="auto"/><h3 id="3de0c1e9-8d99-805b-a3c9-db884514b571" class="" dir="auto">5. 為什麼許多手搖飲品牌使用高飽和度色彩？</h3><p id="3de0c1e9-8d99-80b8-b2e6-f0c09bfe9dfc" class="" dir="auto">手搖飲市場的店面通常位在商圈、夜市或街邊，同一條街可能同時出現許多飲料品牌。</p><p id="3de0c1e9-8d99-807b-ad7e-e0b03eca28bd" class="" dir="auto">因此部分品牌會使用高飽和的：</p><ul id="3de0c1e9-8d99-80c9-9bbc-d67b5779a7fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅</li></ul><ul id="3de0c1e9-8d99-806b-8c7b-d70953b332e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黃</li></ul><ul id="3de0c1e9-8d99-80ef-a010-e8d231054328" class="bulleted-list" dir="auto"><li style="list-style-type:disc">橘</li></ul><ul id="3de0c1e9-8d99-80d0-b481-e99844b4b86c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">綠</li></ul><ul id="3de0c1e9-8d99-8071-bb5e-d0114fa9849f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉紅</li></ul><p id="3de0c1e9-8d99-80b6-9daf-c1ceec026277" class="" dir="auto">等顏色，形成較強烈的視覺刺激與色彩對比，在大量招牌中更容易被注意。</p><p id="3de0c1e9-8d99-8090-907a-ee7d3b722491" class="" dir="auto">這類策略通常會搭配：</p><ul id="3de0c1e9-8d99-8066-97d7-d733a4402fcf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大型 Logo</li></ul><ul id="3de0c1e9-8d99-808f-b644-c08414c7d60d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡單圖形</li></ul><ul id="3de0c1e9-8d99-8013-8bb0-dab96522598b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">醒目字體</li></ul><ul id="3de0c1e9-8d99-802a-aa6c-c019068e9778" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大面積品牌色</li></ul><ul id="3de0c1e9-8d99-80cc-972b-e85389206e0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強烈色彩對比</li></ul><p id="3de0c1e9-8d99-8097-a738-d331b931c0f9" class="" dir="auto">目的在於讓消費者經過店面時能夠<strong>快速辨認品牌</strong>。</p><p id="3de0c1e9-8d99-80af-8ed2-d34f01383ce1" class="" dir="auto">尤其手搖飲屬於購買決策速度相對快速的商品，「遠遠就看到招牌」本身就具有商業價值。</p><p id="3de0c1e9-8d99-8049-838b-d9827c8a9f72" class="" dir="auto">可以將這種策略理解為：</p><blockquote id="3de0c1e9-8d99-805f-92f0-e6219990101c" class="" dir="auto"><strong>高飽和色 → 注意 → 快速辨認 → 建立品牌記憶</strong></blockquote><p id="3de0c1e9-8d99-8004-90f4-c54eb846a97a" class="" dir="auto">但高飽和度並不必然代表比較有效。</p><p id="3de0c1e9-8d99-80cf-a3ae-c1c41e24ff2d" class="" dir="auto">如果同一市場大量品牌都使用鮮豔顏色，反而可能產生：</p><blockquote id="3de0c1e9-8d99-801a-bf65-e211d7130988" class="" dir="auto"><strong>視覺同質化。</strong></blockquote><hr id="3de0c1e9-8d99-80cb-b367-de5bf960d7c8" dir="auto"/><h3 id="3de0c1e9-8d99-804d-a17d-c6ac05341b43" class="" dir="auto">6. 可不可採取不同的策略：不是最大聲，而是最不像一般飲料店</h3><p id="3de0c1e9-8d99-80ca-a1cd-c78d9bd94f2d" class="" dir="auto">可不可 2016 年品牌重塑後使用的：</p><blockquote id="3de0c1e9-8d99-808a-936b-d047bd9b642b" class="" dir="auto"><strong>深藍＋暗金</strong></blockquote><p id="3de0c1e9-8d99-8087-b46c-f1a4f5c52330" class="" dir="auto">相較於高飽和色彩，確實降低了一部分：</p><ul id="3de0c1e9-8d99-80ba-97cb-f89378938a41" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鮮豔</li></ul><ul id="3de0c1e9-8d99-8065-b072-df214e5f4e52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活潑</li></ul><ul id="3de0c1e9-8d99-8074-8fd8-c3e225baaa04" class="bulleted-list" dir="auto"><li style="list-style-type:disc">年輕</li></ul><ul id="3de0c1e9-8d99-80d6-bf42-f321ba67df53" class="bulleted-list" dir="auto"><li style="list-style-type:disc">立即刺激</li></ul><p id="3de0c1e9-8d99-805d-a74d-c7822a5fa5a2" class="" dir="auto">的效果。</p><p id="3de0c1e9-8d99-80f2-aa4b-e7422200d798" class="" dir="auto">但是它換來另一種辨識度：</p><blockquote id="3de0c1e9-8d99-80df-895d-f11ffd9d2e70" class="" dir="auto"><strong>當周圍的飲料品牌大量使用鮮豔色彩時，一整面沉穩深藍色的店面本身反而能形成差異。</strong></blockquote><p id="3de0c1e9-8d99-80e3-af85-ec06a486adb8" class="" dir="auto">也就是說：</p><blockquote id="3de0c1e9-8d99-804d-9ed3-e435bf900a51" class="" dir="auto"><strong>不一定要比別人更鮮豔，也可以透過「與別人不一樣」取得注意力。</strong></blockquote><p id="3de0c1e9-8d99-809c-90ec-d73ba7e3b0c2" class="" dir="auto">而且可不可並不只依賴顏色，而是把多項視覺元素整合在一起：</p><blockquote id="3de0c1e9-8d99-80bb-844c-d9c64a1f0ed7" class="" dir="auto"><strong>深藍暗金</strong><p id="3de0c1e9-8d99-8076-9a39-fd93c75fe297" class="" dir="auto">＋ <strong>復古襯線字體</strong></p><p id="3de0c1e9-8d99-802a-9fd2-fd99cfd3d115" class="" dir="auto">＋ <strong>KEBUKE Logo</strong></p><p id="3de0c1e9-8d99-803a-adb7-e97bacc8716d" class="" dir="auto">＋ <strong>茶商洋行店面</strong></p><p id="3de0c1e9-8d99-80a2-ba6c-fe53d76175b9" class="" dir="auto">＋ <strong>復古人物插畫</strong></p><p id="3de0c1e9-8d99-8038-bc86-e2fec2377e60" class="" dir="auto">＋ <strong>海棠花玻璃等臺灣元素</strong></p><p id="3de0c1e9-8d99-80de-a4bc-e532e89b813b" class="" dir="auto">＋ <strong>熟成、白玉、胭脂等命名</strong></p></blockquote><p id="3de0c1e9-8d99-802e-99ea-cecc49baf296" class="" dir="auto">因此，它追求的並不是單一 Logo 的「搶眼」，而是：</p><blockquote id="3de0c1e9-8d99-808f-a7ae-deb2d4f35a00" class="" dir="auto"><strong>整套品牌世界觀的辨識度。</strong></blockquote><hr id="3de0c1e9-8d99-806a-9257-f189032c60cb" dir="auto"/><h3 id="3de0c1e9-8d99-80b5-a7f8-d887790fc47e" class="" dir="auto">7. 「刺激型辨識」與「差異型辨識」</h3><p id="3de0c1e9-8d99-8085-b692-f10fd0142fd5" class="" dir="auto">兩種策略可以進一步整理成：</p><blockquote id="3de0c1e9-8d99-809a-9cfb-eedf4a6c8aa1" class="" dir="auto"><strong>刺激型辨識 vs. 差異型辨識</strong></blockquote><h4 id="3de0c1e9-8d99-8008-a3cd-cc4406424e4b" class="" dir="auto">刺激型辨識</h4><p id="3de0c1e9-8d99-80ac-8f30-e88559327a7a" class="" dir="auto">主要透過：</p><blockquote id="3de0c1e9-8d99-80fc-98c4-faed16f3c0da" class="" dir="auto"><strong>高彩度＋高對比＋大面積品牌色</strong></blockquote><p id="3de0c1e9-8d99-8032-bf63-d13b1ec1f692" class="" dir="auto">讓品牌從環境中快速跳出來。</p><p id="3de0c1e9-8d99-80bc-b59b-e611bd8aefa4" class="" dir="auto">消費者首先記住的可能是：</p><blockquote id="3de0c1e9-8d99-8050-a904-e84def6ed914" class="" dir="auto"><strong>「那個很紅／很黃／很綠的飲料品牌。」</strong></blockquote><h4 id="3de0c1e9-8d99-809e-a689-f7f704b27b2b" class="" dir="auto">差異型辨識</h4><p id="3de0c1e9-8d99-809b-842b-f901f6365d56" class="" dir="auto">則是透過：</p><blockquote id="3de0c1e9-8d99-8067-a057-f23f57c8021a" class="" dir="auto"><strong>與競爭品牌不同的視覺定位</strong></blockquote><p id="3de0c1e9-8d99-807a-ac45-d79a26948e0a" class="" dir="auto">建立記憶。</p><p id="3de0c1e9-8d99-8050-b271-e9ee1530cae0" class="" dir="auto">消費者記住的不只是某個顏色，而可能是：</p><blockquote id="3de0c1e9-8d99-80ee-b2a3-ccaee4beea1e" class="" dir="auto"><strong>「那間看起來像復古茶商的飲料店。」</strong></blockquote><p id="3de0c1e9-8d99-80c5-9e2e-fc935b16f056" class="" dir="auto">可不可較接近後者。</p><table id="3de0c1e9-8d99-8078-b4e9-f6d43c4a69dd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3de0c1e9-8d99-80db-811a-d485441974e6" dir="ltr"><th id="XcaV" class="simple-table-header-color simple-table-header">比較項目</th><th id="zp;h" class="simple-table-header-color simple-table-header">高飽和度手搖品牌</th><th id="}dYG" class="simple-table-header-color simple-table-header">可不可</th></tr></thead><tbody><tr id="3de0c1e9-8d99-8060-adb3-f738e292959c" dir="ltr"><td id="XcaV" class="">第一印象</td><td id="zp;h" class="">活潑、醒目、年輕</td><td id="}dYG" class="">沉穩、復古、精緻</td></tr><tr id="3de0c1e9-8d99-80aa-ad9f-d42022d2f718" dir="ltr"><td id="XcaV" class="">色彩功能</td><td id="zp;h" class="">快速抓住注意力</td><td id="}dYG" class="">建立氣氛與品牌個性</td></tr><tr id="3de0c1e9-8d99-8083-9a0b-cc526671ccd9" dir="ltr"><td id="XcaV" class="">常見方法</td><td id="zp;h" class="">鮮豔主色＋大 Logo</td><td id="}dYG" class="">深藍＋暗金＋完整視覺系統</td></tr><tr id="3de0c1e9-8d99-80c5-b518-db72fe201f53" dir="ltr"><td id="XcaV" class="">消費者記憶</td><td id="zp;h" class="">「我認得這個顏色／Logo」</td><td id="}dYG" class="">「我認得這間復古茶商」</td></tr><tr id="3de0c1e9-8d99-8036-a74a-cff5fad66cb9" dir="ltr"><td id="XcaV" class="">商品印象</td><td id="zp;h" class="">即時、輕快、日常</td><td id="}dYG" class="">茶葉、工藝、熟成、歷史</td></tr><tr id="3de0c1e9-8d99-8059-b450-d7f9be524599" dir="ltr"><td id="XcaV" class="">主要差異化</td><td id="zp;h" class=""><strong>視覺顯眼度</strong></td><td id="}dYG" class=""><strong>品牌世界觀</strong></td></tr></tbody></table><hr id="3de0c1e9-8d99-8029-84ce-f15785e2e3e3" dir="auto"/><h3 id="3de0c1e9-8d99-8022-9191-f8b028f1a0c8" class="" dir="auto">8. 從亮綠色到深藍色，也代表行銷策略的改變</h3><p id="3de0c1e9-8d99-8062-8964-f4313c7930b3" class="" dir="auto">可不可早期的亮綠色並不是無效的設計。</p><p id="3de0c1e9-8d99-8043-b1a6-e24acc469798" class="" dir="auto">綠色能非常快速地建立：</p><blockquote id="3de0c1e9-8d99-80ea-bbf7-e1d456d1ca6c" class="" dir="auto"><strong>綠色 → 植物 → 茶葉 → 飲料店</strong></blockquote><p id="3de0c1e9-8d99-80ab-9324-f8adbcba8e48" class="" dir="auto">的聯想。</p><p id="3de0c1e9-8d99-8095-a71b-fba7a5deea54" class="" dir="auto">如果品牌只是希望告訴消費者：</p><blockquote id="3de0c1e9-8d99-80a9-a1df-ec7e2889e4ea" class="" dir="auto"><strong>「這裡有一間賣茶的飲料店。」</strong></blockquote><p id="3de0c1e9-8d99-80da-9c82-f0147c05a9c8" class="" dir="auto">這是一種直接有效的視覺方式。</p><p id="3de0c1e9-8d99-80bb-a297-c1702b31b628" class="" dir="auto">但是品牌重塑後，可不可希望傳達的不再只是「賣茶」，而是：</p><blockquote id="3de0c1e9-8d99-8069-be29-de9a29974040" class="" dir="auto"><strong>「這是一間具有選茶理念、歷史感與文化想像的現代茶商。」</strong></blockquote><p id="3de0c1e9-8d99-802e-8884-df270c65d6ed" class="" dir="auto">因此，深藍與暗金比亮綠更能服務新的品牌定位。</p><p id="3de0c1e9-8d99-8098-8be5-e5f34ad5fd05" class="" dir="auto">換句話說，這次改變並不只是：</p><blockquote id="3de0c1e9-8d99-8022-a339-cd50363b1d03" class="" dir="auto"><strong>亮綠色 → 深藍色</strong></blockquote><p id="3de0c1e9-8d99-80f9-bf46-d613d365d176" class="" dir="auto">而是：</p><blockquote id="3de0c1e9-8d99-8011-9030-d4912eaaba73" class="" dir="auto"><strong>產品辨識 → 品牌辨識</strong></blockquote><p id="3de0c1e9-8d99-80c4-bd7a-e41bb2ce6e84" class="" dir="auto">以及：</p><blockquote id="3de0c1e9-8d99-8084-a986-dd1c307bc8a3" class="" dir="auto"><strong>「我賣什麼？」 → 「我是誰？」</strong></blockquote><p id="3de0c1e9-8d99-8035-baca-c7f694ed85f0" class="" dir="auto">的轉變。</p><hr id="3de0c1e9-8d99-80fc-bbb2-c4318fdf72cc" dir="auto"/><h3 id="3de0c1e9-8d99-8091-a06a-c4d25f3f3b52" class="" dir="auto">9. 「不搶眼」也可能成為另一種搶眼</h3><p id="3de0c1e9-8d99-80c4-aab8-da31ac1574a7" class="" dir="auto">低彩度與深色通常不像高飽和色那麼具有立即的視覺刺激，但品牌辨識並不完全取決於顏色是否鮮豔。</p><p id="3de0c1e9-8d99-80b7-a01b-ce22e26015a1" class="" dir="auto">當市場上的競爭品牌大量使用高飽和色彩時：</p><blockquote id="3de0c1e9-8d99-8026-bd03-c96ebfe1d793" class="" dir="auto"><strong>深藍＋暗金＋復古店面</strong></blockquote><p id="3de0c1e9-8d99-80bc-bec1-c3922cf445db" class="" dir="auto">反而可能因為與周遭環境不同而產生辨識度。</p><p id="3de0c1e9-8d99-80bf-a088-c39f6479db59" class="" dir="auto">因此：</p><blockquote id="3de0c1e9-8d99-8010-80e8-e5ebe623edb4" class="" dir="auto"><strong>可不可並非放棄「吸引注意力」，而是將吸引注意力的方法從「顏色夠不夠鮮豔」，轉變成「品牌風格是否足夠不同」。</strong></blockquote><p id="3de0c1e9-8d99-803a-b028-e4044680689c" class="" dir="auto">這也說明品牌設計中的色彩不能單獨判斷好壞，而必須回到：</p><ul id="3de0c1e9-8d99-8069-acfe-e83da9e62256" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌定位</li></ul><ul id="3de0c1e9-8d99-80b6-b048-cb7b61714e12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">目標形象</li></ul><ul id="3de0c1e9-8d99-80f6-86fb-d1f06499a757" class="bulleted-list" dir="auto"><li style="list-style-type:disc">競爭環境</li></ul><ul id="3de0c1e9-8d99-8035-99a2-eb46a58e673f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店面設計</li></ul><ul id="3de0c1e9-8d99-80ad-893f-d7b582dd102d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo</li></ul><ul id="3de0c1e9-8d99-80ec-a5f7-ef6d63e9cd86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝</li></ul><ul id="3de0c1e9-8d99-80c2-a80d-ee9ca96323d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文案</li></ul><ul id="3de0c1e9-8d99-8031-bda0-c99388a1e947" class="bulleted-list" dir="auto"><li style="list-style-type:disc">產品命名</li></ul><p id="3de0c1e9-8d99-80e8-943a-f3276eb4e6c2" class="" dir="auto">等整體系統中理解。</p><hr id="3de0c1e9-8d99-80e2-8b4b-cb53294e12fc" dir="auto"/><h3 id="3de0c1e9-8d99-805d-9bfc-d9823e0e8b75" class="" dir="auto">10. 配色策略總結</h3><blockquote id="3de0c1e9-8d99-8021-acb8-fd132621e559" class="" dir="auto"><strong>部分手搖飲品牌透過高飽和色彩與強烈對比，在競爭密集的街邊環境中快速取得消費者注意；可不可則採取不同的差異化策略，捨棄早期較鮮明的綠色招牌，改以深藍、暗金與復古洋行視覺建立沉穩的品牌形象。其目的並非單純降低視覺刺激，而是將辨識度從「顏色是否醒目」轉向「品牌風格是否獨特」，使消費者記住的不只是 Logo，而是一整套具有老茶商、熟成與復古美學特徵的品牌世界觀。</strong></blockquote><hr id="3de0c1e9-8d99-80c9-ac44-ee7fa5c637d2" dir="auto"/><h2 id="3de0c1e9-8d99-80bd-ba6a-ce6e2779c7c4" class="" dir="auto">十、以前的古典洋行真的使用藍金配色嗎？</h2><p id="3de0c1e9-8d99-8030-bc35-ebc48e22ed4c" class="" dir="auto"><strong>有相似的歷史視覺語言，但不能說所有洋行都是深藍＋金色。</strong></p><p id="3de0c1e9-8d99-8029-8f82-dcf2a5df8a7d" class="" dir="auto">19 世紀歐洲商店與維多利亞時期店面確實常使用：</p><ul id="3de0c1e9-8d99-806c-9032-c9dbb4700b10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深藍</li></ul><ul id="3de0c1e9-8d99-80d9-acd1-d4c8351addc2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深綠</li></ul><ul id="3de0c1e9-8d99-80aa-afcd-fcbb08d0b0d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑</li></ul><ul id="3de0c1e9-8d99-80c3-9d50-e86b5f28199f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">棕</li></ul><ul id="3de0c1e9-8d99-8030-815e-c94d02c441ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深紅</li></ul><p id="3de0c1e9-8d99-8099-9128-cdd4442d8471" class="" dir="auto">等沉穩色彩，也會透過：</p><ul id="3de0c1e9-8d99-80fc-a1ad-cb266256a304" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鍍金文字</li></ul><ul id="3de0c1e9-8d99-8081-accb-cf502eb7edff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金箔招牌</li></ul><ul id="3de0c1e9-8d99-80d5-ac53-c9f69ba1b16f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">精緻字體</li></ul><ul id="3de0c1e9-8d99-8000-887d-c704cef877cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">裝飾線條</li></ul><p id="3de0c1e9-8d99-8003-98e1-d5074437ea19" class="" dir="auto">呈現商號的品質與地位。</p><p id="3de0c1e9-8d99-806d-958d-f847798720b8" class="" dir="auto">因此：</p><blockquote id="3de0c1e9-8d99-800a-90c2-e9f363b6ab46" class="" dir="auto"><strong>深色底＋金色／鍍金細節</strong></blockquote><p id="3de0c1e9-8d99-803e-9b5a-df2a32e270b7" class="" dir="auto">確實具有一定的歷史商業設計脈絡。</p><p id="3de0c1e9-8d99-80bf-8240-e0cd4764a873" class="" dir="auto">但不能因此說：</p><blockquote id="3de0c1e9-8d99-8043-a8d9-e70d258ca502" class="" dir="auto"><strong>洋行＝深藍＋金色。</strong></blockquote><hr id="3de0c1e9-8d99-8056-817d-fc411d0acd08" dir="auto"/><h3 id="3de0c1e9-8d99-8047-9458-f384615f8695" class="" dir="auto">1. 臺灣歷史茶行與洋行的視覺更加多元</h3><p id="3de0c1e9-8d99-808a-96d5-fe14562edd61" class="" dir="auto">臺灣歷史上的洋行與茶行常見：</p><ul id="3de0c1e9-8d99-8037-bd59-f92a28f4927f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅磚</li></ul><ul id="3de0c1e9-8d99-801d-9d77-e4a88bb10206" class="bulleted-list" dir="auto"><li style="list-style-type:disc">木材</li></ul><ul id="3de0c1e9-8d99-80f7-ad5d-cf6bc9b96606" class="bulleted-list" dir="auto"><li style="list-style-type:disc">石材</li></ul><ul id="3de0c1e9-8d99-8062-8387-cca29bfa5225" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中式匾額</li></ul><ul id="3de0c1e9-8d99-809a-83e6-fed56f9a450e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">西式立面</li></ul><ul id="3de0c1e9-8d99-804c-9916-c75b23016471" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拱窗</li></ul><p id="3de0c1e9-8d99-80aa-b163-e57b41e24811" class="" dir="auto">等中西混合元素。</p><p id="3de0c1e9-8d99-8066-9f26-e10699e90183" class="" dir="auto">因此，如果完全依照臺灣歷史茶行進行考據式復刻，可能會出現更多：</p><blockquote id="3de0c1e9-8d99-80bc-8f0c-e973650eebad" class="" dir="auto"><strong>紅磚＋木色＋米白＋傳統匾額</strong></blockquote><p id="3de0c1e9-8d99-8000-b866-f725e462ed9c" class="" dir="auto">而不一定是深藍＋暗金。</p><hr id="3de0c1e9-8d99-80d2-b017-c111d48413bf" dir="auto"/><h3 id="3de0c1e9-8d99-801c-b90f-f2030e8ada3d" class="" dir="auto">2. 可不可是在「重新詮釋」洋行</h3><p id="3de0c1e9-8d99-80d6-ae27-d8456e2a17e7" class="" dir="auto">因此，可不可並不是：</p><blockquote id="3de0c1e9-8d99-807d-8035-d6012c26eb7c" class="" dir="auto"><strong>找到某一家歷史洋行 → 完整複製它的配色</strong></blockquote><p id="3de0c1e9-8d99-8028-8a8c-f1e76b6f97b2" class="" dir="auto">而比較接近：</p><blockquote id="3de0c1e9-8d99-80fd-8923-e205e362812a" class="" dir="auto"><strong>歷史茶商／洋行印象 → 提取視覺元素 → 重新整理成現代品牌</strong></blockquote><p id="3de0c1e9-8d99-8073-8457-cc86fb94dc05" class="" dir="auto">它從古典商業設計中提取：</p><ul id="3de0c1e9-8d99-804c-bc7b-ffb069434633" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深色</li></ul><ul id="3de0c1e9-8d99-80b0-94b2-d08ea14518f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金色細節</li></ul><ul id="3de0c1e9-8d99-80cd-93a7-eb925f23bad5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古字體</li></ul><ul id="3de0c1e9-8d99-808c-bc22-ca9fc8c3540d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">徽章</li></ul><ul id="3de0c1e9-8d99-8050-98bd-c36e1234abed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商標</li></ul><ul id="3de0c1e9-8d99-801e-8b74-d8cd23f9e8c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶罐</li></ul><ul id="3de0c1e9-8d99-8037-823d-c335ca713b9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">洋行</li></ul><ul id="3de0c1e9-8d99-80ec-9684-ef7336ece1bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典插畫</li></ul><p id="3de0c1e9-8d99-80de-9fd8-eed16cc8af46" class="" dir="auto">再將這些元素統一整理成自己的品牌系統。</p><p id="3de0c1e9-8d99-805b-8bce-d74e68e21be8" class="" dir="auto">因此可以說：</p><blockquote id="3de0c1e9-8d99-8026-9579-f10bc9dcaeaa" class="" dir="auto"><strong>可不可的深藍＋暗金，是對「古典茶商洋行」的現代化再詮釋，而不是對某一家歷史洋行的直接復刻。</strong></blockquote><p id="3de0c1e9-8d99-80a4-8320-d506ef32ec2b" class="" dir="auto">這也讓它取得一個很重要的平衡：</p><blockquote id="3de0c1e9-8d99-8073-99ff-fe1b162e2856" class="" dir="auto"><strong>看起來像具有歷史的茶商，但不會真的變成古蹟或傳統茶莊。</strong></blockquote><hr id="3de0c1e9-8d99-8000-91b2-cb372cf1569c" dir="auto"/><h2 id="3de0c1e9-8d99-80ef-8667-ceed2486268d" class="" dir="auto">十一、「熟成」是什麼？</h2><p id="3de0c1e9-8d99-80c4-aaf9-d64291ad4f3f" class="" dir="auto">「熟成」並不是像：</p><ul id="3de0c1e9-8d99-80b7-af5a-c930cacdb54f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">發酵</li></ul><ul id="3de0c1e9-8d99-8028-a209-c2ef22418f93" class="bulleted-list" dir="auto"><li style="list-style-type:disc">揉捻</li></ul><ul id="3de0c1e9-8d99-80a5-92aa-e84186562218" class="bulleted-list" dir="auto"><li style="list-style-type:disc">烘焙</li></ul><p id="3de0c1e9-8d99-80e4-9835-d22a8189f866" class="" dir="auto">一樣具有統一標準流程的製茶技術。</p><p id="3de0c1e9-8d99-8016-8050-ff9d2ad0077a" class="" dir="auto">一般紅茶製作主要包含：</p><blockquote id="3de0c1e9-8d99-8080-831c-d6899b014b96" class="" dir="auto"><strong>萎凋 → 揉捻 → 氧化 → 乾燥</strong></blockquote><p id="3de0c1e9-8d99-8015-a653-e9eb10ea96a4" class="" dir="auto">而可不可目前公開資訊並沒有公布一套明確稱為「熟成法」的特殊製茶流程。</p><p id="3de0c1e9-8d99-809a-8b22-d37b52d674e5" class="" dir="auto">因此，「<strong>熟成紅茶</strong>」更適合理解成對產品：</p><ul id="3de0c1e9-8d99-806a-95a1-c42b14f6cd31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">成熟</li></ul><ul id="3de0c1e9-8d99-806b-9ff6-f09ca4da9a7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">醇厚</li></ul><ul id="3de0c1e9-8d99-80ee-8e48-ec1cc2172757" class="bulleted-list" dir="auto"><li style="list-style-type:disc">熟果香</li></ul><ul id="3de0c1e9-8d99-8064-b142-c71e834d26ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶韻</li></ul><p id="3de0c1e9-8d99-80fb-a9dd-d764cb42a8da" class="" dir="auto">等風味特色的品牌命名。</p><hr id="3de0c1e9-8d99-801e-ae43-cad1a4c75c0b" dir="auto"/><h3 id="3de0c1e9-8d99-808f-b3f1-dc3ffea230fb" class="" dir="auto">1. 「熟成」的品牌價值</h3><p id="3de0c1e9-8d99-80f6-874e-da3b04a49560" class="" dir="auto">「熟成」容易讓人產生：</p><blockquote id="3de0c1e9-8d99-8083-a8af-cdbb7ea1cbde" class="" dir="auto"><strong>時間 → 等待 → 醇厚 → 工藝 → 職人</strong></blockquote><p id="3de0c1e9-8d99-8048-ae7f-eb533e8dbe51" class="" dir="auto">的聯想。</p><p id="3de0c1e9-8d99-802d-a4cd-df20ee7002ce" class="" dir="auto">如果產品只叫：</p><blockquote id="3de0c1e9-8d99-803a-b2ff-d279a61252de" class="" dir="auto"><strong>紅茶</strong></blockquote><p id="3de0c1e9-8d99-8081-b748-e931c7a487fa" class="" dir="auto">主要是在告訴消費者產品種類。</p><p id="3de0c1e9-8d99-8054-9fea-f486c786058a" class="" dir="auto">如果叫：</p><blockquote id="3de0c1e9-8d99-80b7-8ea8-db51070b3e89" class="" dir="auto"><strong>斯里蘭卡紅茶</strong></blockquote><p id="3de0c1e9-8d99-80ba-b8df-c2fc1f8b3c6b" class="" dir="auto">則進一步告訴消費者茶葉產地。</p><p id="3de0c1e9-8d99-8084-aeff-d68601b5d8f9" class="" dir="auto">但：</p><blockquote id="3de0c1e9-8d99-8065-bc8d-c45a54934937" class="" dir="auto"><strong>熟成紅茶</strong></blockquote><p id="3de0c1e9-8d99-800a-a69c-c0f78bcab193" class="" dir="auto">則開始加入「風味與工藝想像」。</p><p id="3de0c1e9-8d99-80ae-a117-d3b170858e24" class="" dir="auto">因此，「熟成」並不只是描述產品，而是在替產品建立個性。</p><hr id="3de0c1e9-8d99-80c3-85f7-d444c5655589" dir="auto"/><h3 id="3de0c1e9-8d99-80b9-9985-f32753340ad9" class="" dir="auto">2. 「熟成」與整體品牌視覺一致</h3><p id="3de0c1e9-8d99-809f-a5bc-e2f456df15bb" class="" dir="auto">「熟成」和可不可其他視覺元素高度一致：</p><blockquote id="3de0c1e9-8d99-8096-9b2f-d1e0178045fb" class="" dir="auto"><strong>熟成</strong><p id="3de0c1e9-8d99-8068-8335-cc9b6df01d84" class="" dir="auto">＋</p><p id="3de0c1e9-8d99-8036-8f20-f76ccd6bbde2" class="" dir="auto"><strong>深藍暗金</strong></p><p id="3de0c1e9-8d99-80a8-9b1a-df480260dd3a" class="" dir="auto">＋</p><p id="3de0c1e9-8d99-8065-9b60-d32b88a19153" class="" dir="auto"><strong>復古 Logo</strong></p><p id="3de0c1e9-8d99-8056-b7c8-fe7306566b78" class="" dir="auto">＋</p><p id="3de0c1e9-8d99-8002-92d9-f8825c5f73ce" class="" dir="auto"><strong>2008 年份</strong></p><p id="3de0c1e9-8d99-80b8-ad8b-e0456e351ce2" class="" dir="auto">＋</p><p id="3de0c1e9-8d99-8057-b345-d0707093174d" class="" dir="auto"><strong>茶商洋行</strong></p></blockquote><p id="3de0c1e9-8d99-8043-b0fa-fe66bca97fba" class="" dir="auto">共同營造出：</p><blockquote id="3de0c1e9-8d99-801c-bff6-e31d4058820b" class="" dir="auto"><strong>「經過時間累積的老茶商」</strong></blockquote><p id="3de0c1e9-8d99-809e-a508-f39a034dce55" class="" dir="auto">形象。</p><p id="3de0c1e9-8d99-807b-8d77-d0b9759ba6f0" class="" dir="auto">因此，「熟成」不只是產品名稱，也成為可不可重要的品牌語言。</p><hr id="3de0c1e9-8d99-8084-9b1c-eef95f57ed6f" dir="auto"/><h2 id="3de0c1e9-8d99-8045-80f4-d05ab1b2576b" class="" dir="auto">十二、代表性飲品</h2><h3 id="3de0c1e9-8d99-805b-80ba-f8d564f355da" class="" dir="auto">1. 熟成紅茶</h3><p id="3de0c1e9-8d99-8076-b11c-c6b8acc79667" class="" dir="auto">「<strong>熟成紅茶</strong>」是最能代表可不可品牌定位的核心產品。</p><p id="3de0c1e9-8d99-8062-a36e-f8e456d467db" class="" dir="auto">主要使用斯里蘭卡紅茶，特色為較濃厚的熟果香與醇厚茶韻。</p><p id="3de0c1e9-8d99-806b-b4c6-dead07ab918f" class="" dir="auto">其重要性不只在飲品本身，而是「熟成」成功建立：</p><blockquote id="3de0c1e9-8d99-8014-a6ae-fffa9365ffdc" class="" dir="auto"><strong>可不可＝熟成紅茶</strong></blockquote><p id="3de0c1e9-8d99-80f2-aaca-d72ece4c4809" class="" dir="auto">的產品記憶。</p><p id="3de0c1e9-8d99-8078-98bf-d3dd092ae151" class="" dir="auto">這也使「熟成」從一個產品名稱逐漸變成品牌的重要識別詞彙。</p><hr id="3de0c1e9-8d99-80c0-bc0d-da1157136c49" dir="auto"/><h3 id="3de0c1e9-8d99-804c-bfe8-cf67f626a1d6" class="" dir="auto">2. 白玉歐蕾</h3><p id="3de0c1e9-8d99-8045-ba41-fbe1a59c2bbd" class="" dir="auto">「<strong>白玉歐蕾</strong>」將熟成茶與鮮奶結合，再加入白透珍珠。</p><p id="3de0c1e9-8d99-8010-9d11-c341f21b07bc" class="" dir="auto">它最大的品牌特色在於，可不可沒有直接稱作：</p><blockquote id="3de0c1e9-8d99-809d-97fa-e25b6f7364a4" class="" dir="auto"><strong>珍珠鮮奶茶</strong></blockquote><p id="3de0c1e9-8d99-80d2-b0b7-dfcb7e2d259a" class="" dir="auto">而是使用：</p><blockquote id="3de0c1e9-8d99-8055-a41c-f35175c9d826" class="" dir="auto"><strong>白玉歐蕾</strong></blockquote><p id="3de0c1e9-8d99-808e-9bbd-c826c8da7ec4" class="" dir="auto">將常見的臺灣手搖飲重新包裝成符合品牌語言的產品。</p><p id="3de0c1e9-8d99-80af-a085-e03511ac14bf" class="" dir="auto">其中：</p><blockquote id="3de0c1e9-8d99-800f-94bb-c69a27f68fa8" class="" dir="auto"><strong>白玉</strong></blockquote><p id="3de0c1e9-8d99-806f-87a0-d62eb4e11d8b" class="" dir="auto">將普通的珍珠配料轉化成具有古典、精緻與東方意象的名稱；</p><p id="3de0c1e9-8d99-8055-b4fd-c8d44a88e9a6" class="" dir="auto">而：</p><blockquote id="3de0c1e9-8d99-809b-a293-d88416bad46d" class="" dir="auto"><strong>歐蕾</strong></blockquote><p id="3de0c1e9-8d99-80e6-bb4f-fff2507ede10" class="" dir="auto">又帶有較西式的語言感。</p><p id="3de0c1e9-8d99-80dd-b91f-f512ac2d18b7" class="" dir="auto">因此「白玉歐蕾」這個名稱本身，就形成某種：</p><blockquote id="3de0c1e9-8d99-80d6-8905-ed4050e4dc92" class="" dir="auto"><strong>東方 × 西方</strong></blockquote><p id="3de0c1e9-8d99-80eb-a39a-d5b72065a882" class="" dir="auto">的語言混合，也與品牌的「洋行」概念產生呼應。</p><hr id="3de0c1e9-8d99-801c-afe5-c24c89b5f133" dir="auto"/><h3 id="3de0c1e9-8d99-8071-8bb8-ebd9097ad2b3" class="" dir="auto">3. 胭脂多多</h3><p id="3de0c1e9-8d99-8096-93e2-e4c54d38d6bf" class="" dir="auto">「<strong>胭脂多多</strong>」以具有蜜桃風味與花香特色的胭脂紅茶搭配養樂多。</p><p id="3de0c1e9-8d99-8093-9886-cf4c271b076a" class="" dir="auto">與直接稱作：</p><blockquote id="3de0c1e9-8d99-80a9-b850-f8af4aaa7376" class="" dir="auto"><strong>蜜桃多多</strong></blockquote><p id="3de0c1e9-8d99-8099-8d52-c9ab0de3a224" class="" dir="auto">相比：</p><blockquote id="3de0c1e9-8d99-80b0-96e3-e77c2e091801" class="" dir="auto"><strong>胭脂</strong></blockquote><p id="3de0c1e9-8d99-8020-97cc-cbe4823a3300" class="" dir="auto">具有更加明顯的古典與東方意象。</p><p id="3de0c1e9-8d99-8059-ae76-f4eb9ac4ad56" class="" dir="auto">「胭脂」原本就容易令人聯想到：</p><ul id="3de0c1e9-8d99-8002-842a-dfde8de36470" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳統妝容</li></ul><ul id="3de0c1e9-8d99-809d-82a9-ea5ba06021b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紅色</li></ul><ul id="3de0c1e9-8d99-80a3-b1fe-f6d34025667a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">女性</li></ul><ul id="3de0c1e9-8d99-8060-b616-d07dde7ea19a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典文化</li></ul><ul id="3de0c1e9-8d99-80c8-94fd-d1bffc239410" class="bulleted-list" dir="auto"><li style="list-style-type:disc">東方美感</li></ul><p id="3de0c1e9-8d99-8040-b591-c457822ba19e" class="" dir="auto">因此飲品名稱本身也延續了品牌世界觀。</p><hr id="3de0c1e9-8d99-8005-8b17-d673fefa0e0f" dir="auto"/><h2 id="3de0c1e9-8d99-806a-b135-f9ec322a4ed0" class="" dir="auto">十三、為什麼使用「白玉」而不是普通黑珍珠？</h2><p id="3de0c1e9-8d99-80ba-a3de-cf3c03c60a7a" class="" dir="auto">一般手搖飲最常見的是黑色或深褐色珍珠。</p><p id="3de0c1e9-8d99-8052-ae12-c7315ead72da" class="" dir="auto">可不可則使用具有白透外觀的珍珠，並命名為：</p><blockquote id="3de0c1e9-8d99-800b-9143-ca8b9a125cac" class="" dir="auto"><strong>白玉</strong></blockquote><p id="3de0c1e9-8d99-80aa-ac7c-d00f8c3b9cd7" class="" dir="auto">形成視覺與命名上的產品差異。</p><p id="3de0c1e9-8d99-8014-9bdd-e6ba342bd8a8" class="" dir="auto">如果使用一般黑珍珠，產品很容易直接被理解成：</p><blockquote id="3de0c1e9-8d99-8029-aa96-dd660ab1c66c" class="" dir="auto"><strong>珍珠奶茶／波霸奶茶</strong></blockquote><p id="3de0c1e9-8d99-8046-a7b5-ffd100190ae9" class="" dir="auto">但白色或半透明的珍珠外觀，可以與：</p><blockquote id="3de0c1e9-8d99-8087-8fd7-d4a032323bd1" class="" dir="auto"><strong>白玉、珍珠首飾、玉石</strong></blockquote><p id="3de0c1e9-8d99-8068-8368-f7851cfcf7a9" class="" dir="auto">等意象產生連結。</p><p id="3de0c1e9-8d99-807b-9a2f-daa875146088" class="" dir="auto">官方也曾將白玉的形象與<strong>摩登女子的珍珠首飾</strong>產生連結，因此白玉不只是配料，也參與品牌故事。</p><hr id="3de0c1e9-8d99-80bd-a1cf-d38aea53ff6c" dir="auto"/><h3 id="3de0c1e9-8d99-8059-bee3-db43644c68e7" class="" dir="auto">1. 白玉與黑珍珠的差異</h3><p id="3de0c1e9-8d99-8056-ab49-edd305dc0ba6" class="" dir="auto">兩者並不能簡化成：</p><blockquote id="3de0c1e9-8d99-80f9-8a50-cc96cae7f7f5" class="" dir="auto"><strong>「有沒有加入糖漿。」</strong></blockquote><p id="3de0c1e9-8d99-8035-95f1-e89501ecc468" class="" dir="auto">一般而言：</p><table id="3de0c1e9-8d99-8040-a69e-ccc98b97e0bd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3de0c1e9-8d99-805f-b23b-ebb699985527" dir="ltr"><th id="wRjx" class="simple-table-header-color simple-table-header">白玉／白珍珠</th><th id="|i^&gt;" class="simple-table-header-color simple-table-header">黑珍珠</th></tr></thead><tbody><tr id="3de0c1e9-8d99-808a-b589-c3ce7545562b" dir="ltr"><td id="wRjx" class="">白色或半透明</td><td id="|i^&gt;" class="">深褐至黑色</td></tr><tr id="3de0c1e9-8d99-80d7-9007-f4427ea136cf" dir="ltr"><td id="wRjx" class="">味道通常較單純</td><td id="|i^&gt;" class="">常帶黑糖或焦糖風味</td></tr><tr id="3de0c1e9-8d99-8047-a059-ec5aef6f8d24" dir="ltr"><td id="wRjx" class="">視覺較輕盈</td><td id="|i^&gt;" class="">經典珍珠奶茶形象</td></tr><tr id="3de0c1e9-8d99-80e0-a9d0-cc022f7a358e" dir="ltr"><td id="wRjx" class="">容易產生玉石、珍珠聯想</td><td id="|i^&gt;" class="">容易產生黑糖、波霸聯想</td></tr></tbody></table><p id="3de0c1e9-8d99-80e7-8905-ef7457f23f61" class="" dir="auto">差異還可能來自：</p><ul id="3de0c1e9-8d99-8013-930e-e8329336e2a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">澱粉配方</li></ul><ul id="3de0c1e9-8d99-8087-b3ed-ce77467262f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">著色</li></ul><ul id="3de0c1e9-8d99-80de-82c1-f7cc341ba0fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">調味</li></ul><ul id="3de0c1e9-8d99-80e4-bd30-ccd5a59f309f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">烹煮方式</li></ul><ul id="3de0c1e9-8d99-8041-b98c-e1a6cc33f940" class="bulleted-list" dir="auto"><li style="list-style-type:disc">糖漿浸泡方式</li></ul><p id="3de0c1e9-8d99-80cb-b55d-c9f23ad5d722" class="" dir="auto">因此並不是單純：</p><blockquote id="3de0c1e9-8d99-80eb-a5a4-ea172907213a" class="" dir="auto"><strong>「黑珍珠有用糖漿煮、白珍珠沒有。」</strong></blockquote><p id="3de0c1e9-8d99-80d4-bd31-d75119b3555c" class="" dir="auto">珍珠本身的原料與製程，也可能影響：</p><ul id="3de0c1e9-8d99-80be-a119-dc75e8258b5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">顏色</li></ul><ul id="3de0c1e9-8d99-8019-80f4-fdc7af20dd2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">甜度</li></ul><ul id="3de0c1e9-8d99-8024-bd0f-fc36ccf7c866" class="bulleted-list" dir="auto"><li style="list-style-type:disc">香氣</li></ul><ul id="3de0c1e9-8d99-80a5-b516-d4c114c05f14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Q度</li></ul><ul id="3de0c1e9-8d99-801f-ae01-c8936b20f3ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">軟硬程度</li></ul><p id="3de0c1e9-8d99-8063-9c35-ff2990ea04c1" class="" dir="auto">因此不能只以糖漿區分。</p><hr id="3de0c1e9-8d99-80ca-a4bd-d6ec57ea87b7" dir="auto"/><h2 id="3de0c1e9-8d99-8087-a522-c2c3e6bbbbd0" class="" dir="auto">十四、飲品命名也是品牌設計</h2><p id="3de0c1e9-8d99-8085-bf1c-c21cf0d36bb4" class="" dir="auto">可不可大量使用：</p><ul id="3de0c1e9-8d99-80b7-86f8-cf7008d1c8fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">熟成</li></ul><ul id="3de0c1e9-8d99-80fb-8efe-cb444b70938f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白玉</li></ul><ul id="3de0c1e9-8d99-8030-80fe-e9b984fbdb3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">胭脂</li></ul><ul id="3de0c1e9-8d99-8062-b392-d1a86565c47c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">春芽</li></ul><ul id="3de0c1e9-8d99-805c-b401-c5e57f1c0617" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冷露</li></ul><ul id="3de0c1e9-8d99-80a4-9d78-efcb2f45f3ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">歐蕾</li></ul><p id="3de0c1e9-8d99-8013-8c7d-f38d25cdd8c4" class="" dir="auto">等詞彙。</p><p id="3de0c1e9-8d99-8004-b00d-e280941c21d7" class="" dir="auto">如果直接使用：</p><blockquote id="3de0c1e9-8d99-80c0-9237-cf456fbbfc5e" class="" dir="auto"><strong>珍珠鮮奶茶／蜜桃紅茶／綠茶</strong></blockquote><p id="3de0c1e9-8d99-80c1-9231-fdef67dfe1aa" class="" dir="auto">主要是在：</p><blockquote id="3de0c1e9-8d99-805c-b9f8-da4a37f59008" class="" dir="auto"><strong>描述產品內容。</strong></blockquote><p id="3de0c1e9-8d99-80e8-8f3b-f658d4df7ee2" class="" dir="auto">但：</p><blockquote id="3de0c1e9-8d99-8036-ae49-d05ef3527454" class="" dir="auto"><strong>白玉歐蕾／胭脂紅茶／春芽冷露</strong></blockquote><p id="3de0c1e9-8d99-80c6-8845-d762bc4e7b93" class="" dir="auto">則是在：</p><blockquote id="3de0c1e9-8d99-80d5-9917-f20aa2117b8f" class="" dir="auto"><strong>塑造產品個性與想像。</strong></blockquote><p id="3de0c1e9-8d99-8018-bd30-d65ca10e25eb" class="" dir="auto">因此，可不可的品牌識別並不限於 Logo 和店面：</p><blockquote id="3de0c1e9-8d99-801b-994f-c18858bfe8af" class="" dir="auto"><strong>文字本身也是品牌設計的一部分。</strong></blockquote><hr id="3de0c1e9-8d99-805c-bb66-e265cd1b943d" dir="auto"/><h3 id="3de0c1e9-8d99-801d-8f79-f01c4727fd43" class="" dir="auto">1. 從「產品名稱」變成「品牌語言」</h3><p id="3de0c1e9-8d99-80a0-8dc8-ce67b56b9033" class="" dir="auto">這些名稱的共同特色，是不會只告訴消費者「裡面有什麼」。</p><p id="3de0c1e9-8d99-8071-bc0e-c923c566cd66" class="" dir="auto">例如：</p><blockquote id="3de0c1e9-8d99-80d4-b7a8-d3d22402fdc4" class="" dir="auto"><strong>白玉</strong></blockquote><p id="3de0c1e9-8d99-8098-868d-c6228e0aab5f" class="" dir="auto">不是單純說「珍珠」。</p><blockquote id="3de0c1e9-8d99-8095-87fb-d9e4acf3f575" class="" dir="auto"><strong>胭脂</strong></blockquote><p id="3de0c1e9-8d99-803d-9068-c2a20507d09a" class="" dir="auto">不是單純說「蜜桃」。</p><blockquote id="3de0c1e9-8d99-80fc-9b14-df324c0ae9d9" class="" dir="auto"><strong>春芽</strong></blockquote><p id="3de0c1e9-8d99-8026-bbdd-f1162d64e3e2" class="" dir="auto">也比單純的「綠茶」多了一層季節、植物與新芽的想像。</p><p id="3de0c1e9-8d99-80ce-9e8d-e4c71322f29d" class="" dir="auto">因此，可不可其實是在利用文字建立：</p><blockquote id="3de0c1e9-8d99-80e1-8f63-e351ac8d0ecd" class="" dir="auto"><strong>復古、古典、東方、詩意</strong></blockquote><p id="3de0c1e9-8d99-800f-b1a0-fb1b76c4c963" class="" dir="auto">的語言系統。</p><p id="3de0c1e9-8d99-80cf-bd86-f0b20024fbfd" class="" dir="auto">這也讓飲品名稱與：</p><ul id="3de0c1e9-8d99-8023-bf37-f41a735f0c08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店面</li></ul><ul id="3de0c1e9-8d99-8017-ae5e-f470332b99a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo</li></ul><ul id="3de0c1e9-8d99-807c-a8f3-f0695789e53f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">配色</li></ul><ul id="3de0c1e9-8d99-80ee-9d2b-ea87d44cc28c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫</li></ul><p id="3de0c1e9-8d99-8002-ae3a-c65492e05008" class="" dir="auto">保持相同的品牌個性。</p><hr id="3de0c1e9-8d99-80fb-84b6-f66fe7c304a0" dir="auto"/><h2 id="3de0c1e9-8d99-8088-b71e-d44a7bc078db" class="" dir="auto">十五、復古人物插畫</h2><p id="3de0c1e9-8d99-806f-8fa4-d78fc3ac5bca" class="" dir="auto">可不可的門市與品牌素材中經常出現具有：</p><ul id="3de0c1e9-8d99-80a6-9586-e7edc18ac05e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">19～20 世紀版畫感</li></ul><ul id="3de0c1e9-8d99-8081-bb99-c89251ddfd29" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舊報紙廣告感</li></ul><ul id="3de0c1e9-8d99-8031-9027-dac3c236b0d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典人物</li></ul><ul id="3de0c1e9-8d99-8045-87f3-eff185484adc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">單色線稿</li></ul><ul id="3de0c1e9-8d99-8055-85ef-da0586ab20ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古印刷</li></ul><p id="3de0c1e9-8d99-809a-ac00-d2543c0f9ff5" class="" dir="auto">特色的人物插畫。</p><p id="3de0c1e9-8d99-80a5-b442-d95f3347ff12" class="" dir="auto">目前沒有可靠資料證明這些人物一定改編自某幅特定名畫，因此比較適合稱作：</p><blockquote id="3de0c1e9-8d99-8021-ac7f-f594782f09c3" class="" dir="auto"><strong>仿古典版畫／復古人物插畫</strong></blockquote><p id="3de0c1e9-8d99-80ad-83e0-ca31660ef120" class="" dir="auto">而不是直接稱為：</p><blockquote id="3de0c1e9-8d99-80b9-91ee-e967fbce0ba6" class="" dir="auto"><strong>仿名畫。</strong></blockquote><hr id="3de0c1e9-8d99-804a-be12-ca69e2ec4e15" dir="auto"/><h3 id="3de0c1e9-8d99-80ad-ad6e-c43e7e451b94" class="" dir="auto">1. 為什麼使用古典人物？</h3><p id="3de0c1e9-8d99-8048-ae10-f42e53204bcf" class="" dir="auto">這些人物能夠進一步強化：</p><blockquote id="3de0c1e9-8d99-8072-97ec-fdf73a1dc5bf" class="" dir="auto"><strong>老茶商／洋行／舊廣告</strong></blockquote><p id="3de0c1e9-8d99-80fd-a75f-eaea832b6217" class="" dir="auto">的時代感。</p><p id="3de0c1e9-8d99-8098-8595-e9ee77ca7eae" class="" dir="auto">如果品牌只使用：</p><ul id="3de0c1e9-8d99-8085-b247-dbc52daa5977" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深藍</li></ul><ul id="3de0c1e9-8d99-8008-9158-e9729f56f8b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">暗金</li></ul><ul id="3de0c1e9-8d99-80df-8bef-f190db3c6671" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古字體</li></ul><p id="3de0c1e9-8d99-80c7-8857-d0c88aa29f2e" class="" dir="auto">可能仍然比較接近一般「復古風」設計。</p><p id="3de0c1e9-8d99-8024-a10c-f22c6cbf140e" class="" dir="auto">加入人物版畫之後，品牌開始產生更加具體的：</p><blockquote id="3de0c1e9-8d99-80af-89eb-e58eb3e56fc4" class="" dir="auto"><strong>舊時代商業廣告</strong></blockquote><p id="3de0c1e9-8d99-80c4-aa11-c0a9fd66261b" class="" dir="auto">印象。</p><hr id="3de0c1e9-8d99-8042-a585-c550f73ac065" dir="auto"/><h3 id="3de0c1e9-8d99-80eb-81f3-fbc270fb9fe8" class="" dir="auto">2. 「古典圖片＋現代文字」的反差</h3><p id="3de0c1e9-8d99-8039-aeec-e0daad841d6c" class="" dir="auto">門市可以看到古典人物搭配：</p><blockquote id="3de0c1e9-8d99-8008-b7a3-cfb9ac2f0c3a" class="" dir="auto"><strong>「我渴了」</strong><p id="3de0c1e9-8d99-803e-a1d4-ef87e8792270" class="" dir="auto"><strong>「解渴救星」</strong></p></blockquote><p id="3de0c1e9-8d99-80e6-89bb-f4f670bd7679" class="" dir="auto">等非常直接、現代甚至帶有幽默感的文字。</p><p id="3de0c1e9-8d99-80ad-967e-e9f89f9ec972" class="" dir="auto">因此形成：</p><blockquote id="3de0c1e9-8d99-80ce-80fb-ce054989c021" class="" dir="auto"><strong>老圖像 × 新語言</strong></blockquote><p id="3de0c1e9-8d99-80e0-b0df-e293008c193f" class="" dir="auto">的反差。</p><p id="3de0c1e9-8d99-80ad-8635-f67de6fc7439" class="" dir="auto">如果古典人物旁邊搭配的也是非常古老、文言或嚴肅的文字，品牌可能會顯得：</p><blockquote id="3de0c1e9-8d99-8098-8e91-ccdf43a78fb3" class="" dir="auto"><strong>太老、太嚴肅、距離感太強。</strong></blockquote><p id="3de0c1e9-8d99-803e-a8c7-d7d7740caed0" class="" dir="auto">但「我渴了」這種現代口語會突然打破古典畫面的嚴肅感。</p><p id="3de0c1e9-8d99-806f-bf8e-d2001582bdf2" class="" dir="auto">因此這種設計使品牌同時具有：</p><blockquote id="3de0c1e9-8d99-8090-9d59-c3191443f958" class="" dir="auto"><strong>歷史感＋幽默感</strong></blockquote><p id="3de0c1e9-8d99-804f-b1ce-ef4c0fc3b74e" class="" dir="auto">而不會真的變成傳統茶莊。</p><hr id="3de0c1e9-8d99-80f2-b3ae-e46bb2f3766e" dir="auto"/><h2 id="3de0c1e9-8d99-8096-901b-f99b664d7b87" class="" dir="auto">十六、狗狗品牌角色</h2><p id="3de0c1e9-8d99-8013-b6a4-d45d21b09888" class="" dir="auto">可不可後期的官方視覺中，也開始大量出現狗狗插畫。</p><p id="3de0c1e9-8d99-8022-aed9-c96235b12e29" class="" dir="auto">例如海外主視覺中，狗狗會：</p><ul id="3de0c1e9-8d99-802e-9aa2-ecb20cb3672b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搬運 KEBUKE 茶箱</li></ul><ul id="3de0c1e9-8d99-803c-98f0-d1400e13f41c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">出現在港口</li></ul><ul id="3de0c1e9-8d99-8099-984c-d8b4cdc8cfa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">參與運茶</li></ul><ul id="3de0c1e9-8d99-8044-b5f7-d481474741f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">搭配船隻</li></ul><ul id="3de0c1e9-8d99-80b7-b7bf-f5440bd0ed24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">成為「世界茶商」故事中的角色</li></ul><p id="3de0c1e9-8d99-806f-bd6b-c34c16d5c9c8" class="" dir="auto">因此狗狗並不只是單純增加可愛元素，而是把原本抽象的：</p><blockquote id="3de0c1e9-8d99-80e6-85d3-ddffd0d213ec" class="" dir="auto"><strong>世界的茶商洋行</strong></blockquote><p id="3de0c1e9-8d99-8039-9b21-c78e7e643850" class="" dir="auto">轉變成可以被「演出」的品牌故事。</p><hr id="3de0c1e9-8d99-80aa-bf4d-c79295397b2e" dir="auto"/><h3 id="3de0c1e9-8d99-807d-b672-dc6fe4214764" class="" dir="auto">1. 狗狗與復古人物的功能不同</h3><p id="3de0c1e9-8d99-80f4-bfb7-d68d979f75d5" class="" dir="auto">復古人物比較偏向：</p><blockquote id="3de0c1e9-8d99-80bc-a4c0-f96fb4dd195b" class="" dir="auto"><strong>建立歷史感。</strong></blockquote><p id="3de0c1e9-8d99-8091-91b6-cb5078219bb9" class="" dir="auto">狗狗則比較偏向：</p><blockquote id="3de0c1e9-8d99-8086-9c32-cfff63dc78e6" class="" dir="auto"><strong>建立故事感與親近感。</strong></blockquote><p id="3de0c1e9-8d99-80c9-a50e-dad42627c6b8" class="" dir="auto">因此兩種插畫其實可以共同存在。</p><p id="3de0c1e9-8d99-803b-af3f-e95bc06ef911" class="" dir="auto">品牌原本的：</p><blockquote id="3de0c1e9-8d99-8073-8ff3-f84ccb96e174" class="" dir="auto"><strong>茶罐、洋行、船、茶箱</strong></blockquote><p id="3de0c1e9-8d99-807a-87e4-e0d6bfdc5f3d" class="" dir="auto">都是相對靜態的物件。</p><p id="3de0c1e9-8d99-8027-8297-fef9df8537f2" class="" dir="auto">加入狗狗角色之後，就可以開始回答：</p><blockquote id="3de0c1e9-8d99-80a2-934b-f19fec039c01" class="" dir="auto"><strong>「誰在經營這間茶商？」</strong></blockquote><p id="3de0c1e9-8d99-80b8-82c0-cfaec956bc30" class="" dir="auto">狗狗可以：</p><blockquote id="3de0c1e9-8d99-8085-8f63-d8f621fa8836" class="" dir="auto">搬茶、運茶、航海、探索世界。</blockquote><p id="3de0c1e9-8d99-807d-b440-cf0b7ad67858" class="" dir="auto">於是「世界茶商」就從一個視覺風格變成具有角色的故事。</p><hr id="3de0c1e9-8d99-8088-8cf5-c9f18658b66d" dir="auto"/><h3 id="3de0c1e9-8d99-80b9-bc91-de64d5bf5195" class="" dir="auto">2. 狗狗角色的品牌功能</h3><p id="3de0c1e9-8d99-8013-ac2b-f53b9a78f050" class="" dir="auto">可以將品牌視覺的發展理解為：</p><blockquote id="3de0c1e9-8d99-80f3-adeb-c041ad58642f" class="" dir="auto"><strong>復古人物／版畫</strong><p id="3de0c1e9-8d99-8024-a509-dd656231897d" class="" dir="auto">↓</p><p id="3de0c1e9-8d99-80a7-9e55-fbdc3cb7c543" class="" dir="auto"><strong>茶商洋行的歷史感</strong></p><p id="3de0c1e9-8d99-8072-ad3d-dcbe244ddbf0" class="" dir="auto">↓</p><p id="3de0c1e9-8d99-80b5-beb3-f42f0f21e140" class="" dir="auto"><strong>船、港口、茶箱等世界觀元素</strong></p><p id="3de0c1e9-8d99-80c0-a81e-cf4479f4fe58" class="" dir="auto">↓</p><p id="3de0c1e9-8d99-8040-a767-d91f85803f9c" class="" dir="auto"><strong>狗狗成為故事角色</strong></p><p id="3de0c1e9-8d99-801b-87f9-fa15108b6ece" class="" dir="auto">↓</p><p id="3de0c1e9-8d99-80ba-89e6-e770ee1b0969" class="" dir="auto"><strong>角色商品化與社群傳播</strong></p></blockquote><p id="3de0c1e9-8d99-80aa-a0b9-f6def7ad626f" class="" dir="auto">到了 2024～2025 年前後，狗狗已逐漸不只是宣傳插畫中的裝飾，而具有較明顯的品牌角色／IP功能。</p><hr id="3de0c1e9-8d99-80dd-be74-d9ecb4f9f801" dir="auto"/><h3 id="3de0c1e9-8d99-80f9-82b5-dd5d6b985b40" class="" dir="auto">3. 為什麼狗狗適合可不可？</h3><p id="3de0c1e9-8d99-8014-8d7a-d2ca5085ca58" class="" dir="auto">從視覺分析來看，可不可的狗狗並不是高度立體、精緻的卡通角色，而是比較接近：</p><ul id="3de0c1e9-8d99-809a-a63e-ce66e3cd4889" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑色線條</li></ul><ul id="3de0c1e9-8d99-80cd-961f-fc30e0c59a49" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白色身體</li></ul><ul id="3de0c1e9-8d99-8086-9caf-fcdee9259980" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡化造型</li></ul><ul id="3de0c1e9-8d99-8003-98b2-e83902ce7729" class="bulleted-list" dir="auto"><li style="list-style-type:disc">誇張動作</li></ul><ul id="3de0c1e9-8d99-80fd-8a4a-dc226872ef19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古漫畫</li></ul><ul id="3de0c1e9-8d99-8056-99a9-d6012fa82da2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">單色印刷</li></ul><p id="3de0c1e9-8d99-8052-b8fb-e57eb0a9d887" class="" dir="auto">因此即使加入比較可愛的角色，也沒有破壞原本的復古品牌系統。</p><p id="3de0c1e9-8d99-80c3-9de4-cdcbd512220c" class="" dir="auto">反而可以讓品牌在：</p><blockquote id="3de0c1e9-8d99-8044-a2f3-f8ccddd7541e" class="" dir="auto"><strong>成熟、古典</strong></blockquote><p id="3de0c1e9-8d99-8022-92e4-e8597d87c3c1" class="" dir="auto">之外增加：</p><blockquote id="3de0c1e9-8d99-806e-926e-ee7dc5e6363d" class="" dir="auto"><strong>活潑、親近、社群感。</strong></blockquote><hr id="3de0c1e9-8d99-80de-a6ff-cc3f190084a2" dir="auto"/><h2 id="3de0c1e9-8d99-8009-bf5b-f7c78f1a393a" class="" dir="auto">十七、飲料杯設計的改變</h2><p id="3de0c1e9-8d99-8058-96e9-c84ab5a885ea" class="" dir="auto">可不可早期曾使用<strong>透明塑膠飲料杯</strong>，因此可以直接看見：</p><ul id="3de0c1e9-8d99-809e-a6a3-d1fdceaf3cb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶湯顏色</li></ul><ul id="3de0c1e9-8d99-80bb-8a4d-e956dda2ef3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鮮奶</li></ul><ul id="3de0c1e9-8d99-80be-8a81-eeec09c1cc4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白玉等配料</li></ul><p id="3de0c1e9-8d99-80ce-bf2f-e6c9e65b576f" class="" dir="auto">透明杯最大的優勢，就是：</p><blockquote id="3de0c1e9-8d99-809a-94ff-d282a120b464" class="" dir="auto"><strong>展示產品本身。</strong></blockquote><p id="3de0c1e9-8d99-8033-ad5c-c52fb383f87c" class="" dir="auto">消費者可以直接看到飲品的：</p><ul id="3de0c1e9-8d99-807c-b519-e729bb433fb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">顏色</li></ul><ul id="3de0c1e9-8d99-80aa-8799-dbbd2b61cf97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">分層</li></ul><ul id="3de0c1e9-8d99-80a1-bc56-d83fbe6a1748" class="bulleted-list" dir="auto"><li style="list-style-type:disc">配料</li></ul><ul id="3de0c1e9-8d99-80cd-aeff-e429defa877c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白玉</li></ul><p id="3de0c1e9-8d99-80bc-a36f-d3dffc1ab917" class="" dir="auto">這些都能成為產品視覺的一部分。</p><hr id="3de0c1e9-8d99-80bc-836c-f3c4c249edf6" dir="auto"/><h3 id="3de0c1e9-8d99-8007-bc64-f3b75ae5f35b" class="" dir="auto">1. 從透明塑膠杯到紙杯</h3><p id="3de0c1e9-8d99-8034-a674-f5faab91ba20" class="" dir="auto">隨著臺灣各地限制一次性塑膠飲料杯，可不可逐步改用紙杯。</p><p id="3de0c1e9-8d99-8025-a76e-cb33a91a3167" class="" dir="auto">自 <strong>2025 年 1 月 1 日起，全臺門市全面不再提供一次性塑膠飲料杯，全系列飲品改以紙杯為主。</strong></p><p id="3de0c1e9-8d99-80a9-af83-e685fad964df" class="" dir="auto">因此大致可以理解成：</p><blockquote id="3de0c1e9-8d99-801f-8cc8-fe6ea7a765e1" class="" dir="auto"><strong>早期透明塑膠杯</strong><p id="3de0c1e9-8d99-8070-bad9-c384530be7c8" class="" dir="auto">↓</p><p id="3de0c1e9-8d99-8075-a4cc-f1a47a36f4c1" class="" dir="auto"><strong>各縣市陸續限塑</strong></p><p id="3de0c1e9-8d99-8064-871e-d4fd5f533700" class="" dir="auto">↓</p><p id="3de0c1e9-8d99-8069-b275-ca978dd48dfd" class="" dir="auto"><strong>逐步改用紙杯</strong></p><p id="3de0c1e9-8d99-80ef-9efc-f60094a911c4" class="" dir="auto">↓</p><p id="3de0c1e9-8d99-80bf-9026-cc56a480c840" class="" dir="auto"><strong>2025 年全臺全面使用紙杯</strong></p></blockquote><hr id="3de0c1e9-8d99-802d-b282-d8d8e0cb9dee" dir="auto"/><h3 id="3de0c1e9-8d99-806c-b245-c9a3ae2286d3" class="" dir="auto">2. 紙杯對品牌設計的影響</h3><p id="3de0c1e9-8d99-80ab-99e8-c7087870d337" class="" dir="auto">透明杯的優勢：</p><blockquote id="3de0c1e9-8d99-804b-bb94-c8a2df0a84d8" class="" dir="auto"><strong>展示產品本身。</strong></blockquote><p id="3de0c1e9-8d99-806e-a3b9-f249f06d6854" class="" dir="auto">紙杯的優勢：</p><blockquote id="3de0c1e9-8d99-8018-9ee6-ff029ca5bf9b" class="" dir="auto"><strong>展示品牌本身。</strong></blockquote><p id="3de0c1e9-8d99-806a-a4c1-d096ff0b1bef" class="" dir="auto">紙杯提供更完整的平面設計空間，可以放入：</p><ul id="3de0c1e9-8d99-8078-ba55-d25bae462466" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo</li></ul><ul id="3de0c1e9-8d99-80eb-9a1e-d6443eafe57a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古插畫</li></ul><ul id="3de0c1e9-8d99-80a1-b186-d80576524994" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌色</li></ul><ul id="3de0c1e9-8d99-80ef-a6ad-cb95c4c60d6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聯名設計</li></ul><ul id="3de0c1e9-8d99-8060-965b-c833aab40e23" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動主視覺</li></ul><ul id="3de0c1e9-8d99-809e-9432-d640196d0137" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌文字</li></ul><p id="3de0c1e9-8d99-8073-8d9f-ca8981c1481d" class="" dir="auto">因此，雖然紙杯失去了透明杯可以直接看到茶湯與白玉的特色，但卻得到一個：</p><blockquote id="3de0c1e9-8d99-8070-b301-e0ad31e041a8" class="" dir="auto"><strong>完整的平面視覺載體。</strong></blockquote><p id="3de0c1e9-8d99-80d5-9268-dea2bfcb564c" class="" dir="auto">消費者拿著飲料走在街上時，杯身本身也會成為：</p><blockquote id="3de0c1e9-8d99-8051-b0a8-edc56d0e19f2" class="" dir="auto"><strong>移動式品牌廣告。</strong></blockquote><p id="3de0c1e9-8d99-801e-8d38-eca24d28f4f8" class="" dir="auto">因此環保政策造成的包材改變，也意外增加了品牌可以進行平面視覺設計的空間。</p><hr id="3de0c1e9-8d99-8032-9399-e2b2eb4424eb" dir="auto"/><h2 id="3de0c1e9-8d99-8031-b255-f2d2b7b37eac" class="" dir="auto">十八、海外發展</h2><p id="3de0c1e9-8d99-8079-a45b-f5aa6261e8c4" class="" dir="auto">可不可雖然很早就建立：</p><blockquote id="3de0c1e9-8d99-803d-90a5-c8bad395bf70" class="" dir="auto"><strong>「世界的茶商洋行」</strong></blockquote><p id="3de0c1e9-8d99-80b7-baf2-ca01ad4bd771" class="" dir="auto">這個具有國際想像的品牌世界觀，但真正開始海外拓展的時間其實相對較晚。</p><p id="3de0c1e9-8d99-8035-8679-faef0a9872c0" class="" dir="auto">目前主要正式海外市場包括：</p><h3 id="3de0c1e9-8d99-8042-8c79-c4789ad9eb80" class="" dir="auto">1. 香港</h3><p id="3de0c1e9-8d99-807e-8a01-e7bdb191e9df" class="" dir="auto"><strong>2023 年進入香港</strong>，為品牌海外第一站。</p><p id="3de0c1e9-8d99-8035-80fc-dc0b9e980f97" class="" dir="auto">首店位於尖沙咀海港城海運大廈。</p><p id="3de0c1e9-8d99-80f0-ab4b-d17160b7a83b" class="" dir="auto">這個地點與品牌故事具有很好的連結，因為品牌可以利用：</p><ul id="3de0c1e9-8d99-800d-9866-f783394d5cb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海港</li></ul><ul id="3de0c1e9-8d99-80c2-a9d9-eb4fa1448d06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">碼頭</li></ul><ul id="3de0c1e9-8d99-8042-9bda-d69194834b40" class="bulleted-list" dir="auto"><li style="list-style-type:disc">船</li></ul><ul id="3de0c1e9-8d99-8061-95a3-dba3ee311ee8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">運茶</li></ul><p id="3de0c1e9-8d99-8063-bd1f-e8e03787937b" class="" dir="auto">等概念延伸：</p><blockquote id="3de0c1e9-8d99-80e0-ac5c-d2b57e5c7c59" class="" dir="auto"><strong>「世界茶商洋行」</strong></blockquote><p id="3de0c1e9-8d99-8018-b39b-ece0e711561f" class="" dir="auto">的故事。</p><p id="3de0c1e9-8d99-8049-a773-fb9d34f62e85" class="" dir="auto">因此海外展店不只是：</p><blockquote id="3de0c1e9-8d99-80c6-8c92-fd75cca97b4d" class="" dir="auto"><strong>「把臺灣店開到國外」。</strong></blockquote><p id="3de0c1e9-8d99-804b-a04e-c2dfcf9bb66f" class="" dir="auto">也可以進一步成為原本品牌世界觀的實際延伸。</p><hr id="3de0c1e9-8d99-8052-a53d-f0e3d6f326fd" dir="auto"/><h3 id="3de0c1e9-8d99-80c8-a99b-dbdd60342385" class="" dir="auto">2. 新加坡</h3><p id="3de0c1e9-8d99-801b-9cbb-dc9990c260a1" class="" dir="auto"><strong>2024 年進入新加坡</strong>，成為海外第二個主要市場。</p><p id="3de0c1e9-8d99-80b2-8472-cfb16c5a5fa0" class="" dir="auto">因此可以發現：</p><blockquote id="3de0c1e9-8d99-8060-b5f2-d75690685099" class="" dir="auto"><strong>「世界的茶商洋行」最初是一種品牌世界觀，近年才逐漸轉化為實際的海外展店策略。</strong></blockquote><p id="3de0c1e9-8d99-80a8-9b53-c8f7c573ce0e" class="" dir="auto">也就是說，品牌先建立：</p><blockquote id="3de0c1e9-8d99-8092-b12e-ebb13cfd6bc0" class="" dir="auto"><strong>「我們是一間與世界茶葉交流的茶商」</strong></blockquote><p id="3de0c1e9-8d99-80f6-82e9-f3ddc9cfc86e" class="" dir="auto">這個故事；</p><p id="3de0c1e9-8d99-8079-b9cb-d345f04da332" class="" dir="auto">後來實際進入香港、新加坡之後，這個原本比較偏視覺與敘事的概念，才進一步成為真正的國際市場布局。</p><hr id="3de0c1e9-8d99-8078-93b6-c3f07c8cf1b2" dir="auto"/><h2 id="3de0c1e9-8d99-800b-b921-ff4ac52a6748" class="" dir="auto">十九、可不可品牌設計的核心邏輯</h2><p id="3de0c1e9-8d99-8028-a529-ede21408617c" class="" dir="auto">如果將整個案例濃縮，可以發現可不可不是只重新設計了一個 Logo，而是建立了一套完整的品牌世界觀。</p><table id="3de0c1e9-8d99-8094-b227-f0c9f79cb589" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3de0c1e9-8d99-8085-9b3a-ddd61784407e" dir="ltr"><th id="P}HV" class="simple-table-header-color simple-table-header">品牌元素</th><th id="dug~" class="simple-table-header-color simple-table-header">設計方式</th><th id="Z~NC" class="simple-table-header-color simple-table-header">傳達效果</th></tr></thead><tbody><tr id="3de0c1e9-8d99-80ac-be9c-e571c7c81756" dir="ltr"><td id="P}HV" class="">名稱</td><td id="dug~" class="">可不可／喙乾無？</td><td id="Z~NC" class="">臺灣在地、人情味</td></tr><tr id="3de0c1e9-8d99-8037-9fb9-c677519c6ecf" dir="ltr"><td id="P}HV" class="">名稱雙關</td><td id="dug~" class="">渴不渴／可不可以</td><td id="Z~NC" class="">增加趣味與記憶點</td></tr><tr id="3de0c1e9-8d99-8030-8c2e-f8b66e41813c" dir="ltr"><td id="P}HV" class="">英文名稱</td><td id="dug~" class="">KEBUKE</td><td id="Z~NC" class="">保留中文發音與節奏</td></tr><tr id="3de0c1e9-8d99-80a2-8df2-d2e1cb0a088e" dir="ltr"><td id="P}HV" class="">Logo</td><td id="dug~" class="">K、徽章式構圖</td><td id="Z~NC" class="">老商號、品牌辨識</td></tr><tr id="3de0c1e9-8d99-8080-a97b-d91405d285e0" dir="ltr"><td id="P}HV" class="">創立年份</td><td id="dug~" class="">2008</td><td id="Z~NC" class="">歷史感、品牌傳承</td></tr><tr id="3de0c1e9-8d99-80b4-a4fb-df7aaad60833" dir="ltr"><td id="P}HV" class="">主色</td><td id="dug~" class="">深藍＋暗金</td><td id="Z~NC" class="">沉穩、古典、茶商感</td></tr><tr id="3de0c1e9-8d99-8041-944e-d2ff7093f1d5" dir="ltr"><td id="P}HV" class="">輔助材質</td><td id="dug~" class="">米白、木質</td><td id="Z~NC" class="">增加溫度與復古感</td></tr><tr id="3de0c1e9-8d99-8047-852d-cafc921a8bd7" dir="ltr"><td id="P}HV" class="">店面</td><td id="dug~" class="">茶商洋行</td><td id="Z~NC" class="">建立品牌世界觀</td></tr><tr id="3de0c1e9-8d99-8013-bfc3-c76b4996f7a9" dir="ltr"><td id="P}HV" class="">臺灣元素</td><td id="dug~" class="">海棠花玻璃等</td><td id="Z~NC" class="">增加在地文化</td></tr><tr id="3de0c1e9-8d99-8064-927b-f842e6857855" dir="ltr"><td id="P}HV" class="">核心產品</td><td id="dug~" class="">熟成紅茶</td><td id="Z~NC" class="">工藝、時間、職人</td></tr><tr id="3de0c1e9-8d99-8091-886a-d488993e8464" dir="ltr"><td id="P}HV" class="">產品命名</td><td id="dug~" class="">白玉、胭脂、春芽</td><td id="Z~NC" class="">建立古典文字語言</td></tr><tr id="3de0c1e9-8d99-8007-8434-da9fb03b1df9" dir="ltr"><td id="P}HV" class="">白玉</td><td id="dug~" class="">白透珍珠＋古典命名</td><td id="Z~NC" class="">與一般黑珍珠產生差異</td></tr><tr id="3de0c1e9-8d99-801d-a18c-c05bc5b64b76" dir="ltr"><td id="P}HV" class="">人物插畫</td><td id="dug~" class="">復古版畫</td><td id="Z~NC" class="">老派浪漫、歷史感</td></tr><tr id="3de0c1e9-8d99-80e3-b41d-f5601ecee42d" dir="ltr"><td id="P}HV" class="">現代文案</td><td id="dug~" class="">我渴了、解渴救星</td><td id="Z~NC" class="">增加幽默與親近感</td></tr><tr id="3de0c1e9-8d99-808b-be40-cf8dc8d2f003" dir="ltr"><td id="P}HV" class="">狗狗角色</td><td id="dug~" class="">茶商／冒險角色</td><td id="Z~NC" class="">故事化、IP化</td></tr><tr id="3de0c1e9-8d99-806d-bf18-ece8330a5145" dir="ltr"><td id="P}HV" class="">紙杯</td><td id="dug~" class="">插畫與品牌視覺</td><td id="Z~NC" class="">延伸品牌識別</td></tr><tr id="3de0c1e9-8d99-806d-9a45-cafb418421fb" dir="ltr"><td id="P}HV" class="">海外發展</td><td id="dug~" class="">香港、新加坡</td><td id="Z~NC" class="">將「世界茶商」實體化</td></tr><tr id="3de0c1e9-8d99-8099-9556-f3cacc35b881" dir="ltr"><td id="P}HV" class="">整體策略</td><td id="dug~" class="">完整視覺世界觀</td><td id="Z~NC" class="">從產品辨識轉向品牌辨識</td></tr></tbody></table><hr id="3de0c1e9-8d99-8027-8e74-c8ae13ba6d11" dir="auto"/><h2 id="3de0c1e9-8d99-8020-a05b-e78800e610da" class="" dir="auto">二十、從品牌重塑看可不可真正改變了什麼？</h2><p id="3de0c1e9-8d99-8041-84da-c26c67b23dc7" class="" dir="auto">可不可的案例可以看成一次：</p><blockquote id="3de0c1e9-8d99-801c-95d0-f8ee28f0f033" class="" dir="auto"><strong>「從產品品牌化到世界觀品牌化」</strong></blockquote><p id="3de0c1e9-8d99-80d8-9cc3-d2b16a746731" class="" dir="auto">的過程。</p><p id="3de0c1e9-8d99-80db-8024-fd6b09221de0" class="" dir="auto">早期品牌最直接需要回答的是：</p><blockquote id="3de0c1e9-8d99-80c0-aeac-e9d1115b9d50" class="" dir="auto"><strong>「我賣什麼？」</strong></blockquote><p id="3de0c1e9-8d99-8001-bb49-dec9aafc777d" class="" dir="auto">因此：</p><blockquote id="3de0c1e9-8d99-80cf-8276-ccabfa99ffbf" class="" dir="auto"><strong>綠色 → 茶葉 → 飲料</strong></blockquote><p id="3de0c1e9-8d99-80e6-bf8d-fb01d5dfe24b" class="" dir="auto">已經能完成基本溝通。</p><p id="3de0c1e9-8d99-802e-90f4-f96e71b9c393" class="" dir="auto">但是 2016 年品牌重塑之後，它開始回答另一個問題：</p><blockquote id="3de0c1e9-8d99-8011-9710-f3f741486714" class="" dir="auto"><strong>「我是誰？」</strong></blockquote><p id="3de0c1e9-8d99-80e5-8ee7-e82496004027" class="" dir="auto">因此才需要：</p><ul id="3de0c1e9-8d99-8087-b7da-f0f9f38be42f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶商洋行</li></ul><ul id="3de0c1e9-8d99-8076-ad04-db8456537d75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深藍暗金</li></ul><ul id="3de0c1e9-8d99-8087-86a4-fa857b873ae1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">熟成</li></ul><ul id="3de0c1e9-8d99-8014-afe6-e367c62996ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">2008</li></ul><ul id="3de0c1e9-8d99-80b9-85f0-e0f2a4193757" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古人物</li></ul><ul id="3de0c1e9-8d99-80b8-adb0-e17e8d07da57" class="bulleted-list" dir="auto"><li style="list-style-type:disc">古典產品命名</li></ul><ul id="3de0c1e9-8d99-8019-8d43-e42aaf2327b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">航海</li></ul><ul id="3de0c1e9-8d99-80f0-89c0-fec689ee93c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶箱</li></ul><ul id="3de0c1e9-8d99-806e-9a3b-c3af0515c548" class="bulleted-list" dir="auto"><li style="list-style-type:disc">狗狗角色</li></ul><p id="3de0c1e9-8d99-80dc-8c04-c9d06d3bd9bb" class="" dir="auto">等更加完整的品牌元素。</p><p id="3de0c1e9-8d99-8073-a46e-e42bf553a902" class="" dir="auto">換句話說：</p><blockquote id="3de0c1e9-8d99-800d-910f-c2510106d52a" class="" dir="auto"><strong>品牌不再只告訴消費者「我們賣紅茶」，而是告訴消費者「我們是一間什麼樣的茶商」。</strong></blockquote><p id="3de0c1e9-8d99-80a5-84f4-f39372194227" class="" dir="auto">這是可不可品牌重塑最值得分析的地方。</p><hr id="3de0c1e9-8d99-8021-8c75-ce401ff02a9f" dir="auto"/><h2 id="3de0c1e9-8d99-80a7-92ca-ebfad44798f1" class="" dir="auto">二十一、總結</h2><blockquote id="3de0c1e9-8d99-8044-82bb-dc5e6a7c5842" class="" dir="auto"><strong>可不可的成功並不只來自一個具有辨識度的 Logo，而是透過品牌名稱、深藍與暗金配色、茶商洋行空間、復古人物插畫、產品命名與角色設計，共同建立一套完整的品牌世界觀。2016 年的品牌重塑使可不可從原本使用亮綠招牌的社區型飲料店，轉變成具有「老派浪漫、在地文化、復古美學」特色的現代茶商。品牌一方面運用洋行、古典商標與復古版畫建立歷史感，另一方面又透過「可不可」、「我渴了」、白玉、胭脂與狗狗角色等較親近的語言與圖像降低距離感，最終形成一個既具有臺灣文化特色，又能延伸至國際市場的茶飲品牌。</strong></blockquote><p id="3de0c1e9-8d99-80b4-b638-d720fa38302f" class="" dir="auto">可不可的品牌重塑也顯示：</p><blockquote id="3de0c1e9-8d99-80f4-a901-e2a003005ba8" class="" dir="auto"><strong>「辨識度」並不等同於「高飽和度」。</strong></blockquote><p id="3de0c1e9-8d99-80a8-ae2d-dc230a3582e0" class="" dir="auto">相較於部分手搖飲品牌利用鮮豔色彩、大型 Logo 與強烈對比快速取得視覺注意，可不可選擇以：</p><blockquote id="3de0c1e9-8d99-8088-b17b-e40f02e0e180" class="" dir="auto"><strong>深藍＋暗金＋復古洋行</strong></blockquote><p id="3de0c1e9-8d99-80cf-8dc6-e1affb2c75f8" class="" dir="auto">建立差異。</p><p id="3de0c1e9-8d99-8013-b710-c9db72038652" class="" dir="auto">這種策略犧牲了一部分立即、活潑的視覺刺激，卻換來更完整的：</p><blockquote id="3de0c1e9-8d99-80aa-b703-fab5a749c9f1" class="" dir="auto"><strong>品牌個性與世界觀辨識。</strong></blockquote><p id="3de0c1e9-8d99-80af-8fd3-cf7ec768a7cb" class="" dir="auto">因此，從早期亮綠色到深藍暗金的轉變，不只是一次配色更新，更代表品牌從：</p><blockquote id="3de0c1e9-8d99-80a9-95fc-f1258fe4c3bb" class="" dir="auto"><strong>「讓人知道自己賣茶」</strong></blockquote><p id="3de0c1e9-8d99-80ff-bd74-d352ff5274b4" class="" dir="auto">進一步轉向：</p><blockquote id="3de0c1e9-8d99-809b-8414-d42d70da8f00" class="" dir="auto"><strong>「讓人理解自己是一個什麼樣的茶品牌」。</strong></blockquote><p id="3de0c1e9-8d99-803c-a232-dda552793df9" class="" dir="auto">而可不可真正具有特色的地方，也正是它沒有把：</p><blockquote id="3de0c1e9-8d99-8095-a9fc-e598be9b4879" class="" dir="auto"><strong>Logo、店面、產品、文字、插畫、角色</strong></blockquote><p id="3de0c1e9-8d99-800b-9ec8-e5c29b866f3e" class="" dir="auto">視為彼此分離的設計，而是讓它們共同服務於：</p><blockquote id="3de0c1e9-8d99-806b-9ea8-d235bc30cd42" class="" dir="auto"><strong>「現代茶商洋行」</strong></blockquote><p id="3de0c1e9-8d99-8026-9e5b-f9c69089a4cb" class="" dir="auto">這個核心品牌設定。</p><p id="3de0c1e9-8d99-8054-9967-eca49652f308" class="" dir="auto">最終形成的不是單一視覺符號，而是一套可以持續延伸至：</p><ul id="3de0c1e9-8d99-8087-9447-c5ae669a3066" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店面</li></ul><ul id="3de0c1e9-8d99-8027-8123-e68b8ccf4b50" class="bulleted-list" dir="auto"><li style="list-style-type:disc">飲料</li></ul><ul id="3de0c1e9-8d99-80fa-828d-c5a43908148c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝</li></ul><ul id="3de0c1e9-8d99-8034-bca9-fdab8210d2e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紙杯</li></ul><ul id="3de0c1e9-8d99-8044-9c43-c38910edeb1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群</li></ul><ul id="3de0c1e9-8d99-80b2-bd96-deb1a79a8bc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聯名</li></ul><ul id="3de0c1e9-8d99-8067-a7c0-d7ea52563c42" class="bulleted-list" dir="auto"><li style="list-style-type:disc">角色</li></ul><ul id="3de0c1e9-8d99-80c3-92a0-ca946332a87a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">周邊商品</li></ul><ul id="3de0c1e9-8d99-806f-899a-e3afd2e61c4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海外市場</li></ul><p id="3de0c1e9-8d99-80ec-b69e-d8163b8f17df" class="" dir="auto">的完整品牌系統。</p><p id="3de0c1e9-8d99-80e2-ab55-d46ee9debb7e" class="" dir="auto">因此，可不可的品牌重塑可以理解為：</p><blockquote id="3de0c1e9-8d99-80c8-9e92-f112c366030c" class="" dir="auto"><strong>從「飲料店的視覺設計」，進一步轉變成「具有文化敘事與世界觀的品牌設計」。</strong></blockquote><h1 id="3de0c1e9-8d99-8072-b1ed-c6976865a00a" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">五、AI對話連結</h1><p id="3de0c1e9-8d99-80d4-adab-cefa6e4b0ad8" class="" dir="auto"><a href="https://chatgpt.com/share/6aab9c5a-b850-83e8-baa6-ee354ba2090c">https://chatgpt.com/share/6aab9c5a-b850-83e8-baa6-ee354ba2090c</a></p><h1 id="3de0c1e9-8d99-8084-82f7-cb2bea3a8fa5" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">六、生成圖卡</h1><figure id="3de0c1e9-8d99-806e-929b-df2786620cd7" class="image" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8817%E6%97%A5_%E4%B8%8B%E5%8D%8805_34_04.png" dir="ltr"><a href="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8817%E6%97%A5_%E4%B8%8B%E5%8D%8805_34_04.png"><img style="width:400px" src="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8817%E6%97%A5_%E4%B8%8B%E5%8D%8805_34_04.png"/></a></figure><h1 id="3de0c1e9-8d99-807a-86d8-defa59aa87ac" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">七、心得</h1><p id="3de0c1e9-8d99-80b6-ba36-f0f45a40248d" class="" dir="auto">選擇可不可作為討論的手搖品牌，首先是被與眾不同的復古形象吸引。早期常見的手搖品牌如五十嵐、coco、迷客夏等等都採用高飽和顏色來吸睛，可不可的視覺設計卻使用飽和度較低的藍色加上暗金色做出復古高級感，仿造古早洋行的風格，希望打造專業成熟的職人味。因為特別的形象與「渴不渴」的雙關，吸引我想要更進一步的探討。</p><p id="3de0c1e9-8d99-800f-8616-f57efbc84916" class="" dir="auto">從這次的討論中，我發現像上禮拜挽肉と米的案例一樣，品牌所建立的特色或概念貫穿在店面與logo，除了可以獨特於同行之外，也會讓消費者從視覺設計中自己體會到「世界觀」。像是可不可飲料命名都選用較文雅的組合、店面整體也採用logo的深藍色，以及網站首頁出現帆船、茶箱、港口的相對應「國際茶行」的設計。當消費者逐步了解品牌建立的形象外，再從中發現設計巧思會有種茅塞頓開的感受，同時可能會加深對可不可的印象與好感。</p><p id="3df0c1e9-8d99-807e-a14d-f2b8b76f9ec8" class="" dir="auto">在與AI討論時，我較習慣先對它提出想到的疑問，再從他的回覆中看參考資料確認是否正確，這樣的討論省去了許多空頭找資料的時間。這次主要圍繞在logo取色與概念的連結，上學期在上一門設計桌遊的課程時，也有做到使用不同色彩呈現想傳達的故事，因此針對這方面較有感觸跟收穫，這樣70/20/10的配色使用成功幫助可不可建立較沉穩精緻的形象，未來在進行設計取色時也會參考這樣的概念做使用。</p><p id="3df0c1e9-8d99-80c0-9ddd-e59c8fc31454" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
