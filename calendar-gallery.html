@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="YAN YU 2027 桌曆作品互動閱覽。">
+  <title>桌曆收藏閱覽室｜YAN YU'S ARCHIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+  <div class="gallery-noise" aria-hidden="true"></div>
+  <header class="gallery-header">
+    <a class="gallery-brand" href="index.html"><span class="brand-mark">E.</span><span>YAN YU'S ARCHIVE</span></a>
+    <a class="back-link" href="index.html#calendar-design">← BACK TO ARCHIVE</a>
+  </header>
+  <main class="gallery-main">
+    <div class="gallery-heading"><div><p class="eyebrow">COLLECTION FILE / 013</p><h1>桌曆收藏<em>閱覽室。</em></h1><p class="intro">從封面開始，翻閱這份以月份編排的視覺紀錄。</p></div><div class="edition">DESK CALENDAR<br>2027 / A5 LANDSCAPE</div></div>
+    <section class="viewer" aria-label="桌曆翻頁閱覽器">
+      <div class="viewer-topline"><span>YAN YU / CALENDAR COLLECTION</span><span id="page-counter">01 / 13</span></div>
+      <div class="book-area">
+        <button class="page-arrow prev" id="prev-page" aria-label="上一頁" disabled>←</button>
+        <div class="book" id="book" aria-label="桌曆頁面，點擊頁面下方可下一頁，上方可上一頁">
+          <div class="page-under"><img id="under-image" src="陳妍瑀_113405151_cal00.png" alt="封面 COVER"></div>
+          <div class="page-current" id="page-current"><img id="current-image" src="陳妍瑀_113405151_cal00.png" alt="封面 COVER"></div>
+          <div class="page-flip" id="page-flip" aria-hidden="true"><img id="flip-image" src="陳妍瑀_113405151_cal00.png" alt=""></div>
+          <button class="page-hit page-hit-top" id="hit-top" aria-label="上一頁（向下翻回）"></button>
+          <button class="page-hit page-hit-bottom" id="hit-bottom" aria-label="下一頁（向上翻頁）"></button>
+        </div>
+        <button class="page-arrow next" id="next-page" aria-label="下一頁">→</button>
+      </div>
+      <div class="viewer-footer"><span id="page-title">封面 COVER</span><span class="flip-hint">SWIPE UP TO TURN / DOWN TO GO BACK · ↑ ↓</span></div>
+      <div class="progress-track"><span id="progress-fill"></span></div>
+      <div class="viewer-actions"><button id="index-toggle" class="text-button" aria-expanded="false">＋ 開啟頁面索引</button><button id="fullscreen" class="text-button">放大檢視 ↗</button></div>
+      <div class="thumbnail-index" id="thumbnail-index" hidden><img class="gallery-thumb" src="陳妍瑀_113405151_cal00.png" alt="封面 COVER" data-page="0" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal01.png" alt="一月 JANUARY" data-page="1" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal02.png" alt="二月 FEBRUARY" data-page="2" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal03.png" alt="三月 MARCH" data-page="3" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal04.png" alt="四月 APRIL" data-page="4" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal05.png" alt="五月 MAY" data-page="5" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal06.png" alt="六月 JUNE" data-page="6" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal07.png" alt="七月 JULY" data-page="7" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal08.png" alt="八月 AUGUST" data-page="8" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal09.png" alt="九月 SEPTEMBER" data-page="9" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal10.png" alt="十月 OCTOBER" data-page="10" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal11.png" alt="十一月 NOVEMBER" data-page="11" loading="lazy">
+<img class="gallery-thumb" src="陳妍瑀_113405151_cal12.png" alt="十二月 DECEMBER" data-page="12" loading="lazy"></div>
+    </section>
+    <p class="gallery-footnote">※ 圖片依照封面及月份順序排列。使用上下方向鍵、向上滑動或點擊頁面下方即可翻到下一頁；向下滑動或點擊上方可回到上一頁。</p>
+  </main>
+  <footer class="gallery-footer"><a href="work9.html">VIEW DESIGN PROCESS ↗</a><span>END OF COLLECTION / 2027</span><a href="index.html">BACK TO HOME ↑</a></footer>
+  <script src="gallery.js"></script>
+</body></html>
