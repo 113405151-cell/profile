@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>桌曆設計討論與製作</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="4290c1e9-8d99-80d4-b7ec-dd2b31851ff1" class="page sans"><header><h1 class="page-title" dir="auto">桌曆設計討論與製作</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-12-01T22:08">2026年12月1日 下午10:08</time></td></tr></tbody></table></header><div class="page-body"><figure id="42d0c1e9-8d99-8036-8cfc-c70631182188" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal00.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal00.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal00.png"/></a></figure><h1 id="4290c1e9-8d99-80f6-9bfa-f649b7c758d2" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">AI討論對話統整</h1><h1 id="42d0c1e9-8d99-80cc-8e12-de7ce141db32" class="" dir="auto">2027 音樂主題桌曆《流轉的樂章》完整設計企劃與討論演進紀錄</h1><blockquote id="42d0c1e9-8d99-8097-aaa5-f964bcdfe79e" class="" dir="auto">💡 <strong>專案核心摘要</strong>：以「時間隨季節更迭、音樂風格隨之流轉」為策展核心，將 2027 年度 A5 橫式桌曆打造為結合水粉手繪插畫、音樂歷史冷知識與 Spotify 專屬歌單 QR Code 的跨媒介年度音樂選輯。</blockquote><hr id="42d0c1e9-8d99-80c7-9a33-eba7689c72bb" dir="auto"/><h2 id="42d0c1e9-8d99-808c-bf83-cad880418564" class="" dir="auto">一、 專案基本介紹與核心企劃</h2><h3 id="42d0c1e9-8d99-80c6-8ded-d8b2bd61b60a" class="" dir="auto">1. 專案基本資訊</h3><table id="42d0c1e9-8d99-8056-9185-e6b7a7791514" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42d0c1e9-8d99-80f7-a3ad-d1a2d6ff9921" dir="ltr"><th id="&gt;GS&gt;" class="simple-table-header-color simple-table-header">項目</th><th id="xZ&lt;R" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="42d0c1e9-8d99-80e8-a877-cfc347158517" dir="ltr"><td id="&gt;GS&gt;" class=""><strong>中文主題名稱</strong></td><td id="xZ&lt;R" class="">《流轉的樂章》（由初期暫定《聲音的十二種模樣》修訂定案）</td></tr><tr id="42d0c1e9-8d99-80bd-8beb-c5d630b08b6c" dir="ltr"><td id="&gt;GS&gt;" class=""><strong>英文副標題</strong></td><td id="xZ&lt;R" class="">A YEAR IN TWELVE RHYTHMS</td></tr><tr id="42d0c1e9-8d99-80c3-b79b-c00e40976cbd" dir="ltr"><td id="&gt;GS&gt;" class=""><strong>產品規格</strong></td><td id="xZ&lt;R" class="">2027 年度 A5 橫式（210mm × 148mm）上翻式線圈桌曆</td></tr><tr id="42d0c1e9-8d99-8012-b9da-c1c97e2ea5fe" dir="ltr"><td id="&gt;GS&gt;" class=""><strong>紙張與色彩基調</strong></td><td id="xZ&lt;R" class="">溫潤米白色（Cream）紙底，搭配社論水粉墨線插畫</td></tr><tr id="42d0c1e9-8d99-800d-9780-edf6a6ea1be3" dir="ltr"><td id="&gt;GS&gt;" class=""><strong>設計骨架原則</strong></td><td id="xZ&lt;R" class="">80% 結構固定（邊界、字體、資訊區塊），20% 隨每月曲風微調色彩與氛圍</td></tr><tr id="42d0c1e9-8d99-80b4-bd85-fcb70027d23d" dir="ltr"><td id="&gt;GS&gt;" class=""><strong>互動與內容特色</strong></td><td id="xZ&lt;R" class="">12 個月對應 12 種代表性音樂曲風、音樂歷史紀念日、冷知識專欄與 Spotify 歌單 QR Code</td></tr></tbody></table><h3 id="42d0c1e9-8d99-8047-934c-dc19c8a095be" class="" dir="auto">2. 四個核心設計支柱</h3><table id="42d0c1e9-8d99-802a-be4d-d707ab5c8675" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42d0c1e9-8d99-8067-be2c-ec2423691e2c" dir="ltr"><th id="h;W:" class="simple-table-header-color simple-table-header">設計支柱</th><th id="&gt;JlB" class="simple-table-header-color simple-table-header">對應內容</th><th id="|[hW" class="simple-table-header-color simple-table-header">體驗與設計意義</th></tr></thead><tbody><tr id="42d0c1e9-8d99-805d-9d8a-e7ad34567c0f" dir="ltr"><td id="h;W:" class=""><strong>視覺（插畫）</strong></td><td id="&gt;JlB" class="">社論水粉墨線插畫（Editorial gouache and ink）</td><td id="|[hW" class="">以溫暖手繪筆觸具象化抽象的音樂流派與時代氛圍</td></tr><tr id="42d0c1e9-8d99-8076-b1e9-fb4c674506c5" dir="ltr"><td id="h;W:" class=""><strong>知識（文獻）</strong></td><td id="&gt;JlB" class="">音樂史紀念日與「本月音樂知識」專欄</td><td id="|[hW" class="">賦予日常日期文化深度，建立閱讀與知識累積的樂趣</td></tr><tr id="42d0c1e9-8d99-8077-9c26-e1610e86e572" dir="ltr"><td id="h;W:" class=""><strong>聽覺（歌單）</strong></td><td id="&gt;JlB" class="">每月專屬代表曲目與 Spotify 歌單 QR Code</td><td id="|[hW" class="">打破紙本限制，實現從視覺閱讀延伸至真實聽覺的體驗</td></tr><tr id="42d0c1e9-8d99-80c7-942d-dbd471c2c7a4" dir="ltr"><td id="h;W:" class=""><strong>結構（裝幀）</strong></td><td id="&gt;JlB" class="">80/20 固定骨架與奇偶月左右鏡像對稱排版</td><td id="|[hW" class="">兼顧工業印刷裝訂機能與翻閱時的視覺韻律感</td></tr></tbody></table><hr id="42d0c1e9-8d99-80b7-88bf-edafe464b678" dir="auto"/><h2 id="42d0c1e9-8d99-8000-9b7e-e5288267ba87" class="" dir="auto">二、 主題命名與曲風規劃的演進分析</h2><h3 id="42d0c1e9-8d99-80a8-a1ee-d23a931829c6" class="" dir="auto">1. 命名演進：從《聲音的十二種模樣》到《流轉的樂章》</h3><p id="42d0c1e9-8d99-809c-8a4d-d6ff54142c1c" class="" dir="auto">專案初期曾暫定使用《聲音的十二種模樣》作為中文主標，但在實際排版與主題檢視過程中，發現「聲音」一詞容易讓人聯想到大自然採集或生活環境音（ASMR），無法精準傳達「每個月切換一種音樂曲風（Genre）」的核心企劃。為使命名更貼合音樂流派與英文副標 <code>A YEAR IN TWELVE RHYTHMS</code>，從四個切角進行了語意探索：</p><ul id="42d0c1e9-8d99-8046-8d14-cc3fd2ee46fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>直白精準型（強調曲風圖鑑感）</strong><ul id="42d0c1e9-8d99-8043-959d-e4440fdf2836" class="bulleted-list" dir="auto"><li style="list-style-type:circle">《十二種樂風》：比「曲風」更具文藝氣息，5 字長度直排比例極佳。</li></ul><ul id="42d0c1e9-8d99-8063-adbf-c3dcf8b0fdc9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">《十二樂風誌》：帶有音樂雜誌與編輯圖鑑的專業感。</li></ul><ul id="42d0c1e9-8d99-8095-8cd7-de95f2e218a8" class="bulleted-list" dir="auto"><li style="list-style-type:circle">《樂風十二章》：將 12 個月比喻為 12 個音樂篇章。</li></ul></li></ul><ul id="42d0c1e9-8d99-8039-be51-c1ddd5c94f3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>節奏與律動感（直接呼應 </strong><code><strong>TWELVE RHYTHMS</strong></code><strong>）</strong><ul id="42d0c1e9-8d99-809e-986b-f56bf20b9917" class="bulleted-list" dir="auto"><li style="list-style-type:circle">《十二種節奏》：直接點出從古典圓舞曲、藍調切分音到電子節拍的律動差異。</li></ul><ul id="42d0c1e9-8d99-8089-8509-ee227a5ceb1b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">《一年十二拍》：結合時間流逝（一年）與音樂基礎單位（節拍）。</li></ul></li></ul><ul id="42d0c1e9-8d99-8091-9e1f-f50818bb347b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>唱片行與歌單氛圍（呼應黑膠封套與 QR Code）</strong><ul id="42d0c1e9-8d99-8085-b706-c6acd5498fb9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">《十二張黑膠》：把每個月想像成一張經典唱片，翻頁如同更換黑膠。</li></ul><ul id="42d0c1e9-8d99-800c-b2fe-c82ae4024194" class="bulleted-list" dir="auto"><li style="list-style-type:circle">《年度曲風選輯》：營造唱片行店員精選特輯的收藏價值。</li></ul></li></ul><ul id="42d0c1e9-8d99-806b-b7ec-cd17aef206d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>詩意與時間感（最終採納方向）</strong><ul id="42d0c1e9-8d99-8092-a30a-fd3c9b6176c9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">《聽見十二月》：雙關語，指涉 12 個月份與 12 種音樂風景。</li></ul><ul id="42d0c1e9-8d99-801b-88fe-c2bc3b6474af" class="bulleted-list" dir="auto"><li style="list-style-type:circle"><strong>《流轉的樂章》</strong>：最終定案名稱。象徵時間推移與音樂風格的自然更迭，兼具東方人文詩意與古典音樂的優雅氣質。</li></ul></li></ul><h3 id="42d0c1e9-8d99-80b4-acdb-d58b054ca10d" class="" dir="auto">2. 中英文標題的雙語對照策略</h3><p id="42d0c1e9-8d99-801e-a9c2-ca2526df6a9a" class="" dir="auto">針對英文副標 <code>A YEAR IN TWELVE RHYTHMS</code> 是否需要同步修改為直譯（如 <em>The Flow of Movements</em>）進行評估後，最終決定<strong>維持原英文副標不變</strong>。</p><table id="42d0c1e9-8d99-80a1-b183-fcfbf492a3e0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42d0c1e9-8d99-80fd-a582-e4558ca5e937" dir="ltr"><th id="iANB" class="simple-table-header-color simple-table-header">語言層級</th><th id="b~ju" class="simple-table-header-color simple-table-header">標題內容</th><th id="qceH" class="simple-table-header-color simple-table-header">設計功能與分工</th></tr></thead><tbody><tr id="42d0c1e9-8d99-8061-ab68-fb4e74008751" dir="ltr"><td id="iANB" class=""><strong>中文主標</strong></td><td id="b~ju" class="">流轉的樂章</td><td id="qceH" class="">負責定調人文詩意、時間流動感與東方閱讀情感</td></tr><tr id="42d0c1e9-8d99-8014-aedc-ecb900d6cbba" dir="ltr"><td id="iANB" class=""><strong>英文副標</strong></td><td id="b~ju" class="">A YEAR IN TWELVE RHYTHMS</td><td id="qceH" class="">負責點出「一年十二種節奏／曲風」的企劃核心與國際雜誌視覺氣勢</td></tr><tr id="42d0c1e9-8d99-8015-a6c5-c984ce141464" dir="ltr"><td id="iANB" class=""><strong>英文說明</strong></td><td id="b~ju" class="">12 GENRES • MUSIC TRIVIA • CURATED PLAYLIST</td><td id="qceH" class="">負責理性說明產品三大功能亮點</td></tr></tbody></table><blockquote id="42d0c1e9-8d99-80d1-bb8f-f19890b970d7" class="" dir="auto"><strong>雙語設計邏輯</strong>：遵循國際獨立雜誌排版思維，中英文不作生硬字面直譯，而是在「意境」上互補，既保留高對比襯線英文字體的幾何美感，也避免文字冗長破壞版面平衡。</blockquote><h3 id="42d0c1e9-8d99-80f2-9f83-ca17e1d7c722" class="" dir="auto">3. 曲風與音樂史日期選用邏輯（以一、二月為例）</h3><p id="42d0c1e9-8d99-801c-ab93-fb919da71853" class="" dir="auto">選題策略採取「<strong>歷史音樂事件／節日 × 代表性曲風 × 經典代表曲目</strong>」的三維度綁定法，讓日曆網格上的紀念日、冷知識專欄與 QR Code 歌單形成緊密的敘事閉環：</p><table id="42d0c1e9-8d99-80e6-aad2-dd9778dc14f3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42d0c1e9-8d99-807f-bc35-c17b9edb8b08" dir="ltr"><th id="u]ED" class="simple-table-header-color simple-table-header">月份</th><th id="h{=g" class="simple-table-header-color simple-table-header">選定曲風</th><th id="?nqY" class="simple-table-header-color simple-table-header">綁定音樂史紀念日</th><th id="mBc^" class="simple-table-header-color simple-table-header">知識專欄主題</th><th id="{i&lt;r" class="simple-table-header-color simple-table-header">代表曲目與選用理由</th></tr></thead><tbody><tr id="42d0c1e9-8d99-8083-90bb-dedb443fc39b" dir="ltr"><td id="u]ED" class=""><strong>一月</strong></td><td id="h{=g" class="">古典音樂（Classical Music）</td><td id="?nqY" class="">1/1 維也納新年音樂會&lt;br&gt;1/27 莫札特誕辰</td><td id="mBc^" class="">交響樂團演奏前為何先聽雙簧管調音？</td><td id="{i&lt;r" class="">《藍色多瑙河圓舞曲》：呼應維也納新年音樂會傳統，以華麗圓舞曲開啟新年序幕</td></tr><tr id="42d0c1e9-8d99-805b-82c8-c0ee1d930b15" dir="ltr"><td id="u]ED" class=""><strong>二月</strong></td><td id="h{=g" class="">藍調音樂（Blues）</td><td id="?nqY" class="">2/13 世界廣播日</td><td id="mBc^" class="">「Blue」為何代表憂鬱音樂與藍調音符原理？</td><td id="{i&lt;r" class="">《The Thrill Is Gone》：結合冬季末期的深邃情感與廣播電台播放黑膠的懷舊氛圍</td></tr></tbody></table><hr id="42d0c1e9-8d99-80cf-8552-e67b77e0e43e" dir="auto"/><h2 id="42d0c1e9-8d99-8076-badc-e67845b72287" class="" dir="auto">三、 封面視覺設計的迭代與問題解決</h2><h3 id="42d0c1e9-8d99-80b9-85ef-c0ae7142c532" class="" dir="auto">1. 封面版面架構的演進過程</h3><ol type="1" id="42d0c1e9-8d99-8054-944d-c0b87ad6c072" class="numbered-list" start="1" dir="auto"><li><strong>第一階段（提案發想與生圖測試）</strong><ul id="42d0c1e9-8d99-8030-98d4-ead7923e9040" class="bulleted-list" dir="auto"><li style="list-style-type:disc">確立以「復古黑膠唱片封套」為靈感（提案 A），中央放置正方形跨曲風樂器大合奏插畫（包含平台鋼琴、薩克斯風、木吉他、黑膠唱盤、電子合成器與手鼓），與提案 B（滿版插畫疊字）、提案 C（十二宮格縮圖）比較後，選定視覺最純粹的提案 A。</li></ul></li></ol><ol type="1" id="42d0c1e9-8d99-803a-9e3b-ccf8a844f70a" class="numbered-list" start="2" dir="auto"><li><strong>第二階段（留白比例與文字疊加測試）</strong><ul id="42d0c1e9-8d99-8041-bdd7-de23b294079a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">檢視初版示意圖時，發現上下米白留白過多，視覺略顯空曠；若改用滿版插畫並把 <code>2027</code> 放正中央，數字又容易與背景窗光、樂器線條融在一起。</li></ul><ul id="42d0c1e9-8d99-80d5-8fd8-f0d126b424ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">測試為中央數字加上白色外框（Stroke）後，進一步在 Canva 調整出突破性版面：上方排入大字 <code>2027 CALENDAR</code>、下方排入 <code>A YEAR IN TWELVE RHYTHMS</code> 與功能小字，中央保留正方形插畫，成功解決上下留白過多的問題。</li></ul></li></ol><ol type="1" id="42d0c1e9-8d99-804b-a6b1-d36e3f0d101e" class="numbered-list" start="3" dir="auto"><li><strong>第三階段（中文標題安放位置的三次試錯）</strong><ul id="42d0c1e9-8d99-806f-a9c9-e1aa50ea7269" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>嘗試一（降低透明度放圖片左右兩側）</strong>：評估後否決。因中文筆畫繁複，降低透明度會破壞左右對稱的「空氣感」，且像兩條補丁般顯得雜亂。</li></ul><ul id="42d0c1e9-8d99-807f-89f5-d4729d0a21b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>嘗試二（直書加白邊放圖片左上角）</strong>：實際排版測試後發現，文字剛好橫跨淺色書櫃牆面與深藍黑色鋼琴琴蓋，即使加了白邊，明體字筆畫依然顯得破碎、難讀，且遮擋樂器細節。</li></ul><ul id="42d0c1e9-8d99-80ff-9d94-dbab0e4d5c11" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>嘗試三（移出圖片外放置於左側米白留白區，最終定案）</strong>：將直書的「流轉的樂章」往左移出插畫框約 <code>0.8 cm</code>，直接落在純淨米白底色上，拿掉白邊並改用深炭灰色，既像黑膠唱片側標（OBI），又完美填補左側空間。</li></ul></li></ol><h3 id="42d0c1e9-8d99-80e3-aa50-dd4c31dea308" class="" dir="auto">2. 封面字體、色彩與裝飾細節規範</h3><ul id="42d0c1e9-8d99-8000-a2f7-dfae7a3167b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>中文字體選擇</strong>：必須採用具備「橫細直粗」高對比筆畫的細明／細宋體，推薦 <strong>源流明體（GenRyuMin）</strong>、<strong>源雲明體（GenWanMin）</strong> 或 <strong>思源宋體（Noto Serif TC）</strong> 的 <code>ExtraLight</code> 或 <code>Light</code> 細體，避免使用粗黑體或圓體，以匹配高對比、帶 Art Deco 幾何弧度的英文字體。</li></ul><ul id="42d0c1e9-8d99-80f7-b557-e7f349eab568" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>排印微調參數</strong>：<ul id="42d0c1e9-8d99-80c0-b794-fda8d3651ae5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">拿掉書名號《》，直接排印「流轉的樂章」，更具出版品與展覽主視覺質感。</li></ul><ul id="42d0c1e9-8d99-800f-bf8a-eb2b4aac0dc7" class="bulleted-list" dir="auto"><li style="list-style-type:circle">字距（Letter Spacing）拉寬至 <code>80～120</code>，呼應下方拉寬字距的英文副標。</li></ul></li></ul><ul id="42d0c1e9-8d99-8040-9ee2-f37506267da3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>裝飾線條取捨（克制原則）</strong>：<ul id="42d0c1e9-8d99-80b1-94a1-fe95782d13c5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">封面插畫內部已有窗格、琴鍵與地毯等豐富線條，四周不加外框或古典花紋，維持呼吸空間。</li></ul><ul id="42d0c1e9-8d99-8018-ae51-d5aae770baaf" class="bulleted-list" dir="auto"><li style="list-style-type:circle">最多僅於最底排小字 <code>12 GENRES • MUSIC TRIVIA • CURATED PLAYLIST</code> 兩側各加一條約 <code>1.5 cm</code>、粗細 <code>0.5 pt</code> 的極細短橫線。</li></ul></li></ul><table id="42d0c1e9-8d99-802c-845e-da454e903b66" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42d0c1e9-8d99-8069-a14b-dafe0f8e8f12" dir="ltr"><th id="ZDQg" class="simple-table-header-color simple-table-header">版面位置</th><th id="o{hY" class="simple-table-header-color simple-table-header">選定字色</th><th id="ZUKw" class="simple-table-header-color simple-table-header">設計與印刷考量</th></tr></thead><tbody><tr id="42d0c1e9-8d99-8056-862a-ce9756b5c4dc" dir="ltr"><td id="ZDQg" class=""><strong>封面主副標題</strong></td><td id="o{hY" class="">深炭灰（<code>#333333</code> ～ <code>#4A4A4A</code>）</td><td id="ZUKw" class="">封面字級極大，使用深炭灰可避免 100% 純黑在米白紙底上過於生硬，呈現如鉛筆素描或銅版畫油墨的柔和藝術感</td></tr><tr id="42d0c1e9-8d99-8083-a527-df301dc74e55" dir="ltr"><td id="ZDQg" class=""><strong>內頁標題與內文</strong></td><td id="o{hY" class="">純黑／極深炭黑</td><td id="ZUKw" class="">內頁字級較小且承擔日常查詢功能，使用純黑可確保在室內燈光下閱讀日期與冷知識小字時清晰不費力</td></tr></tbody></table><hr id="42d0c1e9-8d99-80f4-8c7e-c37e9fc7c33f" dir="auto"/><h2 id="42d0c1e9-8d99-8023-b55a-ce260d5f94b8" class="" dir="auto">四、 內頁模板實作與印刷校對紀錄</h2><h3 id="42d0c1e9-8d99-8035-bf77-e3dd6b4d06e8" class="" dir="auto">1. 版面結構與奇偶月鏡像規則</h3><ul id="42d0c1e9-8d99-80fc-be4e-f02aae7cc530" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>奇數月（如 1 月）</strong>：左半版為滿版出血水粉插畫，右半版為資訊區（上方月份與曲風標題、中間日曆網格、左下知識欄、右下 QR Code）。</li></ul><ul id="42d0c1e9-8d99-80fa-9836-edf8ee240371" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>偶數月（如 2 月）</strong>：採鏡像對稱設計，左半版為資訊區，右半版為滿版出血水粉插畫。</li></ul><ul id="42d0c1e9-8d99-8043-af54-caaadd5fc535" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>邊界對齊原則</strong>：資訊區內的英文曲風副標、日曆表格外端線、以及 QR Code 外緣嚴格對齊同一條垂直基準線，建立俐落的雜誌感。</li></ul><h3 id="42d0c1e9-8d99-809e-b5ed-e3b2d9c018a3" class="" dir="auto">2. 實作檢視中發現的問題與解決方案</h3><table id="42d0c1e9-8d99-80bc-a7ab-c14ac5d2e8d4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="42d0c1e9-8d99-8011-86a4-fdacf4a9d551" dir="ltr"><th id="vHt?" class="simple-table-header-color simple-table-header">檢視面向</th><th id="yxxq" class="simple-table-header-color simple-table-header">發現問題</th><th id="{qQ:" class="simple-table-header-color simple-table-header">解決方案與定案參數</th></tr></thead><tbody><tr id="42d0c1e9-8d99-807f-bdac-c93197e004cc" dir="ltr"><td id="vHt?" class=""><strong>頂部打孔安全區</strong></td><td id="yxxq" class="">1 月初版頂部留白約 1.2～1.3 cm，線圈裝訂後會貼近 <code>JANUARY</code> 頂端，略顯壓迫</td><td id="{qQ:" class="">將資訊區整體下移 <code>3～4 mm</code>，2 月完稿已確認頂部留白達 <code>1.5～1.6 cm</code>，完全避開線圈打孔區</td></tr><tr id="42d0c1e9-8d99-8078-8c4e-cb002fbd8c0e" dir="ltr"><td id="vHt?" class=""><strong>長標題換行處理</strong></td><td id="yxxq" class="">後續月份若因月份與曲風名字較長分成兩段，直接往上推會侵犯頂部打孔區</td><td id="{qQ:" class="">鎖死頂部水平基準線（不超過 2 月標題頂部高度），遇到長標題時優先將第二行曲風名稱與日曆表格整體往下微移 <code>2～3 mm</code></td></tr><tr id="42d0c1e9-8d99-8020-81a5-e5cc96773077" dir="ltr"><td id="vHt?" class=""><strong>特殊節日辨識度</strong></td><td id="yxxq" class="">1 月初版 <code>1/1 維也納新年音樂會</code> 與 <code>1/27 莫札特誕辰</code> 使用淺香檳黃，在米白紙底上對比度過低、難以閱讀</td><td id="{qQ:" class="">改用與知識欄底色一致的**深焦糖金（約 <code>#B58438</code>）**並加粗字體，大幅提升實體印刷清晰度</td></tr><tr id="42d0c1e9-8d99-80b3-a4b9-e1725054c4c8" dir="ltr"><td id="vHt?" class=""><strong>非當月日期色階</strong></td><td id="yxxq" class="">上下月份的灰階日期過淡，印在米白紙上容易隱形</td><td id="{qQ:" class="">建議統一調整至 <code>#B8B3AA</code> 左右，兼顧主次區隔與閱讀可見度</td></tr><tr id="42d0c1e9-8d99-80cd-9cf4-d364bbcf11c3" dir="ltr"><td id="vHt?" class=""><strong>英文拼字校對</strong></td><td id="yxxq" class="">2 月初版英文主標題誤植為 <code>FEBURARY</code>（<code>U</code> 與 <code>R</code> 顛倒）</td><td id="{qQ:" class="">修正為正確拼法 <code><strong>FEBRUARY</strong></code></td></tr><tr id="42d0c1e9-8d99-80ca-adb2-d4d8f51e3098" dir="ltr"><td id="vHt?" class=""><strong>QR Code 與曲目提示</strong></td><td id="yxxq" class="">QR Code 下方僅寫「掃描欣賞代表曲目」，掃碼前缺乏曲目資訊</td><td id="{qQ:" class="">QR Code 維持約 <code>2.2 × 2.2 cm</code> 並保留充足白邊靜區，下方可搭配兩行極小字標註具體曲名（如 <code>SCAN TO LISTEN / ♪ 藍色多瑙河圓舞曲</code>）</td></tr></tbody></table><hr id="42d0c1e9-8d99-8071-9697-f32d5f97e05d" dir="auto"/><h2 id="42d0c1e9-8d99-8080-b36f-fe92a49dfa95" class="" dir="auto">五、 後續完稿與送印執行檢核表</h2><ul id="42d0c1e9-8d99-8061-9ced-c9917c455325" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked"><strong>頂部基準線檢核</strong>：翻閱所有頁面，確認沒有任何月份的標題頂部高於 2 月的水平基準線，確保上方 <code>1.5 cm</code> 線圈打孔區完全淨空。</span><div class="indented"></div></li></ul><ul id="42d0c1e9-8d99-806a-9dac-d452f4c94058" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked"><strong>2027 年曆法與節日核對</strong>：逐月確認 2027 年每月 1 號的星期位置、大小月天數（28/30/31 天），以及音樂紀念日數字與文字皆已套用深色強調。</span><div class="indented"></div></li></ul><ul id="42d0c1e9-8d99-80bb-895f-d6d346a24fc3" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked"><strong>英文月份與曲風拼字複查</strong>：確認 12 個月英文單字（特別是 <code>FEBRUARY</code>、<code>SEPTEMBER</code>、<code>WEDNESDAY</code> 等易錯字）拼寫無誤。</span><div class="indented"></div></li></ul><ul id="42d0c1e9-8d99-8053-aae4-fced61035061" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-on" disabled="" checked=""/> <span class="to-do-children-checked"><strong>QR Code 連結與掃描測試</strong>：逐一掃描 12 個月的 QR Code，確認皆能正確跳轉至對應的 Spotify 曲風歌單，且碼區周圍保留足夠米白靜區。</span><div class="indented"></div></li></ul><ul id="42d0c1e9-8d99-8037-ae39-d86401e2fd52" class="to-do-list" dir="auto"><li><input type="checkbox" class="checkbox checkbox-off" disabled=""/> <span class="to-do-children-unchecked"><strong>紙張選材與色差確認</strong>：送印時若選用帶紋理的美術紙（如象牙紙、萊妮紙），需留意深炭灰油墨吸墨後會略微變淺，確保封面字色維持在 <code>#333333</code> ～ <code>#4A4A4A</code> 區間以保持穩重質感。</span><div class="indented"></div></li></ul><h1 id="4290c1e9-8d99-809f-8e9d-e47e8fb6a801" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">生成圖卡</h1><p id="42d0c1e9-8d99-80d3-bc5e-e74fcb405a5b" class="" dir="auto">（Gemini生成較差，有把markdown跟製作成品貼給chatgpt代為生成）</p><figure id="42d0c1e9-8d99-8072-bf27-eb167cea0c95" class="image" data-notion-image="%E6%B5%81%E8%BD%89%E7%9A%84%E6%A8%82%E7%AB%A0%EF%BC%9A2027_%E9%9F%B3%E6%A8%82%E5%B9%B4%E6%9B%86%E8%A8%AD%E8%A8%88%E8%AA%8C.png" dir="ltr"><a href="%E6%B5%81%E8%BD%89%E7%9A%84%E6%A8%82%E7%AB%A0%EF%BC%9A2027_%E9%9F%B3%E6%A8%82%E5%B9%B4%E6%9B%86%E8%A8%AD%E8%A8%88%E8%AA%8C.png"><img style="width:703.984375px" src="%E6%B5%81%E8%BD%89%E7%9A%84%E6%A8%82%E7%AB%A0%EF%BC%9A2027_%E9%9F%B3%E6%A8%82%E5%B9%B4%E6%9B%86%E8%A8%AD%E8%A8%88%E8%AA%8C.png"/></a></figure><h1 id="42d0c1e9-8d99-8097-b14d-cccc7cad5bba" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">AI原始對話連結</h1><p id="42d0c1e9-8d99-80c9-8c54-dc681264edf0" class="" dir="auto"><a href="https://share.gemini.google/4vvkEEpbVyiZ">https://share.gemini.google/4vvkEEpbVyiZ</a></p><h1 id="4290c1e9-8d99-801b-be57-f95e519d37f7" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">心得</h1><p id="42d0c1e9-8d99-80fa-a612-e8d1564c5b11" class="" dir="auto">　　在這次的期末作業製作中，我選擇以canva手動製作月曆，而AI只負責與我討論內容排版與設計要點，嘗試自己從前幾次的經驗學習實際操作，原先我有讓AI先提案發想主題，但總認為差強人意後想起我是一個對音樂領域很有興趣的人，於是決定從「音樂曲風」下手，每個月決定不同的風格代表該月。但曲風多達幾百種，於是我和AI討論每個月屬於音樂的特別節日，再以該日的代表曲風作為那個月的風格，如果沒有特別的日子就參考其他節日抉擇。在月曆視覺設計上，初期就決定要以圖片：資訊為四比六的構圖發展，再使用AI替我做初步設計後自行調整資訊的位置。月曆中的圖片皆是參考AI提供的提示詞使用canva生成的，不須付費版便能夠選擇想要的風格與格式進行生成，且一隻帳號一次可以生成約8組圖片，一組會有四張供使用者挑選較好的版本，便不需要浪費許多次機會慢慢調整構圖錯誤，十分方便。</p><p id="42d0c1e9-8d99-80f3-b963-f54982847182" class="" dir="auto">　　在細部的設計上，因為第一版的設計較為單調，便與AI討論如何做出各個曲風的特色又不至於超過主風格，我採用了字體修改美化與各月主題色的點綴。在認識每個風格時，透過字體便可以初步了解不同音樂帶來的不同感受，像是古典樂就使用較優雅流暢的字型，民謠就使用較為親切的手寫風格，且主題色除了美化版面，也更加強調整體畫面的統一，這些細化可見與AI的討論十分見效，且不是我提出要求讓AI替我修改生成，這次是由我先提出疑問，AI給我參考後我再自己動手做確認是否能達到我的目標，在這個過程中不斷調整，不只是我單方面再輸出已知訊息，我更從AI的對話中測試新理念，並將其吸收成自己的知識。最終做出的成品也讓我很滿意，整體仍是屬於簡約鉛筆手繪風格，版面乾淨不雜亂，我自己也從AI提供的冷知識中學到了許多跟音樂有關的故事。</p><h1 id="42d0c1e9-8d99-8053-9a84-f21a0e09cb34" class="block-color-gray_background" data-notion-highlight="gray_background" dir="auto">成品展示</h1><figure id="42d0c1e9-8d99-80bc-b8d7-e2bcc7ea062c" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal01.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal01.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal01.png"/></a></figure><figure id="42d0c1e9-8d99-806c-9b19-e5ff2d5786e5" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal02.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal02.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal02.png"/></a></figure><figure id="42d0c1e9-8d99-8019-8e9e-e1509b0cab7a" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal03.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal03.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal03.png"/></a></figure><figure id="42d0c1e9-8d99-801e-8146-fd399d1bab51" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal04.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal04.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal04.png"/></a></figure><figure id="42d0c1e9-8d99-8037-9190-f7026c5b794c" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal05.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal05.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal05.png"/></a></figure><figure id="42d0c1e9-8d99-8019-a2a1-c196b6d46c78" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal06.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal06.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal06.png"/></a></figure><figure id="42d0c1e9-8d99-8055-804c-db2f97dce3ac" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal07.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal07.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal07.png"/></a></figure><figure id="42d0c1e9-8d99-80fe-88e5-d16e74d0655d" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal08.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal08.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal08.png"/></a></figure><figure id="42d0c1e9-8d99-8067-a606-fd7497ce3718" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal09.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal09.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal09.png"/></a></figure><figure id="42d0c1e9-8d99-807f-8ea0-c2f1320469fd" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal10.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal10.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal10.png"/></a></figure><figure id="42d0c1e9-8d99-807f-9f46-e81f19efb937" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal11.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal11.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal11.png"/></a></figure><figure id="42d0c1e9-8d99-80f5-895e-d812302e684f" class="image" data-notion-image="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal12.png" dir="ltr"><a href="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal12.png"><img style="width:703.984375px" src="%E9%99%B3%E5%A6%8D%E7%91%80_113405151_cal12.png"/></a></figure></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
